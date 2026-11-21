@@ -1,0 +1,31 @@
+# Lean and Lake build products
+.lake/
+.elan/
+.cache/
+*.olean
+*.olean.*
+*.ilean
+*.ir
+
+# Reproducible proof exports and fresh run logs
+reports/artifacts/
+reports/verification/
+reports/verification_run.log
+reports/replay_run.log
+
+# This repository contains code, not the article or cheat sheet
+*.pdf
+*.png
+*.svg
+*.zip
+
+# Local Python/editor/environment files
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+!.env.example
+.DS_Store
+.idea/
+.vscode/

@@ -1,0 +1,28 @@
+{
+  "original_root_lean_files_unchanged": true,
+  "original_root_lean_files": 28,
+  "canonical_axiom_reports": 185,
+  "axiom_reports_identical": true,
+  "all_kernel_axioms_within": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "new_named_mathematical_theorems": 0,
+  "final_theorem_implicit_binders": 0,
+  "final_theorem_universe_parameters": [],
+  "external_mathematical_premises": [
+    "FixedLevelFaithful.QuantitativeMaynardRequired"
+  ],
+  "standard_kernel_proof_replay_exit": 0,
+  "notes": [
+    "Fresh project source builds; official third-party cache reused.",
+    "All dependency source files match fresh upstream pinned shallow checkouts.",
+    "Supplied full reproduction wrapper tested end to end, exit 0.",
+    "Both clean compilations produce identical canonical axiom reports and identical proof exports."
+  ],
+  "full_reproduction_script_exit": 0,
+  "clean_project_compilations": 2,
+  "proof_exports_byte_identical": true,
+  "proof_export_sha256": "d93e8ff5c3e5a2d41bd2be9cb12724af35be32aeea6a4acf6d803e5b165d9fb6"
+}

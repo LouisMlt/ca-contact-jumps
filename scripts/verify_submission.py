@@ -1,0 +1,125 @@
+#!/usr/bin/env python3
+"""Check the isolated proof sources and actual compilation/replay evidence."""
+from pathlib import Path
+import hashlib
+import json
+import re
+import sys
+
+root = Path(__file__).resolve().parents[1]
+allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+target = 'FixedLevelFaithful.fixed_level_target_of_quantitative_maynard'
+
+def sources():
+    manifest = json.loads((root / 'review/SOURCE_MANIFEST.json').read_text())['sha256']
+    for name, digest in manifest.items():
+        assert hashlib.sha256((root / name).read_bytes()).hexdigest() == digest, name
+    originals = json.loads((root / 'review/ORIGINAL_PROOF_HASHES.json').read_text())
+    order = json.loads((root / 'review/MODULE_ORDER.json').read_text())
+    assert set(originals) == {m + '.lean' for m in order}
+    for name, digest in originals.items():
+        source = (root / name).read_text()
+        assert hashlib.sha256((root / name).read_bytes()).hexdigest() == digest, name
+        source = re.sub(r'/-.*?-/', '', source, flags=re.S)
+        source = re.sub(r'--[^\n]*', '', source)
+        assert not re.search(r'\b(sorry|admit|axiom|native_decide)\b|exact\?', source), name
+        for line in source.splitlines():
+            if line.startswith('import '):
+                for module in line.split()[1:]:
+                    assert module == 'Mathlib' or module in order[:order.index(name[:-5])], module
+    assert not list(root.glob('AlphaOne*'))
+    print('PASS: all 24 proof modules unchanged, import closure acyclic, source hashes and pins intact')
+
+def axiom_reports(text):
+    result = {}
+    for name, value in re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]", text, re.S):
+        value = re.sub(r'\.\{[^}]*\}', '', value)
+        result[name] = [v.strip() for v in value.split(',') if v.strip()]
+    return result
+
+def results():
+    sources()
+    logs = root / 'reports/verification'
+    for name in ['lean_version', 'lake_version', 'source_check', 'dependencies', 'build',
+                 'statement_audit', 'all_axioms', 'export', 'kernel_replay']:
+        text = (logs / (name + '.log')).read_text()
+        assert text.rstrip().endswith('EXIT_CODE=0'), name
+        assert not re.search(r'error(?:\(|:)|sorryAx', text), name
+    assert 'version 4.35.0' in (logs / 'lean_version.log').read_text()
+    statement = (logs / 'statement_audit.log').read_text()
+    assert set(axiom_reports(statement)[target]) == allowed
+    assert 'UNIVERSE_PARAMETERS: []' in statement
+    assert len(re.findall(r'BINDER\[\d+\]', statement)) == 6
+    assert statement.count('binderInfo=Lean.BinderInfo.default') == 6
+    expected = json.loads((root / 'review/EXPECTED_AXIOMS.json').read_text())
+    actual = axiom_reports((logs / 'all_axioms.log').read_text())
+    assert set(actual) == set(expected)
+    for name, axioms in expected.items():
+        assert set(actual[name]) == set(axioms) <= allowed, name
+    replay = (logs / 'kernel_replay.log').read_text()
+    assert 'Lean default kernel accepts the solution' in replay
+    export = json.loads((logs / 'proof_export_audit.json').read_text())
+    assert set(export['axiom_records']) == allowed
+    assert export['final_theorem_record'] == {'kind': 'thm', 'has_value': True}
+    assert export['maynard_proposition_record'] == {'kind': 'def', 'has_value': True}
+    result = {
+        'status': 'PASS', 'unchanged_local_proof_modules': 24,
+        'canonical_axiom_reports_checked': len(actual), 'main_theorem': target,
+        'explicit_external_mathematical_hypotheses': ['FixedLevelFaithful.QuantitativeMaynardRequired'],
+        'kernel_axioms': sorted(allowed), 'implicit_theorem_hypotheses': [],
+        'new_clean_project_compilation': True, 'new_kernel_proof_replay': True,
+        'unconditional_machine_verification_claimed': False,
+        'scope': 'Original fixed-level theorem for all integer k>=1 and real 0<alpha<1; all ties, exact quotients, cofinally unbounded jumps.',
+    }
+    (logs / 'SUMMARY.json').write_text(json.dumps(result, indent=2) + '\n')
+    print('PASS: fresh clean compilation, complete types, all axiom reports and kernel replay')
+    print('Maynard is an explicit hypothesis; no unconditional machine verification is claimed')
+
+def archive():
+    sources()
+    logs = root / 'reports/historical'
+    for name in ['lake_build', 'declaration_evidence', 'statement_audit', 'kernel_replay']:
+        text = (logs / (name + '.log')).read_text()
+        assert text.rstrip().endswith('EXIT_CODE=0'), name
+        assert not re.search(r'error(?:\(|:)|sorryAx', text), name
+    assert 'CLEAN_CHECK_SCRIPT_EXIT_CODE=0' in (logs / 'clean_build.log').read_text()
+    assert 'version 4.35.0' in (logs / 'lean_version.log').read_text()
+    assert (logs / 'mathlib_revision.log').read_text().strip() == '56a005855ea17e0b0958f73ec801ae140b0a1679'
+    expected = json.loads((root / 'review/EXPECTED_AXIOMS.json').read_text())
+    actual = axiom_reports((logs / 'declaration_evidence.log').read_text())
+    assert set(actual) == set(expected)
+    for name, required in expected.items():
+        assert set(actual[name]) == set(required) <= allowed, name
+    statement = (logs / 'statement_audit.log').read_text()
+    assert set(axiom_reports(statement)[target]) == allowed
+    assert 'UNIVERSE_PARAMETERS: []' in statement
+    assert len(re.findall(r'BINDER\[\d+\]', statement)) == 6
+    assert statement.count('binderInfo=Lean.BinderInfo.default') == 6
+    assert 'Lean default kernel accepts the solution' in (logs / 'kernel_replay.log').read_text()
+    export = json.loads((logs / 'proof_export_audit.json').read_text())
+    assert set(export['axiom_records']) == allowed
+    assert export['final_theorem_record'] == {'kind': 'thm', 'has_value': True}
+    assert export['maynard_proposition_record'] == {'kind': 'def', 'has_value': True}
+    result = {
+        'status': 'PASS',
+        'purpose': 'Validate unchanged isolated sources against the supplied successful verification archive',
+        'source_identity_checks_date': '2026-11-21',
+        'compilation_and_kernel_replay_evidence_date': '2026-10-25',
+        'unchanged_mathematical_source_modules': 24,
+        'canonical_axiom_reports_checked': len(actual),
+        'main_theorem': target,
+        'explicit_external_mathematical_hypotheses': ['FixedLevelFaithful.QuantitativeMaynardRequired'],
+        'implicit_theorem_hypotheses': [],
+        'kernel_axioms': sorted(allowed),
+        'archived_complete_compilation': 'PASS',
+        'archived_kernel_replay': 'PASS',
+        'additional_full_rebuild_completed_for_this_packaging': False,
+        'unconditional_machine_verification_claimed': False,
+        'note': 'Uses archived successful compilation/replay and byte-identical proof sources. The optional extra rebuild was stopped after user clarification; it is not presented as complete.',
+    }
+    (root / 'reports/PACKAGE_CHECKS.json').write_text(json.dumps(result, indent=2) + '\n')
+    print('PASS: unchanged sources, archived successful compilation, exact types and kernel replay evidence')
+    print('Compilation/replay evidence: 25 October; source and package checks: 21 November')
+
+if __name__ == '__main__':
+    {'sources': sources, 'results': results, 'archive': archive}[sys.argv[1]]()

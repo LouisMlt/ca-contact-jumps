@@ -1,0 +1,80 @@
+name = "ca_all_ties_followup"
+version = "0.1.0"
+defaultTargets = ["CACleanBlockConstruction"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "CAOrderingAllTies"
+
+[[lean_lib]]
+name = "FixedLevelAudit"
+
+[[lean_lib]]
+name = "FixedLevelFaithful"
+
+[[lean_lib]]
+name = "FixedLevelSlope"
+
+[[lean_lib]]
+name = "CARealOrdering"
+
+[[lean_lib]]
+name = "CAThresholdFiniteness"
+
+[[lean_lib]]
+name = "CAFoundation"
+
+[[lean_lib]]
+name = "CAEventualSlope"
+
+[[lean_lib]]
+name = "CAContactUniqueness"
+
+[[lean_lib]]
+name = "CAContactExistence"
+
+[[lean_lib]]
+name = "CAOptimizer"
+
+[[lean_lib]]
+name = "CAThresholdRule"
+
+[[lean_lib]]
+name = "CAReference"
+
+[[lean_lib]]
+name = "CASimpleTransitions"
+
+[[lean_lib]]
+name = "CAIntegrated"
+
+[[lean_lib]]
+name = "MaynardRequired"
+
+[[lean_lib]]
+name = "CAEulerBound"
+
+[[lean_lib]]
+name = "CASublinearGrowth"
+
+[[lean_lib]]
+name = "CAPreEventBound"
+
+[[lean_lib]]
+name = "CAElementaryIntegration"
+
+[[lean_lib]]
+name = "CAHigherSparsity"
+
+[[lean_lib]]
+name = "CACleanWindows"
+
+[[lean_lib]]
+name = "CACriticalGapBridge"
+
+[[lean_lib]]
+name = "CACleanBlockConstruction"

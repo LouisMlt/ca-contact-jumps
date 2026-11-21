@@ -1,0 +1,923 @@
+{
+  "FixedLevelAudit.parameter_order_of_distinct_unique_optimizers": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelAudit.threshold_count_monotone": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelAudit.threshold_support_monotone": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelAudit.three_point_exclusion": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelAudit.exclude_internal_chain_points": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelAudit.slope_strict_of_local_log_bound": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelAudit.cofinally_unbounded_of_absorbed_prime_blocks": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.rho_pos": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.X_lt_of_lt": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.log_caObjective": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.unique_ca_parameter_order": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.global_contact_chain_exclusion": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.prime_set_card_le_omega": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.fresh_prime_dvd_exact_quotient": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.exact_quotient_identity": [
+    "propext"
+  ],
+  "FixedLevelFaithful.block_state_dvd": [
+    "propext",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.block_label_dvd_last": [
+    "propext",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.bracket_enumeration": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.block_absorption": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.conditional_fixed_level_jumps": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.conditional_fixed_level_target": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.rho_mul": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.rho_prime": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.rho_mul_fresh_prime": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.A_pos": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.ordinate_increment_ratio": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.power_increment_monotone": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.A_eq_increment_div": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.A_ratio_lower_bound": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.log_prime_ratio_le": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.avgDerivative_continuous": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.power_increment_integral": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.avgDerivative_pos": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.avgDerivative_ratio_bound": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.avgDerivative_log_ratio_bound": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.log_ordinate_ratio_bound": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.log_log_ratio_bound": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.log_abscissa_ratio_bound": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.ordinate_increment_pos": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.X_mul": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.slope_pos_fresh_prime": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.local_slope_log_bound": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.local_slope_strict_of_positive_bound": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "CAOrderingAllTies.parameter_antitone_all_ties": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "CAOrderingAllTies.parameter_strict_if_left_unique": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "CAOrderingAllTies.parameter_strict_if_right_unique": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "CAOrderingAllTies.exponent_monotone_strict_parameters": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "CAOrderingAllTies.no_hidden_between_simple_event": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "CAOrderingAllTies.new_prime_support_bracket": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.caObjective_pos": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.global_log_optimality": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.ca_parameter_antitone_all_ties": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.ca_parameter_strict_left_unique": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.ca_parameter_strict_right_unique": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.rho_lcm_mul_gcd": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.log_lcm_add_log_gcd": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.log_rho_lcm_add_log_rho_gcd": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.ca_divides_of_strict_parameters": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.unique_ca_divisibility": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.unique_left_ca_divisibility": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.unique_right_ca_divisibility": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.unique_ca_factorization_monotone": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.unique_ca_support_monotone": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.no_hidden_actual_simple_event": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.no_hidden_of_stable_sides": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.conditional_jumps_reduced": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.conditional_target_reduced": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.primePowerSum_ge_last": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.criticalValue_pos": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.criticalValue_upper_bound": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.finite_critical_pairs_above": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.finite_critical_values_above": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.critical_value_isolated": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.rho_eq_sum_inv_divisors": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.rho_le_harmonic": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.rho_le_one_add_log": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.caObjective_tendsto_zero": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.exists_globalCAMax": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.harmonic_le_rho_factorial": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.rho_unbounded": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.exists_positive_parameter_above": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.caObjective_le_rho": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.ca_rho_unbounded": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.rho_le_self": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.D_rho_unbounded": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.localSlopeLowerBound_pos_of_size": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.eventually_localSlopeLowerBound_pos": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.eventually_local_slope_strict": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.D_Y_unbounded": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.contact_parameter_pos": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.strict_rpow_tangent": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.pow_log_tangent": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.contact_strict_log_on_D": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.uniqueCAMax_of_strict_on_D": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.contact_unique_of_reference": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.X_tendsto_atTop": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.X_pos_on_D": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.contact_objective_tendsto_atBot": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.exists_max_on_nat_of_tendsto_atBot": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.exists_contact_support_max": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.contacts_cofinal_of_sublinear": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.contactEnumeration_of_sublinear": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.caObjective_mul": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.caArithmetic_multiplicative": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.caObjective_prod_factorization": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.caObjective_prod_on_superset": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.globalCAMax_prime_power": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.globalCAMax_iff_prime_power": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.primePowerSum_succ_sigma": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.sigma_prime_pow_eq_one_add_sum": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.rho_prime_pow_succ": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.log_caObjective_prime_pow_step": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.primePowerSum_lt_succ": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.criticalValue_succ_lt": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.criticalValue_antitone_exponent": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.prime_power_max_iff_boundary": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.globalCAMax_iff_exponent_boundaries": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.exponent_boundary_eq_of_noncritical": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.exists_uniqueCAMax_of_noncritical": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.uniqueCAMax_of_strict_boundaries": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.critical_lt_thirtieth_of_power_lt": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.thirtieth_lt_critical_of_power_lt": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.critical_first_lt_thirtieth_of_large": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.reference_factorization": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.reference_strict_boundaries": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.reference_uniqueCAMax": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.reference_CA": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.contact_unique": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.exactly_two_at_simple_first_event": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.simple_first_transition": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.block_label_fresh_at": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.reducedInputs_of_growth_and_sized_blocks": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.fixed_level_of_growth_and_sized_clean_blocks": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.contact_enumeration_and_divisibility": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.nat_rpow_tsum_le": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.finite_euler_product_le": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.rho_prime_pow_le_euler": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.log_rho_prime_pow_le": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.log_rho_eq_sum": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.primeFactors_card_log_two_le": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.sum_prime_rpow_le_log_bound": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.small_prime_reciprocal_bound": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.log_rho_bound_at_cutoff": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.log_rho_loglog_bound": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.rhoLoglogConstant_pos": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.rho_le_loglog_pow": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.sublinearContactGrowth": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.unconditional_contact_enumeration_and_divisibility": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.fixed_level_of_sized_clean_blocks": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.critical_first_antitone": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.critical_first_lower_bound": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.critical_first_strictAnti": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.pre_event_prime_le": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.pre_event_prime_power_le": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.preEventBudget_ge_one": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.pre_event_higher_factor_sqrt": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.pre_event_higher_card_bound": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.pre_event_log_bound": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.preEventError_logpow_ratio_tendsto_zero": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.preEventError_ratio_tendsto_zero": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.eventually_pre_event_size_bound": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.eventually_fresh_CA_size_bound": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.sized_clean_blocks_of_clean_blocks": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.fixed_level_of_clean_blocks": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.firstCritical_nat": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.firstCritical_pos": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.firstCritical_strictAnti": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.firstCritical_lower": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.preEventBudget_ge_one_real": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.higher_pair_power_bound": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.mem_higherCriticalPairs_iff": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.higherCriticalPairs_card_bound": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.higherCriticalPairs_quantitative_sparsity": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.firstCritical_antitone": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.criticalWindowStarts_card_le": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.spoiledStarts_card_le": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.spoiledStarts_quantitative_sparsity": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.factorial_shifts_admissible": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.clean_prime_windows_of_maynard": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.maximizers_equal_in_critical_free_interval": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.simple_first_transition_in_clean_window": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.critical_free_between_window_primes": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.simple_transitions_join": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.cofinal_clean_blocks_of_windows": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FixedLevelFaithful.fixed_level_target_of_quantitative_maynard": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

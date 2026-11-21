@@ -1,0 +1,12 @@
+namespace FixedLevelFaithful
+
+theorem fixed_level_target_of_quantitative_maynard
+    (hMaynard : QuantitativeMaynardRequired) :
+    ∀ k : ℕ, 1 ≤ k → ∀ alpha : ℝ, 0 < alpha → alpha < 1 →
+      ∃ b : ℕ → ℕ, ContactEnumeration k alpha b ∧
+        (∀ j, b j ∣ b (j+1)) ∧
+        ∀ M J : ℕ, ∃ j, J ≤ j ∧ M ≤ omega (b (j+1)/b j) :=
+  fixed_level_of_clean_blocks
+    (cofinal_clean_blocks_of_windows (clean_prime_windows_of_maynard hMaynard))
+
+end FixedLevelFaithful

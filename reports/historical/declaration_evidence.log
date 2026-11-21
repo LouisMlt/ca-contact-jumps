@@ -1,0 +1,922 @@
+COMMAND: lake env lean Verification.lean
+FixedLevelAudit.parameter_order_of_distinct_unique_optimizers (u v Ra Rb epsA epsB : ℝ) (huv : u < v)
+  (hA : Ra - epsA * u ≥ Rb - epsA * v) (hB : Rb - epsB * v ≥ Ra - epsB * u) (hDistinct : epsA ≠ epsB) : epsB < epsA
+'FixedLevelAudit.parameter_order_of_distinct_unique_optimizers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FixedLevelAudit.threshold_count_monotone (F : ℕ → ℕ → ℝ) (K p : ℕ) (epsA epsB : ℝ) (hOrder : epsB ≤ epsA) :
+  FixedLevelAudit.thresholdCount F K p epsA ≤ FixedLevelAudit.thresholdCount F K p epsB
+'FixedLevelAudit.threshold_count_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelAudit.threshold_support_monotone (F : ℕ → ℕ → ℝ) (K p : ℕ) (epsA epsB : ℝ) (hOrder : epsB ≤ epsA)
+  (hSupported : 0 < FixedLevelAudit.thresholdCount F K p epsA) : 0 < FixedLevelAudit.thresholdCount F K p epsB
+'FixedLevelAudit.threshold_support_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelAudit.three_point_exclusion (x0 x1 x2 y0 y1 y2 lam : ℝ) (hx01 : x0 < x1) (hx12 : x1 < x2)
+  (hSlope : (y1 - y0) / (x1 - x0) < (y2 - y1) / (x2 - x1)) :
+  y1 - lam * x1 < y0 - lam * x0 ∨ y1 - lam * x1 < y2 - lam * x2
+'FixedLevelAudit.three_point_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelAudit.exclude_internal_chain_points (Allowed Contact : ℕ → Prop) (state : ℕ → ℕ) (X Y : ℕ → ℝ) (r : ℕ)
+  (hAllowed : ∀ i ≤ r, Allowed (state i)) (hX : ∀ i < r, X (state i) < X (state (i + 1)))
+  (hSlopes :
+    ∀ (i : ℕ),
+      i + 2 ≤ r →
+        (Y (state (i + 1)) - Y (state i)) / (X (state (i + 1)) - X (state i)) <
+          (Y (state (i + 2)) - Y (state (i + 1))) / (X (state (i + 2)) - X (state (i + 1))))
+  (hContact : ∀ (n : ℕ), Contact n → ∃ lam, ∀ (m : ℕ), Allowed m → Y n - lam * X n ≥ Y m - lam * X m) (i : ℕ) :
+  i + 2 ≤ r → ¬Contact (state (i + 1))
+'FixedLevelAudit.exclude_internal_chain_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelAudit.slope_strict_of_local_log_bound (sp sq t p H alpha : ℝ) (k : ℕ) (hsp : 0 < sp) (hsq : 0 < sq)
+  (hExactBound : FixedLevelAudit.localSlopeLowerBound t p H alpha k ≤ Real.log (sq / sp))
+  (hPositive : 0 < FixedLevelAudit.localSlopeLowerBound t p H alpha k) : sp < sq
+'FixedLevelAudit.slope_strict_of_local_log_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelAudit.cofinally_unbounded_of_absorbed_prime_blocks (b jumpCount : ℕ → ℕ)
+  (hBlocks :
+    ∀ (m J : ℕ), ∃ r j S, m ≤ r ∧ J ≤ j ∧ r ≤ S.card ∧ 0 < b (j + 1) / b j ∧ ∀ p ∈ S, Nat.Prime p ∧ p ∣ b (j + 1) / b j)
+  (hPrimeCount : ∀ (q : ℕ) (S : Finset ℕ), 0 < q → (∀ p ∈ S, Nat.Prime p ∧ p ∣ q) → S.card ≤ jumpCount q) :
+  FixedLevelAudit.CofinallyUnboundedJumps b jumpCount
+'FixedLevelAudit.cofinally_unbounded_of_absorbed_prime_blocks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FixedLevelFaithful.rho_pos {n : ℕ} (hn : 0 < n) : 0 < FixedLevelFaithful.rho n
+'FixedLevelFaithful.rho_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.X_lt_of_lt {n m : ℕ} {alpha : ℝ} (hn : 1 < n) (hnm : n < m) (ha : 0 < alpha) :
+  FixedLevelFaithful.X alpha n < FixedLevelFaithful.X alpha m
+'FixedLevelFaithful.X_lt_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.log_caObjective {n : ℕ} (hn : 0 < n) (eps : ℝ) :
+  Real.log (FixedLevelFaithful.caObjective eps n) = Real.log (FixedLevelFaithful.rho n) - eps * Real.log ↑n
+'FixedLevelFaithful.log_caObjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.unique_ca_parameter_order {a b : ℕ} {epsA epsB : ℝ} (hab : a < b)
+  (hA : FixedLevelFaithful.UniqueCAMax epsA a) (hB : FixedLevelFaithful.UniqueCAMax epsB b) : epsB < epsA
+'FixedLevelFaithful.unique_ca_parameter_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.global_contact_chain_exclusion (Allowed : ℕ → Prop) (state : ℕ → ℕ) (x y : ℕ → ℝ) (r : ℕ)
+  (hAllowed : ∀ i ≤ r, Allowed (state i)) (hX : ∀ i < r, x (state i) < x (state (i + 1)))
+  (hSlopes :
+    ∀ (i : ℕ),
+      i + 2 ≤ r →
+        (y (state (i + 1)) - y (state i)) / (x (state (i + 1)) - x (state i)) <
+          (y (state (i + 2)) - y (state (i + 1))) / (x (state (i + 2)) - x (state (i + 1))))
+  (i : ℕ) : i + 2 ≤ r → ¬FixedLevelFaithful.GlobalContact Allowed x y (state (i + 1))
+'FixedLevelFaithful.global_contact_chain_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.prime_set_card_le_omega {q : ℕ} (hq : q ≠ 0) (S : Finset ℕ) (hS : ∀ p ∈ S, Nat.Prime p ∧ p ∣ q) :
+  S.card ≤ FixedLevelFaithful.omega q
+'FixedLevelFaithful.prime_set_card_le_omega' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.fresh_prime_dvd_exact_quotient {a b p : ℕ} (hab : a ∣ b) (hp : Nat.Prime p) (hpb : p ∣ b)
+  (hpa : ¬p ∣ a) : p ∣ b / a
+'FixedLevelFaithful.fresh_prime_dvd_exact_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.exact_quotient_identity {a b : ℕ} (hab : a ∣ b) : a * (b / a) = b
+'FixedLevelFaithful.exact_quotient_identity' depends on axioms: [propext]
+FixedLevelFaithful.block_state_dvd {Allowed : ℕ → Prop} (B : FixedLevelFaithful.CleanPrimeBlock Allowed) {i j : ℕ}
+  (hij : i ≤ j) (hjr : j ≤ B.r) : B.state i ∣ B.state j
+'FixedLevelFaithful.block_state_dvd' depends on axioms: [propext, Quot.sound]
+FixedLevelFaithful.block_label_dvd_last {Allowed : ℕ → Prop} (B : FixedLevelFaithful.CleanPrimeBlock Allowed)
+  (i : Fin B.r) : B.label i ∣ B.state B.r
+'FixedLevelFaithful.block_label_dvd_last' depends on axioms: [propext, Quot.sound]
+FixedLevelFaithful.bracket_enumeration (b : ℕ → ℕ) (hb : StrictMono b) (N J : ℕ) (hJN : b J ≤ N) :
+  ∃ j, J ≤ j ∧ b j ≤ N ∧ N < b (j + 1)
+'FixedLevelFaithful.bracket_enumeration' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.block_absorption {Allowed C : ℕ → Prop} (B : FixedLevelFaithful.CleanPrimeBlock Allowed) (b : ℕ → ℕ)
+  (hb : StrictMono b) (hC : ∀ (j : ℕ), C (b j)) (hAllowed : ∀ (n : ℕ), C n → Allowed n)
+  (hExcluded : ∀ (i : ℕ), 0 < i → i < B.r → ¬C (B.state i)) (hLeft : ∀ (j : ℕ), b j ≤ B.state 0 → b j ∣ B.state 0)
+  (hRight : ∀ (j : ℕ), B.state B.r ≤ b j → B.state B.r ∣ b j) (J : ℕ) (hJ : b J ≤ B.state 0) :
+  ∃ j,
+    J ≤ j ∧
+      b j ≤ B.state 0 ∧ B.state B.r ≤ b (j + 1) ∧ b j ∣ b (j + 1) ∧ B.r ≤ FixedLevelFaithful.omega (b (j + 1) / b j)
+'FixedLevelFaithful.block_absorption' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.conditional_fixed_level_jumps {k : ℕ} {alpha : ℝ} (ha0 : 0 < alpha)
+  (I : FixedLevelFaithful.FixedLevelInputs k alpha) :
+  (∀ (j : ℕ), I.b j ∣ I.b (j + 1)) ∧ ∀ (M J : ℕ), ∃ j, J ≤ j ∧ M ≤ FixedLevelFaithful.omega (I.b (j + 1) / I.b j)
+'FixedLevelFaithful.conditional_fixed_level_jumps' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.conditional_fixed_level_target
+  (hInputs :
+    ∀ (k : ℕ), 1 ≤ k → ∀ (alpha : ℝ), 0 < alpha → alpha < 1 → Nonempty (FixedLevelFaithful.FixedLevelInputs k alpha)) :
+  FixedLevelFaithful.FixedLevelTarget
+'FixedLevelFaithful.conditional_fixed_level_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.rho_mul {m n : ℕ} (h : m.Coprime n) :
+  FixedLevelFaithful.rho (m * n) = FixedLevelFaithful.rho m * FixedLevelFaithful.rho n
+'FixedLevelFaithful.rho_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.rho_prime {p : ℕ} (hp : Nat.Prime p) : FixedLevelFaithful.rho p = 1 + 1 / ↑p
+'FixedLevelFaithful.rho_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.rho_mul_fresh_prime {n p : ℕ} (hp : Nat.Prime p) (hfresh : ¬p ∣ n) :
+  FixedLevelFaithful.rho (n * p) = FixedLevelFaithful.rho n * (1 + 1 / ↑p)
+'FixedLevelFaithful.rho_mul_fresh_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.A_pos {k : ℕ} (hk : 1 ≤ k) {z : ℝ} (hz : 0 < z) : 0 < FixedLevelFaithful.A k z
+'FixedLevelFaithful.A_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.ordinate_increment_ratio {n p q k : ℕ} (hn : 0 < n) (hk : 1 ≤ k) (hp : Nat.Prime p)
+  (hq : Nat.Prime q) (hpq : p < q) (hpn : ¬p ∣ n) (hqn : ¬q ∣ n) :
+  (FixedLevelFaithful.Y k (n * p * q) - FixedLevelFaithful.Y k (n * p)) /
+      (FixedLevelFaithful.Y k (n * p) - FixedLevelFaithful.Y k n) =
+    (1 + 1 / ↑p) ^ k * FixedLevelFaithful.A k ↑q / FixedLevelFaithful.A k ↑p
+'FixedLevelFaithful.ordinate_increment_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.power_increment_monotone (k : ℕ) {p q : ℝ} (hp : 0 ≤ p) (hpq : p ≤ q) :
+  (p + 1) ^ k - p ^ k ≤ (q + 1) ^ k - q ^ k
+'FixedLevelFaithful.power_increment_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.A_eq_increment_div (k : ℕ) {z : ℝ} (hz : z ≠ 0) :
+  FixedLevelFaithful.A k z = ((z + 1) ^ k - z ^ k) / z ^ k
+'FixedLevelFaithful.A_eq_increment_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.A_ratio_lower_bound {k : ℕ} (hk : 1 ≤ k) {p q : ℝ} (hp : 0 < p) (hpq : p ≤ q) :
+  (p / q) ^ k ≤ FixedLevelFaithful.A k q / FixedLevelFaithful.A k p
+'FixedLevelFaithful.A_ratio_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.log_prime_ratio_le {p q H : ℝ} (hp : 0 < p) (hq : 0 < q) (hgap : q - p ≤ H) :
+  Real.log (q / p) ≤ H / p
+'FixedLevelFaithful.log_prime_ratio_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.avgDerivative_continuous {t d alpha : ℝ} (ht : 0 < t) (hd : 0 < d) :
+  ContinuousOn (fun u => (t + u * d) ^ (alpha - 1)) (Set.Icc 0 1)
+'FixedLevelFaithful.avgDerivative_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.power_increment_integral {t d alpha : ℝ} (_ht : 0 < t) (_hd : 0 < d) (ha : 0 < alpha) :
+  (t + d) ^ alpha - t ^ alpha = d * alpha * FixedLevelFaithful.avgDerivative t d alpha
+'FixedLevelFaithful.power_increment_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.avgDerivative_pos {t d alpha : ℝ} (ht : 0 < t) (hd : 0 < d) (ha : 0 < alpha) :
+  0 < FixedLevelFaithful.avgDerivative t d alpha
+'FixedLevelFaithful.avgDerivative_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.avgDerivative_ratio_bound {t d d' alpha : ℝ} (ht : 0 < t) (hd : 0 < d) (hdd : d ≤ d')
+  (ha0 : 0 < alpha) (ha1 : alpha < 1) :
+  ((t + d) / (t + 2 * d)) ^ (alpha - 1) ≤
+    FixedLevelFaithful.avgDerivative t d alpha / FixedLevelFaithful.avgDerivative (t + d) d' alpha
+'FixedLevelFaithful.avgDerivative_ratio_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.avgDerivative_log_ratio_bound {t d d' alpha : ℝ} (ht : 0 < t) (hd : 0 < d) (hdd : d ≤ d')
+  (ha0 : 0 < alpha) (ha1 : alpha < 1) :
+  (1 - alpha) * d / (t + 2 * d) ≤
+    Real.log (FixedLevelFaithful.avgDerivative t d alpha / FixedLevelFaithful.avgDerivative (t + d) d' alpha)
+'FixedLevelFaithful.avgDerivative_log_ratio_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.log_ordinate_ratio_bound {k : ℕ} (hk : 1 ≤ k) {p q H : ℝ} (hp : 0 < p) (hpq : p ≤ q)
+  (hgap : q - p ≤ H) : -↑k * H / p ≤ Real.log ((1 + 1 / p) ^ k * FixedLevelFaithful.A k q / FixedLevelFaithful.A k p)
+'FixedLevelFaithful.log_ordinate_ratio_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.log_log_ratio_bound {p q H : ℝ} (hp : 1 < p) (hpq : p ≤ q) (hgap : q - p ≤ H) :
+  -H / (p * Real.log p) ≤ Real.log (Real.log p / Real.log q)
+'FixedLevelFaithful.log_log_ratio_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.log_abscissa_ratio_bound {t p q H alpha : ℝ} (ht : 0 < t) (hp : 1 < p) (hpq : p ≤ q)
+  (hgap : q - p ≤ H) (ha0 : 0 < alpha) (ha1 : alpha < 1) :
+  (1 - alpha) * Real.log p / (t + 2 * Real.log p) - H / (p * Real.log p) ≤
+    Real.log
+      (((t + Real.log p) ^ alpha - t ^ alpha) / ((t + Real.log p + Real.log q) ^ alpha - (t + Real.log p) ^ alpha))
+'FixedLevelFaithful.log_abscissa_ratio_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.ordinate_increment_pos {n p k : ℕ} (hn : 0 < n) (hk : 1 ≤ k) (hp : Nat.Prime p) (hfresh : ¬p ∣ n) :
+  0 < FixedLevelFaithful.Y k (n * p) - FixedLevelFaithful.Y k n
+'FixedLevelFaithful.ordinate_increment_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.X_mul (alpha : ℝ) {n m : ℕ} (hn : 0 < n) (hm : 0 < m) :
+  FixedLevelFaithful.X alpha (n * m) = (Real.log ↑n + Real.log ↑m) ^ alpha
+'FixedLevelFaithful.X_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.slope_pos_fresh_prime {n p k : ℕ} {alpha : ℝ} (hn : 1 < n) (hk : 1 ≤ k) (hp : Nat.Prime p)
+  (hpn : ¬p ∣ n) (ha : 0 < alpha) : 0 < FixedLevelFaithful.slope k alpha n (n * p)
+'FixedLevelFaithful.slope_pos_fresh_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.local_slope_log_bound {n p q k : ℕ} {alpha H : ℝ} (hn : 1 < n) (hk : 1 ≤ k) (hp : Nat.Prime p)
+  (hq : Nat.Prime q) (hpq : p < q) (hpn : ¬p ∣ n) (hqn : ¬q ∣ n) (hgap : ↑q - ↑p ≤ H) (ha0 : 0 < alpha)
+  (ha1 : alpha < 1) :
+  FixedLevelAudit.localSlopeLowerBound (Real.log ↑n) (↑p) H alpha k ≤
+    Real.log (FixedLevelFaithful.slope k alpha (n * p) (n * p * q) / FixedLevelFaithful.slope k alpha n (n * p))
+'FixedLevelFaithful.local_slope_log_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.local_slope_strict_of_positive_bound {n p q k : ℕ} {alpha H : ℝ} (hn : 1 < n) (hk : 1 ≤ k)
+  (hp : Nat.Prime p) (hq : Nat.Prime q) (hpq : p < q) (hpn : ¬p ∣ n) (hqn : ¬q ∣ n) (hgap : ↑q - ↑p ≤ H)
+  (ha0 : 0 < alpha) (ha1 : alpha < 1)
+  (hPositive : 0 < FixedLevelAudit.localSlopeLowerBound (Real.log ↑n) (↑p) H alpha k) :
+  FixedLevelFaithful.slope k alpha n (n * p) < FixedLevelFaithful.slope k alpha (n * p) (n * p * q)
+'FixedLevelFaithful.local_slope_strict_of_positive_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+CAOrderingAllTies.parameter_antitone_all_ties (u v Ra Rb epsA epsB : ℝ) (huv : u < v)
+  (hA : Ra - epsA * u ≥ Rb - epsA * v) (hB : Rb - epsB * v ≥ Ra - epsB * u) : epsB ≤ epsA
+'CAOrderingAllTies.parameter_antitone_all_ties' depends on axioms: [propext, Classical.choice, Quot.sound]
+CAOrderingAllTies.parameter_strict_if_left_unique (u v Ra Rb epsA epsB : ℝ) (huv : u < v)
+  (hA : Ra - epsA * u > Rb - epsA * v) (hB : Rb - epsB * v ≥ Ra - epsB * u) : epsB < epsA
+'CAOrderingAllTies.parameter_strict_if_left_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+CAOrderingAllTies.parameter_strict_if_right_unique (u v Ra Rb epsA epsB : ℝ) (huv : u < v)
+  (hA : Ra - epsA * u ≥ Rb - epsA * v) (hB : Rb - epsB * v > Ra - epsB * u) : epsB < epsA
+'CAOrderingAllTies.parameter_strict_if_right_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+CAOrderingAllTies.exponent_monotone_strict_parameters (critical : ℕ → ℕ → ℝ) (valuationA valuationB : ℕ → ℕ)
+  (epsA epsB : ℝ) (horder : epsB < epsA) (presentA : ∀ (p j : ℕ), 1 ≤ j → j ≤ valuationA p → epsA ≤ critical p j)
+  (mandatoryB : ∀ (p j : ℕ), 1 ≤ j → epsB < critical p j → j ≤ valuationB p) (p : ℕ) : valuationA p ≤ valuationB p
+'CAOrderingAllTies.exponent_monotone_strict_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+CAOrderingAllTies.no_hidden_between_simple_event (maxAt : ℝ → ℕ → Prop) (Nleft Nright M : ℕ) (c : ℝ) (hLM : Nleft < M)
+  (hMR : M < Nright) (hM : ∃ epsM, maxAt epsM M)
+  (hParam : ∀ ⦃a b : ℕ⦄ ⦃ea eb : ℝ⦄, a < b → maxAt ea a → maxAt eb b → eb ≤ ea)
+  (hBefore : ∀ (epsM : ℝ), c < epsM → ∃ epsL, c < epsL ∧ epsL < epsM ∧ maxAt epsL Nleft)
+  (hAfter : ∀ epsM < c, ∃ epsR, epsM < epsR ∧ epsR < c ∧ maxAt epsR Nright)
+  (hAt : ∀ (n : ℕ), maxAt c n → n = Nleft ∨ n = Nright) : False
+'CAOrderingAllTies.no_hidden_between_simple_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+CAOrderingAllTies.new_prime_support_bracket (S : Finset ℕ) (bj N0 Nr bjnext : ℕ) (hleft : bj ∣ N0)
+  (hright : Nr ∣ bjnext) (habsent : ∀ p ∈ S, ¬p ∣ N0) (hpresent : ∀ p ∈ S, p ∣ Nr) (p : ℕ) :
+  p ∈ S → ¬p ∣ bj ∧ p ∣ bjnext
+'CAOrderingAllTies.new_prime_support_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.caObjective_pos {n : ℕ} (hn : 0 < n) (eps : ℝ) : 0 < FixedLevelFaithful.caObjective eps n
+'FixedLevelFaithful.caObjective_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.global_log_optimality {n : ℕ} {eps : ℝ} (h : FixedLevelFaithful.GlobalCAMax eps n) {m : ℕ}
+  (hm : 0 < m) :
+  Real.log (FixedLevelFaithful.rho m) - eps * Real.log ↑m ≤ Real.log (FixedLevelFaithful.rho n) - eps * Real.log ↑n
+'FixedLevelFaithful.global_log_optimality' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.ca_parameter_antitone_all_ties {a b : ℕ} {epsA epsB : ℝ} (hab : a < b)
+  (hA : FixedLevelFaithful.GlobalCAMax epsA a) (hB : FixedLevelFaithful.GlobalCAMax epsB b) : epsB ≤ epsA
+'FixedLevelFaithful.ca_parameter_antitone_all_ties' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.ca_parameter_strict_left_unique {a b : ℕ} {epsA epsB : ℝ} (hab : a < b)
+  (hA : FixedLevelFaithful.UniqueCAMax epsA a) (hB : FixedLevelFaithful.GlobalCAMax epsB b) : epsB < epsA
+'FixedLevelFaithful.ca_parameter_strict_left_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.ca_parameter_strict_right_unique {a b : ℕ} {epsA epsB : ℝ} (hab : a < b)
+  (hA : FixedLevelFaithful.GlobalCAMax epsA a) (hB : FixedLevelFaithful.UniqueCAMax epsB b) : epsB < epsA
+'FixedLevelFaithful.ca_parameter_strict_right_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.rho_lcm_mul_gcd (a b : ℕ) :
+  FixedLevelFaithful.rho (a.lcm b) * FixedLevelFaithful.rho (a.gcd b) =
+    FixedLevelFaithful.rho a * FixedLevelFaithful.rho b
+'FixedLevelFaithful.rho_lcm_mul_gcd' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.log_lcm_add_log_gcd {a b : ℕ} (ha : 0 < a) (hb : 0 < b) :
+  Real.log ↑(a.lcm b) + Real.log ↑(a.gcd b) = Real.log ↑a + Real.log ↑b
+'FixedLevelFaithful.log_lcm_add_log_gcd' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.log_rho_lcm_add_log_rho_gcd {a b : ℕ} (ha : 0 < a) (hb : 0 < b) :
+  Real.log (FixedLevelFaithful.rho (a.lcm b)) + Real.log (FixedLevelFaithful.rho (a.gcd b)) =
+    Real.log (FixedLevelFaithful.rho a) + Real.log (FixedLevelFaithful.rho b)
+'FixedLevelFaithful.log_rho_lcm_add_log_rho_gcd' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.ca_divides_of_strict_parameters {a b : ℕ} {epsA epsB : ℝ}
+  (hA : FixedLevelFaithful.GlobalCAMax epsA a) (hB : FixedLevelFaithful.GlobalCAMax epsB b) (he : epsB < epsA) : a ∣ b
+'FixedLevelFaithful.ca_divides_of_strict_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.unique_ca_divisibility {a b : ℕ} (hA : ∃ eps, FixedLevelFaithful.UniqueCAMax eps a)
+  (hB : ∃ eps, FixedLevelFaithful.UniqueCAMax eps b) (hab : a ≤ b) : a ∣ b
+'FixedLevelFaithful.unique_ca_divisibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.unique_left_ca_divisibility {a b : ℕ} (hA : ∃ eps, FixedLevelFaithful.UniqueCAMax eps a)
+  (hB : FixedLevelFaithful.CA b) (hab : a ≤ b) : a ∣ b
+'FixedLevelFaithful.unique_left_ca_divisibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.unique_right_ca_divisibility {a b : ℕ} (hA : FixedLevelFaithful.CA a)
+  (hB : ∃ eps, FixedLevelFaithful.UniqueCAMax eps b) (hab : a ≤ b) : a ∣ b
+'FixedLevelFaithful.unique_right_ca_divisibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.unique_ca_factorization_monotone {a b : ℕ} (hA : ∃ eps, FixedLevelFaithful.UniqueCAMax eps a)
+  (hB : ∃ eps, FixedLevelFaithful.UniqueCAMax eps b) (hab : a ≤ b) (p : ℕ) : a.factorization p ≤ b.factorization p
+'FixedLevelFaithful.unique_ca_factorization_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.unique_ca_support_monotone {a b : ℕ} (hA : ∃ eps, FixedLevelFaithful.UniqueCAMax eps a)
+  (hB : ∃ eps, FixedLevelFaithful.UniqueCAMax eps b) (hab : a ≤ b) (p : ℕ) : p ∣ a → p ∣ b
+'FixedLevelFaithful.unique_ca_support_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.no_hidden_actual_simple_event (Nleft Nright M : ℕ) (c : ℝ) (hLM : Nleft < M) (hMR : M < Nright)
+  (hM : FixedLevelFaithful.CA M)
+  (hBefore : ∀ (epsM : ℝ), c < epsM → ∃ epsL, c < epsL ∧ epsL < epsM ∧ FixedLevelFaithful.GlobalCAMax epsL Nleft)
+  (hAfter : ∀ epsM < c, ∃ epsR, epsM < epsR ∧ epsR < c ∧ FixedLevelFaithful.GlobalCAMax epsR Nright)
+  (hAt : ∀ (n : ℕ), FixedLevelFaithful.GlobalCAMax c n → n = Nleft ∨ n = Nright) : False
+'FixedLevelFaithful.no_hidden_actual_simple_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.no_hidden_of_stable_sides (Nleft Nright M : ℕ) (c delta : ℝ) (hdelta : 0 < delta)
+  (_hdelta_c : delta < c) (hLM : Nleft < M) (hMR : M < Nright) (hM : FixedLevelFaithful.CA M)
+  (hLeft : ∀ (eps : ℝ), c < eps → eps < c + delta → FixedLevelFaithful.GlobalCAMax eps Nleft)
+  (hRight : ∀ (eps : ℝ), c - delta < eps → eps < c → FixedLevelFaithful.GlobalCAMax eps Nright)
+  (hAt : ∀ (n : ℕ), FixedLevelFaithful.GlobalCAMax c n → n = Nleft ∨ n = Nright) : False
+'FixedLevelFaithful.no_hidden_of_stable_sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.conditional_jumps_reduced {k : ℕ} {alpha : ℝ} (ha0 : 0 < alpha)
+  (I : FixedLevelFaithful.ReducedFixedLevelInputs k alpha) :
+  (∀ (j : ℕ), I.b j ∣ I.b (j + 1)) ∧ ∀ (M J : ℕ), ∃ j, J ≤ j ∧ M ≤ FixedLevelFaithful.omega (I.b (j + 1) / I.b j)
+'FixedLevelFaithful.conditional_jumps_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.conditional_target_reduced
+  (hInputs :
+    ∀ (k : ℕ),
+      1 ≤ k → ∀ (alpha : ℝ), 0 < alpha → alpha < 1 → Nonempty (FixedLevelFaithful.ReducedFixedLevelInputs k alpha)) :
+  FixedLevelFaithful.FixedLevelTarget
+'FixedLevelFaithful.conditional_target_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.primePowerSum_ge_last {p a : ℕ} (ha : 1 ≤ a) : ↑p ^ a ≤ FixedLevelFaithful.primePowerSum p a
+'FixedLevelFaithful.primePowerSum_ge_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.criticalValue_pos {p a : ℕ} (hp : Nat.Prime p) (ha : 1 ≤ a) :
+  0 < FixedLevelFaithful.criticalValue p a
+'FixedLevelFaithful.criticalValue_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.criticalValue_upper_bound {p a : ℕ} (hp : Nat.Prime p) (ha : 1 ≤ a) :
+  FixedLevelFaithful.criticalValue p a ≤ 1 / (↑p ^ a * Real.log ↑p)
+'FixedLevelFaithful.criticalValue_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.finite_critical_pairs_above {eps : ℝ} (heps : 0 < eps) :
+  {pa | Nat.Prime pa.1 ∧ 1 ≤ pa.2 ∧ eps ≤ FixedLevelFaithful.criticalValue pa.1 pa.2}.Finite
+'FixedLevelFaithful.finite_critical_pairs_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.finite_critical_values_above {eps : ℝ} (heps : 0 < eps) :
+  ((fun pa => FixedLevelFaithful.criticalValue pa.1 pa.2) ''
+      {pa | Nat.Prime pa.1 ∧ 1 ≤ pa.2 ∧ eps ≤ FixedLevelFaithful.criticalValue pa.1 pa.2}).Finite
+'FixedLevelFaithful.finite_critical_values_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.critical_value_isolated {c : ℝ} (hc : 0 < c) :
+  ∃ eta,
+    0 < eta ∧
+      eta < c ∧
+        ∀ (p a : ℕ),
+          Nat.Prime p →
+            1 ≤ a → |FixedLevelFaithful.criticalValue p a - c| < eta → FixedLevelFaithful.criticalValue p a = c
+'FixedLevelFaithful.critical_value_isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+def FixedLevelFaithful.GlobalCAMax : ℝ → ℕ → Prop :=
+fun eps n =>
+  0 < n ∧ 0 < eps ∧ ∀ (m : ℕ), 0 < m → FixedLevelFaithful.caObjective eps m ≤ FixedLevelFaithful.caObjective eps n
+def FixedLevelFaithful.UniqueCAMax : ℝ → ℕ → Prop :=
+fun eps n =>
+  FixedLevelFaithful.GlobalCAMax eps n ∧
+    ∀ (m : ℕ), 0 < m → FixedLevelFaithful.caObjective eps m = FixedLevelFaithful.caObjective eps n → m = n
+def FixedLevelFaithful.CA : ℕ → Prop :=
+fun n => ∃ eps, FixedLevelFaithful.GlobalCAMax eps n
+def FixedLevelFaithful.D : ℕ → Prop :=
+fun n => FixedLevelFaithful.CA n ∧ 55440 ≤ n
+def FixedLevelFaithful.Contact : ℕ → ℝ → ℕ → Prop :=
+fun k alpha n =>
+  n ≠ 55440 ∧
+    FixedLevelFaithful.GlobalContact FixedLevelFaithful.D (FixedLevelFaithful.X alpha) (FixedLevelFaithful.Y k) n
+def FixedLevelFaithful.ContactEnumeration : ℕ → ℝ → (ℕ → ℕ) → Prop :=
+fun k alpha b => StrictMono b ∧ ∀ (n : ℕ), FixedLevelFaithful.Contact k alpha n ↔ ∃ j, b j = n
+def FixedLevelFaithful.FixedLevelTarget : Prop :=
+∀ (k : ℕ),
+  1 ≤ k →
+    ∀ (alpha : ℝ),
+      0 < alpha →
+        alpha < 1 →
+          ∃ b,
+            FixedLevelFaithful.ContactEnumeration k alpha b ∧
+              (∀ (j : ℕ), b j ∣ b (j + 1)) ∧ ∀ (M J : ℕ), ∃ j, J ≤ j ∧ M ≤ FixedLevelFaithful.omega (b (j + 1) / b j)
+structure FixedLevelFaithful.ReducedFixedLevelInputs (k : ℕ) (alpha : ℝ) : Type
+number of parameters: 2
+fields:
+  FixedLevelFaithful.ReducedFixedLevelInputs.b : ℕ → ℕ
+  FixedLevelFaithful.ReducedFixedLevelInputs.enumeration : FixedLevelFaithful.ContactEnumeration k alpha self.b
+  FixedLevelFaithful.ReducedFixedLevelInputs.contact_unique : ∀ (n : ℕ),
+      FixedLevelFaithful.Contact k alpha n → ∃ eps, FixedLevelFaithful.UniqueCAMax eps n
+  FixedLevelFaithful.ReducedFixedLevelInputs.blocks : ∀ (M J : ℕ),
+      ∃ B,
+        M ≤ B.r ∧
+          self.b J ≤ B.state 0 ∧
+            ∀ (i : ℕ),
+              i + 2 ≤ B.r →
+                (FixedLevelFaithful.Y k (B.state (i + 1)) - FixedLevelFaithful.Y k (B.state i)) /
+                    (FixedLevelFaithful.X alpha (B.state (i + 1)) - FixedLevelFaithful.X alpha (B.state i)) <
+                  (FixedLevelFaithful.Y k (B.state (i + 2)) - FixedLevelFaithful.Y k (B.state (i + 1))) /
+                    (FixedLevelFaithful.X alpha (B.state (i + 2)) - FixedLevelFaithful.X alpha (B.state (i + 1)))
+constructor:
+  FixedLevelFaithful.ReducedFixedLevelInputs.mk {k : ℕ} {alpha : ℝ} (b : ℕ → ℕ)
+    (enumeration : FixedLevelFaithful.ContactEnumeration k alpha b)
+    (contact_unique : ∀ (n : ℕ), FixedLevelFaithful.Contact k alpha n → ∃ eps, FixedLevelFaithful.UniqueCAMax eps n)
+    (blocks :
+      ∀ (M J : ℕ),
+        ∃ B,
+          M ≤ B.r ∧
+            b J ≤ B.state 0 ∧
+              ∀ (i : ℕ),
+                i + 2 ≤ B.r →
+                  (FixedLevelFaithful.Y k (B.state (i + 1)) - FixedLevelFaithful.Y k (B.state i)) /
+                      (FixedLevelFaithful.X alpha (B.state (i + 1)) - FixedLevelFaithful.X alpha (B.state i)) <
+                    (FixedLevelFaithful.Y k (B.state (i + 2)) - FixedLevelFaithful.Y k (B.state (i + 1))) /
+                      (FixedLevelFaithful.X alpha (B.state (i + 2)) - FixedLevelFaithful.X alpha (B.state (i + 1)))) :
+    FixedLevelFaithful.ReducedFixedLevelInputs k alpha
+def FixedLevelFaithful.primePowerSum : ℕ → ℕ → ℝ :=
+fun p a => ∑ j ∈ Finset.range a, ↑p ^ (j + 1)
+def FixedLevelFaithful.criticalValue : ℕ → ℕ → ℝ :=
+fun p a => Real.log (1 + 1 / FixedLevelFaithful.primePowerSum p a) / Real.log ↑p
+FixedLevelFaithful.rho_eq_sum_inv_divisors {n : ℕ} (hn : 0 < n) : FixedLevelFaithful.rho n = ∑ d ∈ n.divisors, (↑d)⁻¹
+'FixedLevelFaithful.rho_eq_sum_inv_divisors' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.rho_le_harmonic {n : ℕ} (hn : 0 < n) : FixedLevelFaithful.rho n ≤ ↑(harmonic n)
+'FixedLevelFaithful.rho_le_harmonic' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.rho_le_one_add_log {n : ℕ} (hn : 0 < n) : FixedLevelFaithful.rho n ≤ 1 + Real.log ↑n
+'FixedLevelFaithful.rho_le_one_add_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.caObjective_tendsto_zero {eps : ℝ} (heps : 0 < eps) :
+  Filter.Tendsto (FixedLevelFaithful.caObjective eps) Filter.atTop (nhds 0)
+'FixedLevelFaithful.caObjective_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.exists_globalCAMax {eps : ℝ} (heps : 0 < eps) : ∃ n, FixedLevelFaithful.GlobalCAMax eps n
+'FixedLevelFaithful.exists_globalCAMax' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.harmonic_le_rho_factorial (n : ℕ) : ↑(harmonic n) ≤ FixedLevelFaithful.rho n.factorial
+'FixedLevelFaithful.harmonic_le_rho_factorial' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.rho_unbounded (R : ℝ) : ∃ n, 0 < n ∧ R < FixedLevelFaithful.rho n
+'FixedLevelFaithful.rho_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.exists_positive_parameter_above {n : ℕ} (hn : 0 < n) {R : ℝ} (hR : R < FixedLevelFaithful.rho n) :
+  ∃ eps, 0 < eps ∧ R < FixedLevelFaithful.caObjective eps n
+'FixedLevelFaithful.exists_positive_parameter_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.caObjective_le_rho {n : ℕ} (hn : 0 < n) {eps : ℝ} (heps : 0 < eps) :
+  FixedLevelFaithful.caObjective eps n ≤ FixedLevelFaithful.rho n
+'FixedLevelFaithful.caObjective_le_rho' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.ca_rho_unbounded (R : ℝ) : ∃ n, FixedLevelFaithful.CA n ∧ R < FixedLevelFaithful.rho n
+'FixedLevelFaithful.ca_rho_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.rho_le_self {n : ℕ} (hn : 0 < n) : FixedLevelFaithful.rho n ≤ ↑n
+'FixedLevelFaithful.rho_le_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.D_rho_unbounded (R : ℝ) : ∃ n, FixedLevelFaithful.D n ∧ R < FixedLevelFaithful.rho n
+'FixedLevelFaithful.D_rho_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.localSlopeLowerBound_pos_of_size {t p H alpha : ℝ} {k : ℕ} (ht : 0 < t) (hp : 0 < p) (hH : 0 ≤ H)
+  (ha : alpha < 1) (hsize : t ≤ 5 * p) (hlog : 1 ≤ Real.log p) (hlogsize : 2 * Real.log p ≤ p)
+  (hmargin : 6 * (↑k + 1) * H < (1 - alpha) * Real.log p) : 0 < FixedLevelAudit.localSlopeLowerBound t p H alpha k
+'FixedLevelFaithful.localSlopeLowerBound_pos_of_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.eventually_localSlopeLowerBound_pos {H alpha : ℝ} (k : ℕ) (hH : 0 ≤ H) (ha : alpha < 1) :
+  ∀ᶠ (p : ℝ) in Filter.atTop, ∀ (t : ℝ), 0 < t → t ≤ 5 * p → 0 < FixedLevelAudit.localSlopeLowerBound t p H alpha k
+'FixedLevelFaithful.eventually_localSlopeLowerBound_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.eventually_local_slope_strict {H alpha : ℝ} {k : ℕ} (hk : 1 ≤ k) (ha0 : 0 < alpha) (ha1 : alpha < 1)
+  (hH : 0 ≤ H) :
+  ∃ P,
+    ∀ (n p q : ℕ),
+      P ≤ p →
+        1 < n →
+          Nat.Prime p →
+            Nat.Prime q →
+              p < q →
+                ¬p ∣ n →
+                  ¬q ∣ n →
+                    ↑q - ↑p ≤ H →
+                      Real.log ↑n ≤ 5 * ↑p →
+                        FixedLevelFaithful.slope k alpha n (n * p) <
+                          FixedLevelFaithful.slope k alpha (n * p) (n * p * q)
+'FixedLevelFaithful.eventually_local_slope_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.D_Y_unbounded {k : ℕ} (hk : 1 ≤ k) (R : ℝ) :
+  ∃ n, FixedLevelFaithful.D n ∧ R < FixedLevelFaithful.Y k n
+'FixedLevelFaithful.D_Y_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.contact_parameter_pos {n k : ℕ} {alpha lam : ℝ} (hk : 1 ≤ k) (hlam : 0 ≤ lam)
+  (hmax :
+    ∀ (m : ℕ),
+      FixedLevelFaithful.D m →
+        FixedLevelFaithful.Y k m - lam * FixedLevelFaithful.X alpha m ≤
+          FixedLevelFaithful.Y k n - lam * FixedLevelFaithful.X alpha n) :
+  0 < lam
+'FixedLevelFaithful.contact_parameter_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.strict_rpow_tangent {x y alpha : ℝ} (hx : 0 < x) (hy : 0 < y) (hne : y ≠ x) (ha0 : 0 < alpha)
+  (ha1 : alpha < 1) : y ^ alpha - x ^ alpha < alpha * x ^ (alpha - 1) * (y - x)
+'FixedLevelFaithful.strict_rpow_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.pow_log_tangent {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (k : ℕ) :
+  ↑k * a ^ k * (Real.log b - Real.log a) ≤ b ^ k - a ^ k
+'FixedLevelFaithful.pow_log_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.contact_strict_log_on_D {n k : ℕ} {alpha : ℝ} (hk : 1 ≤ k) (ha0 : 0 < alpha) (ha1 : alpha < 1)
+  (hc : FixedLevelFaithful.Contact k alpha n) :
+  ∃ eps,
+    0 < eps ∧
+      ∀ (m : ℕ),
+        FixedLevelFaithful.D m →
+          m ≠ n →
+            Real.log (FixedLevelFaithful.rho m) - eps * Real.log ↑m <
+              Real.log (FixedLevelFaithful.rho n) - eps * Real.log ↑n
+'FixedLevelFaithful.contact_strict_log_on_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.uniqueCAMax_of_strict_on_D {n : ℕ} {eps : ℝ} (hnD : FixedLevelFaithful.D n) (hne : n ≠ 55440)
+  (heps : 0 < eps) (hReference : FixedLevelFaithful.CA 55440)
+  (hstrict :
+    ∀ (m : ℕ),
+      FixedLevelFaithful.D m →
+        m ≠ n →
+          Real.log (FixedLevelFaithful.rho m) - eps * Real.log ↑m <
+            Real.log (FixedLevelFaithful.rho n) - eps * Real.log ↑n) :
+  FixedLevelFaithful.UniqueCAMax eps n
+'FixedLevelFaithful.uniqueCAMax_of_strict_on_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.contact_unique_of_reference {n k : ℕ} {alpha : ℝ} (hk : 1 ≤ k) (ha0 : 0 < alpha) (ha1 : alpha < 1)
+  (hReference : FixedLevelFaithful.CA 55440) (hc : FixedLevelFaithful.Contact k alpha n) :
+  ∃ eps, FixedLevelFaithful.UniqueCAMax eps n
+'FixedLevelFaithful.contact_unique_of_reference' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.X_tendsto_atTop {alpha : ℝ} (ha : 0 < alpha) :
+  Filter.Tendsto (FixedLevelFaithful.X alpha) Filter.atTop Filter.atTop
+'FixedLevelFaithful.X_tendsto_atTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.X_pos_on_D {alpha : ℝ} {n : ℕ} (hn : FixedLevelFaithful.D n) : 0 < FixedLevelFaithful.X alpha n
+'FixedLevelFaithful.X_pos_on_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.contact_objective_tendsto_atBot {k : ℕ} {alpha lam : ℝ} (ha : 0 < alpha)
+  (hgrowth : FixedLevelFaithful.SublinearContactGrowth k alpha) (hlam : 0 < lam) :
+  Filter.Tendsto (fun n => FixedLevelFaithful.Y k n - lam * FixedLevelFaithful.X alpha n) Filter.atTop Filter.atBot
+'FixedLevelFaithful.contact_objective_tendsto_atBot' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.exists_max_on_nat_of_tendsto_atBot (Allowed : ℕ → Prop) (f : ℕ → ℝ) (hAllowed : ∃ a, Allowed a)
+  (hf : Filter.Tendsto f Filter.atTop Filter.atBot) : ∃ n, Allowed n ∧ ∀ (m : ℕ), Allowed m → f m ≤ f n
+'FixedLevelFaithful.exists_max_on_nat_of_tendsto_atBot' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.exists_contact_support_max {k : ℕ} {alpha lam : ℝ} (ha : 0 < alpha)
+  (hgrowth : FixedLevelFaithful.SublinearContactGrowth k alpha) (hlam : 0 < lam) :
+  ∃ n,
+    FixedLevelFaithful.D n ∧
+      ∀ (m : ℕ),
+        FixedLevelFaithful.D m →
+          FixedLevelFaithful.Y k m - lam * FixedLevelFaithful.X alpha m ≤
+            FixedLevelFaithful.Y k n - lam * FixedLevelFaithful.X alpha n
+'FixedLevelFaithful.exists_contact_support_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.contacts_cofinal_of_sublinear {k : ℕ} {alpha : ℝ} (hk : 1 ≤ k) (ha : 0 < alpha)
+  (hgrowth : FixedLevelFaithful.SublinearContactGrowth k alpha) (A : ℕ) :
+  ∃ n, A < n ∧ FixedLevelFaithful.Contact k alpha n
+'FixedLevelFaithful.contacts_cofinal_of_sublinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.contactEnumeration_of_sublinear {k : ℕ} {alpha : ℝ} (hk : 1 ≤ k) (ha : 0 < alpha)
+  (hgrowth : FixedLevelFaithful.SublinearContactGrowth k alpha) : ∃ b, FixedLevelFaithful.ContactEnumeration k alpha b
+'FixedLevelFaithful.contactEnumeration_of_sublinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.caObjective_mul {m n : ℕ} (h : m.Coprime n) (eps : ℝ) :
+  FixedLevelFaithful.caObjective eps (m * n) =
+    FixedLevelFaithful.caObjective eps m * FixedLevelFaithful.caObjective eps n
+'FixedLevelFaithful.caObjective_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.caArithmetic_multiplicative (eps : ℝ) : (FixedLevelFaithful.caArithmetic eps).IsMultiplicative
+'FixedLevelFaithful.caArithmetic_multiplicative' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.caObjective_prod_factorization {n : ℕ} (hn : 0 < n) (eps : ℝ) :
+  FixedLevelFaithful.caObjective eps n =
+    ∏ p ∈ n.primeFactors, FixedLevelFaithful.caObjective eps (p ^ n.factorization p)
+'FixedLevelFaithful.caObjective_prod_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.caObjective_prod_on_superset {n : ℕ} (hn : 0 < n) (eps : ℝ) (S : Finset ℕ)
+  (hS : n.primeFactors ⊆ S) :
+  FixedLevelFaithful.caObjective eps n = ∏ p ∈ S, FixedLevelFaithful.caObjective eps (p ^ n.factorization p)
+'FixedLevelFaithful.caObjective_prod_on_superset' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.globalCAMax_prime_power {n p : ℕ} {eps : ℝ} (hn : FixedLevelFaithful.GlobalCAMax eps n)
+  (hp : Nat.Prime p) (a : ℕ) :
+  FixedLevelFaithful.caObjective eps (p ^ a) ≤ FixedLevelFaithful.caObjective eps (p ^ n.factorization p)
+'FixedLevelFaithful.globalCAMax_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.globalCAMax_iff_prime_power {n : ℕ} {eps : ℝ} (hn : 0 < n) (heps : 0 < eps) :
+  FixedLevelFaithful.GlobalCAMax eps n ↔
+    ∀ (p : ℕ),
+      Nat.Prime p →
+        ∀ (a : ℕ),
+          FixedLevelFaithful.caObjective eps (p ^ a) ≤ FixedLevelFaithful.caObjective eps (p ^ n.factorization p)
+'FixedLevelFaithful.globalCAMax_iff_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.primePowerSum_succ_sigma {p a : ℕ} (hp : Nat.Prime p) :
+  FixedLevelFaithful.primePowerSum p (a + 1) = ↑p * ↑(FixedLevelFaithful.sigma (p ^ a))
+'FixedLevelFaithful.primePowerSum_succ_sigma' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.sigma_prime_pow_eq_one_add_sum {p a : ℕ} (hp : Nat.Prime p) :
+  ↑(FixedLevelFaithful.sigma (p ^ (a + 1))) = 1 + FixedLevelFaithful.primePowerSum p (a + 1)
+'FixedLevelFaithful.sigma_prime_pow_eq_one_add_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.rho_prime_pow_succ {p a : ℕ} (hp : Nat.Prime p) :
+  FixedLevelFaithful.rho (p ^ (a + 1)) =
+    FixedLevelFaithful.rho (p ^ a) * (1 + 1 / FixedLevelFaithful.primePowerSum p (a + 1))
+'FixedLevelFaithful.rho_prime_pow_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.log_caObjective_prime_pow_step {p a : ℕ} (hp : Nat.Prime p) (eps : ℝ) :
+  Real.log (FixedLevelFaithful.caObjective eps (p ^ (a + 1))) - Real.log (FixedLevelFaithful.caObjective eps (p ^ a)) =
+    (FixedLevelFaithful.criticalValue p (a + 1) - eps) * Real.log ↑p
+'FixedLevelFaithful.log_caObjective_prime_pow_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.primePowerSum_lt_succ {p a : ℕ} (hp : Nat.Prime p) :
+  FixedLevelFaithful.primePowerSum p a < FixedLevelFaithful.primePowerSum p (a + 1)
+'FixedLevelFaithful.primePowerSum_lt_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.criticalValue_succ_lt {p a : ℕ} (hp : Nat.Prime p) (ha : 1 ≤ a) :
+  FixedLevelFaithful.criticalValue p (a + 1) < FixedLevelFaithful.criticalValue p a
+'FixedLevelFaithful.criticalValue_succ_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.criticalValue_antitone_exponent {p a b : ℕ} (hp : Nat.Prime p) (ha : 1 ≤ a) (hab : a ≤ b) :
+  FixedLevelFaithful.criticalValue p b ≤ FixedLevelFaithful.criticalValue p a
+'FixedLevelFaithful.criticalValue_antitone_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.prime_power_max_iff_boundary {p e : ℕ} {eps : ℝ} (hp : Nat.Prime p) :
+  (∀ (a : ℕ), FixedLevelFaithful.caObjective eps (p ^ a) ≤ FixedLevelFaithful.caObjective eps (p ^ e)) ↔
+    FixedLevelFaithful.ExponentBoundary eps p e
+'FixedLevelFaithful.prime_power_max_iff_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.globalCAMax_iff_exponent_boundaries {n : ℕ} {eps : ℝ} (hn : 0 < n) (heps : 0 < eps) :
+  FixedLevelFaithful.GlobalCAMax eps n ↔
+    ∀ (p : ℕ), Nat.Prime p → FixedLevelFaithful.ExponentBoundary eps p (n.factorization p)
+'FixedLevelFaithful.globalCAMax_iff_exponent_boundaries' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.exponent_boundary_eq_of_noncritical {p e f : ℕ} {eps : ℝ} (hp : Nat.Prime p)
+  (he : FixedLevelFaithful.ExponentBoundary eps p e) (hf : FixedLevelFaithful.ExponentBoundary eps p f)
+  (hno : ∀ (a : ℕ), 1 ≤ a → FixedLevelFaithful.criticalValue p a ≠ eps) : e = f
+'FixedLevelFaithful.exponent_boundary_eq_of_noncritical' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.exists_uniqueCAMax_of_noncritical {eps : ℝ} (heps : 0 < eps)
+  (hno : ∀ (p a : ℕ), Nat.Prime p → 1 ≤ a → FixedLevelFaithful.criticalValue p a ≠ eps) :
+  ∃ n, FixedLevelFaithful.UniqueCAMax eps n
+'FixedLevelFaithful.exists_uniqueCAMax_of_noncritical' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.uniqueCAMax_of_strict_boundaries {n : ℕ} {eps : ℝ} (hn : 0 < n) (heps : 0 < eps)
+  (hstrict :
+    ∀ (p : ℕ),
+      Nat.Prime p →
+        FixedLevelFaithful.criticalValue p (n.factorization p + 1) < eps ∧
+          (n.factorization p = 0 ∨ eps < FixedLevelFaithful.criticalValue p (n.factorization p))) :
+  FixedLevelFaithful.UniqueCAMax eps n
+'FixedLevelFaithful.uniqueCAMax_of_strict_boundaries' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.critical_lt_thirtieth_of_power_lt {p a : ℕ} (hp : Nat.Prime p) (ha : 1 ≤ a)
+  (hpow : (1 + 1 / FixedLevelFaithful.primePowerSum p a) ^ 30 < ↑p) : FixedLevelFaithful.criticalValue p a < 1 / 30
+'FixedLevelFaithful.critical_lt_thirtieth_of_power_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.thirtieth_lt_critical_of_power_lt {p a : ℕ} (hp : Nat.Prime p)
+  (hpow : ↑p < (1 + 1 / FixedLevelFaithful.primePowerSum p a) ^ 30) : 1 / 30 < FixedLevelFaithful.criticalValue p a
+'FixedLevelFaithful.thirtieth_lt_critical_of_power_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.critical_first_lt_thirtieth_of_large {p : ℕ} (hp : Nat.Prime p) (hp13 : 13 ≤ p) :
+  FixedLevelFaithful.criticalValue p 1 < 1 / 30
+'FixedLevelFaithful.critical_first_lt_thirtieth_of_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.reference_factorization :
+  Nat.factorization 55440 = ((((fun₀ | 2 => 4) + fun₀ | 3 => 2) + fun₀ | 5 => 1) + fun₀ | 7 => 1) + fun₀ | 11 => 1
+'FixedLevelFaithful.reference_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.reference_strict_boundaries (p : ℕ) :
+  Nat.Prime p →
+    FixedLevelFaithful.criticalValue p ((Nat.factorization 55440) p + 1) < 1 / 30 ∧
+      ((Nat.factorization 55440) p = 0 ∨ 1 / 30 < FixedLevelFaithful.criticalValue p ((Nat.factorization 55440) p))
+'FixedLevelFaithful.reference_strict_boundaries' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.reference_uniqueCAMax : FixedLevelFaithful.UniqueCAMax (1 / 30) 55440
+'FixedLevelFaithful.reference_uniqueCAMax' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.reference_CA : FixedLevelFaithful.CA 55440
+'FixedLevelFaithful.reference_CA' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.contact_unique {n k : ℕ} {alpha : ℝ} (hk : 1 ≤ k) (ha0 : 0 < alpha) (ha1 : alpha < 1)
+  (hc : FixedLevelFaithful.Contact k alpha n) : ∃ eps, FixedLevelFaithful.UniqueCAMax eps n
+'FixedLevelFaithful.contact_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.exactly_two_at_simple_first_event {p : ℕ} (hp : Nat.Prime p)
+  (hsimple :
+    ∀ (q a : ℕ),
+      Nat.Prime q →
+        1 ≤ a → FixedLevelFaithful.criticalValue q a = FixedLevelFaithful.criticalValue p 1 → q = p ∧ a = 1) :
+  ∃ L,
+    0 < L ∧
+      ¬p ∣ L ∧
+        FixedLevelFaithful.GlobalCAMax (FixedLevelFaithful.criticalValue p 1) L ∧
+          FixedLevelFaithful.GlobalCAMax (FixedLevelFaithful.criticalValue p 1) (L * p) ∧
+            ∀ (n : ℕ), FixedLevelFaithful.GlobalCAMax (FixedLevelFaithful.criticalValue p 1) n ↔ n = L ∨ n = L * p
+'FixedLevelFaithful.exactly_two_at_simple_first_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.simple_first_transition {p : ℕ} (hp : Nat.Prime p)
+  (hsimple :
+    ∀ (q a : ℕ),
+      Nat.Prime q →
+        1 ≤ a → FixedLevelFaithful.criticalValue q a = FixedLevelFaithful.criticalValue p 1 → q = p ∧ a = 1) :
+  Nonempty (FixedLevelFaithful.SimpleFirstTransition p (FixedLevelFaithful.criticalValue p 1))
+'FixedLevelFaithful.simple_first_transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.block_label_fresh_at {Allowed : ℕ → Prop} (B : FixedLevelFaithful.CleanPrimeBlock Allowed)
+  (j : Fin B.r) (i : ℕ) : i ≤ ↑j → ¬B.label j ∣ B.state i
+'FixedLevelFaithful.block_label_fresh_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.reducedInputs_of_growth_and_sized_blocks {k : ℕ} {alpha : ℝ} (hk : 1 ≤ k) (ha0 : 0 < alpha)
+  (ha1 : alpha < 1) (hgrowth : FixedLevelFaithful.SublinearContactGrowth k alpha)
+  (hblocks : FixedLevelFaithful.CofinalSizedCleanBlocks) : Nonempty (FixedLevelFaithful.ReducedFixedLevelInputs k alpha)
+'FixedLevelFaithful.reducedInputs_of_growth_and_sized_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.fixed_level_of_growth_and_sized_clean_blocks
+  (hgrowth :
+    ∀ (k : ℕ), 1 ≤ k → ∀ (alpha : ℝ), 0 < alpha → alpha < 1 → FixedLevelFaithful.SublinearContactGrowth k alpha)
+  (hblocks : FixedLevelFaithful.CofinalSizedCleanBlocks) : FixedLevelFaithful.FixedLevelTarget
+'FixedLevelFaithful.fixed_level_of_growth_and_sized_clean_blocks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FixedLevelFaithful.contact_enumeration_and_divisibility {k : ℕ} {alpha : ℝ} (hk : 1 ≤ k) (ha0 : 0 < alpha)
+  (ha1 : alpha < 1) (hgrowth : FixedLevelFaithful.SublinearContactGrowth k alpha) :
+  ∃ b, FixedLevelFaithful.ContactEnumeration k alpha b ∧ ∀ (j : ℕ), b j ∣ b (j + 1)
+'FixedLevelFaithful.contact_enumeration_and_divisibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+def FixedLevelFaithful.FixedLevelTarget : Prop :=
+∀ (k : ℕ),
+  1 ≤ k →
+    ∀ (alpha : ℝ),
+      0 < alpha →
+        alpha < 1 →
+          ∃ b,
+            FixedLevelFaithful.ContactEnumeration k alpha b ∧
+              (∀ (j : ℕ), b j ∣ b (j + 1)) ∧ ∀ (M J : ℕ), ∃ j, J ≤ j ∧ M ≤ FixedLevelFaithful.omega (b (j + 1) / b j)
+def FixedLevelFaithful.SublinearContactGrowth : ℕ → ℝ → Prop :=
+fun k alpha => Filter.Tendsto (fun n => FixedLevelFaithful.Y k n / FixedLevelFaithful.X alpha n) Filter.atTop (nhds 0)
+def FixedLevelFaithful.CofinalSizedCleanBlocks : Prop :=
+∀ (M : ℕ),
+  ∃ H,
+    0 ≤ H ∧
+      ∀ (P A : ℕ),
+        ∃ B,
+          M ≤ B.r ∧
+            A ≤ B.state 0 ∧
+              (∀ (i : Fin B.r), P ≤ B.label i) ∧
+                StrictMono B.label ∧
+                  (∀ (i j : Fin B.r), ↑(B.label j) - ↑(B.label i) ≤ H) ∧
+                    ∀ (i : Fin B.r), Real.log ↑(B.state ↑i) ≤ 5 * ↑(B.label i)
+structure FixedLevelFaithful.ReducedFixedLevelInputs (k : ℕ) (alpha : ℝ) : Type
+number of parameters: 2
+fields:
+  FixedLevelFaithful.ReducedFixedLevelInputs.b : ℕ → ℕ
+  FixedLevelFaithful.ReducedFixedLevelInputs.enumeration : FixedLevelFaithful.ContactEnumeration k alpha self.b
+  FixedLevelFaithful.ReducedFixedLevelInputs.contact_unique : ∀ (n : ℕ),
+      FixedLevelFaithful.Contact k alpha n → ∃ eps, FixedLevelFaithful.UniqueCAMax eps n
+  FixedLevelFaithful.ReducedFixedLevelInputs.blocks : ∀ (M J : ℕ),
+      ∃ B,
+        M ≤ B.r ∧
+          self.b J ≤ B.state 0 ∧
+            ∀ (i : ℕ),
+              i + 2 ≤ B.r →
+                (FixedLevelFaithful.Y k (B.state (i + 1)) - FixedLevelFaithful.Y k (B.state i)) /
+                    (FixedLevelFaithful.X alpha (B.state (i + 1)) - FixedLevelFaithful.X alpha (B.state i)) <
+                  (FixedLevelFaithful.Y k (B.state (i + 2)) - FixedLevelFaithful.Y k (B.state (i + 1))) /
+                    (FixedLevelFaithful.X alpha (B.state (i + 2)) - FixedLevelFaithful.X alpha (B.state (i + 1)))
+constructor:
+  FixedLevelFaithful.ReducedFixedLevelInputs.mk {k : ℕ} {alpha : ℝ} (b : ℕ → ℕ)
+    (enumeration : FixedLevelFaithful.ContactEnumeration k alpha b)
+    (contact_unique : ∀ (n : ℕ), FixedLevelFaithful.Contact k alpha n → ∃ eps, FixedLevelFaithful.UniqueCAMax eps n)
+    (blocks :
+      ∀ (M J : ℕ),
+        ∃ B,
+          M ≤ B.r ∧
+            b J ≤ B.state 0 ∧
+              ∀ (i : ℕ),
+                i + 2 ≤ B.r →
+                  (FixedLevelFaithful.Y k (B.state (i + 1)) - FixedLevelFaithful.Y k (B.state i)) /
+                      (FixedLevelFaithful.X alpha (B.state (i + 1)) - FixedLevelFaithful.X alpha (B.state i)) <
+                    (FixedLevelFaithful.Y k (B.state (i + 2)) - FixedLevelFaithful.Y k (B.state (i + 1))) /
+                      (FixedLevelFaithful.X alpha (B.state (i + 2)) - FixedLevelFaithful.X alpha (B.state (i + 1)))) :
+    FixedLevelFaithful.ReducedFixedLevelInputs k alpha
+structure FixedLevelFaithful.SimpleFirstTransition (p : ℕ) (c : ℝ) : Type
+number of parameters: 2
+fields:
+  FixedLevelFaithful.SimpleFirstTransition.left : ℕ
+  FixedLevelFaithful.SimpleFirstTransition.left_pos : 0 < self.left
+  FixedLevelFaithful.SimpleFirstTransition.fresh : ¬p ∣ self.left
+  FixedLevelFaithful.SimpleFirstTransition.delta : ℝ
+  FixedLevelFaithful.SimpleFirstTransition.delta_pos : 0 < self.delta
+  FixedLevelFaithful.SimpleFirstTransition.delta_lt : self.delta < c
+  FixedLevelFaithful.SimpleFirstTransition.left_unique : ∀ (eps : ℝ),
+      c < eps → eps < c + self.delta → FixedLevelFaithful.UniqueCAMax eps self.left
+  FixedLevelFaithful.SimpleFirstTransition.right_unique : ∀ (eps : ℝ),
+      c - self.delta < eps → eps < c → FixedLevelFaithful.UniqueCAMax eps (self.left * p)
+  FixedLevelFaithful.SimpleFirstTransition.at_event : ∀ (n : ℕ),
+      FixedLevelFaithful.GlobalCAMax c n ↔ n = self.left ∨ n = self.left * p
+  FixedLevelFaithful.SimpleFirstTransition.consecutive : ∀ (m : ℕ),
+      FixedLevelFaithful.CA m → ¬(self.left < m ∧ m < self.left * p)
+constructor:
+  FixedLevelFaithful.SimpleFirstTransition.mk {p : ℕ} {c : ℝ} (left : ℕ) (left_pos : 0 < left) (fresh : ¬p ∣ left)
+    (delta : ℝ) (delta_pos : 0 < delta) (delta_lt : delta < c)
+    (left_unique : ∀ (eps : ℝ), c < eps → eps < c + delta → FixedLevelFaithful.UniqueCAMax eps left)
+    (right_unique : ∀ (eps : ℝ), c - delta < eps → eps < c → FixedLevelFaithful.UniqueCAMax eps (left * p))
+    (at_event : ∀ (n : ℕ), FixedLevelFaithful.GlobalCAMax c n ↔ n = left ∨ n = left * p)
+    (consecutive : ∀ (m : ℕ), FixedLevelFaithful.CA m → ¬(left < m ∧ m < left * p)) :
+    FixedLevelFaithful.SimpleFirstTransition p c
+def FixedLevelFaithful.AdmissiblePositiveShifts : {K : ℕ} → (Fin K → ℕ) → Prop :=
+fun {K} h => Function.Injective h ∧ (∀ (i : Fin K), 0 < h i) ∧ ∀ (p : ℕ), Nat.Prime p → ∃ a, ∀ (i : Fin K), ¬p ∣ a + h i
+def FixedLevelFaithful.clusterStarts : {K : ℕ} → (Fin K → ℕ) → ℕ → ℕ → Finset ℕ :=
+fun {K} h m T => {v ∈ Finset.Icc T (2 * T) | m ≤ {i | Nat.Prime (v + h i)}.card}
+def FixedLevelFaithful.QuantitativeMaynardRequired : Prop :=
+∀ (m : ℕ),
+  2 ≤ m →
+    ∃ K,
+      m ≤ K ∧
+        ∀ (h : Fin K → ℕ),
+          FixedLevelFaithful.AdmissiblePositiveShifts h →
+            ∃ c,
+              0 < c ∧
+                ∃ T₀,
+                  2 ≤ T₀ ∧ ∀ (T : ℕ), T₀ ≤ T → c * ↑T / Real.log ↑T ^ K ≤ ↑(FixedLevelFaithful.clusterStarts h m T).card
+FixedLevelFaithful.nat_rpow_tsum_le {s : ℝ} (hs : 1 < s) : ∑' (n : ℕ), ↑n ^ (-s) ≤ 1 + 1 / (s - 1)
+'FixedLevelFaithful.nat_rpow_tsum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.finite_euler_product_le {s : ℝ} (hs : 1 < s) (S : Finset ℕ) (hS : ∀ p ∈ S, Nat.Prime p) :
+  ∏ p ∈ S, (1 - ↑p ^ (-s))⁻¹ ≤ 1 + 1 / (s - 1)
+'FixedLevelFaithful.finite_euler_product_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.rho_prime_pow_le_euler {p a : ℕ} (hp : Nat.Prime p) : FixedLevelFaithful.rho (p ^ a) ≤ ↑p / (↑p - 1)
+'FixedLevelFaithful.rho_prime_pow_le_euler' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.log_rho_prime_pow_le {p a : ℕ} (hp : Nat.Prime p) :
+  Real.log (FixedLevelFaithful.rho (p ^ a)) ≤ 2 / ↑p
+'FixedLevelFaithful.log_rho_prime_pow_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.log_rho_eq_sum {n : ℕ} (hn : 0 < n) :
+  Real.log (FixedLevelFaithful.rho n) = ∑ p ∈ n.primeFactors, Real.log (FixedLevelFaithful.rho (p ^ n.factorization p))
+'FixedLevelFaithful.log_rho_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.primeFactors_card_log_two_le {n : ℕ} (hn : 0 < n) : ↑n.primeFactors.card * Real.log 2 ≤ Real.log ↑n
+'FixedLevelFaithful.primeFactors_card_log_two_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.sum_prime_rpow_le_log_bound {s : ℝ} (hs : 1 < s) (S : Finset ℕ) (hS : ∀ p ∈ S, Nat.Prime p) :
+  ∑ p ∈ S, ↑p ^ (-s) ≤ Real.log (1 + 1 / (s - 1))
+'FixedLevelFaithful.sum_prime_rpow_le_log_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.small_prime_reciprocal_bound {p : ℕ} (hp : Nat.Prime p) {y : ℝ} (hy : 1 < y) (hpy : ↑p ≤ y) :
+  2 / ↑p ≤ 4 * ↑p ^ (-(1 + Real.log 2 / Real.log y))
+'FixedLevelFaithful.small_prime_reciprocal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.log_rho_bound_at_cutoff {n : ℕ} (hn : 0 < n) {y : ℝ} (hy : 1 < y) :
+  Real.log (FixedLevelFaithful.rho n) ≤ 4 * Real.log (1 + Real.log y / Real.log 2) + 2 * ↑n.primeFactors.card / y
+'FixedLevelFaithful.log_rho_bound_at_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.log_rho_loglog_bound {n : ℕ} (hn : 0 < n) (hlog : 1 < Real.log ↑n) :
+  Real.log (FixedLevelFaithful.rho n) ≤ 4 * Real.log (1 + Real.log (Real.log ↑n) / Real.log 2) + 2 / Real.log 2
+'FixedLevelFaithful.log_rho_loglog_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.rhoLoglogConstant_pos : 0 < FixedLevelFaithful.rhoLoglogConstant
+'FixedLevelFaithful.rhoLoglogConstant_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.rho_le_loglog_pow {n : ℕ} (hn : 0 < n) (hlog : 1 < Real.log ↑n)
+  (hloglog : 1 ≤ Real.log (Real.log ↑n)) :
+  FixedLevelFaithful.rho n ≤ FixedLevelFaithful.rhoLoglogConstant * Real.log (Real.log ↑n) ^ 4
+'FixedLevelFaithful.rho_le_loglog_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.sublinearContactGrowth (k : ℕ) {alpha : ℝ} (ha : 0 < alpha) :
+  FixedLevelFaithful.SublinearContactGrowth k alpha
+'FixedLevelFaithful.sublinearContactGrowth' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.unconditional_contact_enumeration_and_divisibility {k : ℕ} {alpha : ℝ} (hk : 1 ≤ k) (ha0 : 0 < alpha)
+  (ha1 : alpha < 1) : ∃ b, FixedLevelFaithful.ContactEnumeration k alpha b ∧ ∀ (j : ℕ), b j ∣ b (j + 1)
+'FixedLevelFaithful.unconditional_contact_enumeration_and_divisibility' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FixedLevelFaithful.fixed_level_of_sized_clean_blocks (hblocks : FixedLevelFaithful.CofinalSizedCleanBlocks) :
+  FixedLevelFaithful.FixedLevelTarget
+'FixedLevelFaithful.fixed_level_of_sized_clean_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.critical_first_antitone {p q : ℕ} (hp : Nat.Prime p) (hq : Nat.Prime q) (hpq : p ≤ q) :
+  FixedLevelFaithful.criticalValue q 1 ≤ FixedLevelFaithful.criticalValue p 1
+'FixedLevelFaithful.critical_first_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.critical_first_lower_bound {p : ℕ} (hp : Nat.Prime p) :
+  1 / (2 * ↑p * Real.log ↑p) ≤ FixedLevelFaithful.criticalValue p 1
+'FixedLevelFaithful.critical_first_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.critical_first_strictAnti {p q : ℕ} (hp : Nat.Prime p) (_hq : Nat.Prime q) (hpq : p < q) :
+  FixedLevelFaithful.criticalValue q 1 < FixedLevelFaithful.criticalValue p 1
+'FixedLevelFaithful.critical_first_strictAnti' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.pre_event_prime_le {N p q : ℕ} {eps : ℝ} (hp : Nat.Prime p)
+  (hN : FixedLevelFaithful.GlobalCAMax eps N) (hpre : FixedLevelFaithful.criticalValue p 1 ≤ eps)
+  (hq : q ∈ N.primeFactors) : q ≤ p
+'FixedLevelFaithful.pre_event_prime_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.pre_event_prime_power_le {N p q : ℕ} {eps : ℝ} (hp : Nat.Prime p)
+  (hN : FixedLevelFaithful.GlobalCAMax eps N) (hpre : FixedLevelFaithful.criticalValue p 1 ≤ eps)
+  (hq : q ∈ N.primeFactors) : ↑q ^ N.factorization q ≤ FixedLevelFaithful.preEventBudget ↑p
+'FixedLevelFaithful.pre_event_prime_power_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.preEventBudget_ge_one {p : ℕ} (hp : Nat.Prime p) : 1 ≤ FixedLevelFaithful.preEventBudget ↑p
+'FixedLevelFaithful.preEventBudget_ge_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.pre_event_higher_factor_sqrt {N p q : ℕ} {eps : ℝ} (hp : Nat.Prime p)
+  (hN : FixedLevelFaithful.GlobalCAMax eps N) (hpre : FixedLevelFaithful.criticalValue p 1 ≤ eps)
+  (hq : q ∈ N.primeFactors) (he : 2 ≤ N.factorization q) : ↑q ≤ √(FixedLevelFaithful.preEventBudget ↑p)
+'FixedLevelFaithful.pre_event_higher_factor_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.pre_event_higher_card_bound {N p : ℕ} {eps : ℝ} (hp : Nat.Prime p)
+  (hN : FixedLevelFaithful.GlobalCAMax eps N) (hpre : FixedLevelFaithful.criticalValue p 1 ≤ eps) :
+  ↑{q ∈ N.primeFactors | 2 ≤ N.factorization q}.card ≤ √(FixedLevelFaithful.preEventBudget ↑p) + 2
+'FixedLevelFaithful.pre_event_higher_card_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.pre_event_log_bound {N p : ℕ} {eps : ℝ} (hp : Nat.Prime p)
+  (hN : FixedLevelFaithful.GlobalCAMax eps N) (hpre : FixedLevelFaithful.criticalValue p 1 ≤ eps) :
+  Real.log ↑N ≤
+    Real.log 4 * ↑p + (√(FixedLevelFaithful.preEventBudget ↑p) + 2) * Real.log (FixedLevelFaithful.preEventBudget ↑p)
+'FixedLevelFaithful.pre_event_log_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.preEventError_logpow_ratio_tendsto_zero (K : ℕ) :
+  Filter.Tendsto (fun x => FixedLevelFaithful.preEventError x * Real.log x ^ K / x) Filter.atTop (nhds 0)
+'FixedLevelFaithful.preEventError_logpow_ratio_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.preEventError_ratio_tendsto_zero :
+  Filter.Tendsto (fun x => FixedLevelFaithful.preEventError x / x) Filter.atTop (nhds 0)
+'FixedLevelFaithful.preEventError_ratio_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.eventually_pre_event_size_bound :
+  ∃ P,
+    ∀ (p N : ℕ),
+      P ≤ p →
+        Nat.Prime p →
+          ∀ (eps : ℝ),
+            FixedLevelFaithful.GlobalCAMax eps N → FixedLevelFaithful.criticalValue p 1 ≤ eps → Real.log ↑N ≤ 5 * ↑p
+'FixedLevelFaithful.eventually_pre_event_size_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.eventually_fresh_CA_size_bound :
+  ∃ P, ∀ (p N : ℕ), P ≤ p → Nat.Prime p → FixedLevelFaithful.CA N → ¬p ∣ N → Real.log ↑N ≤ 5 * ↑p
+'FixedLevelFaithful.eventually_fresh_CA_size_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.sized_clean_blocks_of_clean_blocks (hblocks : FixedLevelFaithful.CofinalCleanBlocks) :
+  FixedLevelFaithful.CofinalSizedCleanBlocks
+'FixedLevelFaithful.sized_clean_blocks_of_clean_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.fixed_level_of_clean_blocks (hblocks : FixedLevelFaithful.CofinalCleanBlocks) :
+  FixedLevelFaithful.FixedLevelTarget
+'FixedLevelFaithful.fixed_level_of_clean_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.firstCritical_nat (n : ℕ) :
+  FixedLevelFaithful.firstCritical ↑n = FixedLevelFaithful.criticalValue n 1
+'FixedLevelFaithful.firstCritical_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.firstCritical_pos {x : ℝ} (hx : 1 < x) : 0 < FixedLevelFaithful.firstCritical x
+'FixedLevelFaithful.firstCritical_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.firstCritical_strictAnti {x y : ℝ} (hx : 1 < x) (hxy : x < y) :
+  FixedLevelFaithful.firstCritical y < FixedLevelFaithful.firstCritical x
+'FixedLevelFaithful.firstCritical_strictAnti' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.firstCritical_lower {x : ℝ} (hx : 2 ≤ x) :
+  1 / (2 * x * Real.log x) ≤ FixedLevelFaithful.firstCritical x
+'FixedLevelFaithful.firstCritical_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.preEventBudget_ge_one_real {x : ℝ} (hx : 2 ≤ x) : 1 ≤ FixedLevelFaithful.preEventBudget x
+'FixedLevelFaithful.preEventBudget_ge_one_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.higher_pair_power_bound {x : ℝ} {q a : ℕ} (hx : 2 ≤ x) (hq : Nat.Prime q) (ha : 1 ≤ a)
+  (hcrit : FixedLevelFaithful.firstCritical x ≤ FixedLevelFaithful.criticalValue q a) :
+  ↑q ^ a ≤ FixedLevelFaithful.preEventBudget x
+'FixedLevelFaithful.higher_pair_power_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.mem_higherCriticalPairs_iff {x : ℝ} (hx : 2 ≤ x) (q a : ℕ) :
+  (q, a) ∈ FixedLevelFaithful.higherCriticalPairs x ↔
+    Nat.Prime q ∧ 2 ≤ a ∧ FixedLevelFaithful.firstCritical x ≤ FixedLevelFaithful.criticalValue q a
+'FixedLevelFaithful.mem_higherCriticalPairs_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.higherCriticalPairs_card_bound {x : ℝ} (hx : 2 ≤ x) :
+  ↑(FixedLevelFaithful.higherCriticalPairs x).card ≤
+    (√(FixedLevelFaithful.preEventBudget x) + 2) * (Real.log (FixedLevelFaithful.preEventBudget x) / Real.log 2 + 2)
+'FixedLevelFaithful.higherCriticalPairs_card_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.higherCriticalPairs_quantitative_sparsity (K : ℕ) :
+  Filter.Tendsto (fun x => ↑(FixedLevelFaithful.higherCriticalPairs x).card * Real.log x ^ K / x) Filter.atTop (nhds 0)
+'FixedLevelFaithful.higherCriticalPairs_quantitative_sparsity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FixedLevelFaithful.firstCritical_antitone {x y : ℝ} (hx : 1 < x) (hxy : x ≤ y) :
+  FixedLevelFaithful.firstCritical y ≤ FixedLevelFaithful.firstCritical x
+'FixedLevelFaithful.firstCritical_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.criticalWindowStarts_card_le {T H : ℕ} (hT : 2 ≤ T) (qa : ℕ × ℕ) :
+  (FixedLevelFaithful.criticalWindowStarts T H qa).card ≤ H + 1
+'FixedLevelFaithful.criticalWindowStarts_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.spoiledStarts_card_le {T H : ℕ} (hT : 2 ≤ T) (hH : H ≤ T) :
+  (FixedLevelFaithful.spoiledStarts T H).card ≤ (FixedLevelFaithful.higherCriticalPairs (3 * ↑T)).card * (H + 1)
+'FixedLevelFaithful.spoiledStarts_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.spoiledStarts_quantitative_sparsity (H K : ℕ) :
+  Filter.Tendsto (fun T => ↑(FixedLevelFaithful.spoiledStarts T H).card * Real.log ↑T ^ K / ↑T) Filter.atTop (nhds 0)
+'FixedLevelFaithful.spoiledStarts_quantitative_sparsity' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.factorial_shifts_admissible (K : ℕ) :
+  FixedLevelFaithful.AdmissiblePositiveShifts fun i => (↑i + 1) * K.factorial
+'FixedLevelFaithful.factorial_shifts_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.clean_prime_windows_of_maynard (hMaynard : FixedLevelFaithful.QuantitativeMaynardRequired) :
+  FixedLevelFaithful.CofinalCleanPrimeWindows
+'FixedLevelFaithful.clean_prime_windows_of_maynard' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.maximizers_equal_in_critical_free_interval {N M : ℕ} {epsN epsM lo hi : ℝ}
+  (hN : FixedLevelFaithful.GlobalCAMax epsN N) (hM : FixedLevelFaithful.GlobalCAMax epsM M) (hNlo : lo < epsN)
+  (hNhi : epsN < hi) (hMlo : lo < epsM) (hMhi : epsM < hi)
+  (hfree :
+    ∀ (q a : ℕ),
+      Nat.Prime q → 1 ≤ a → ¬(lo < FixedLevelFaithful.criticalValue q a ∧ FixedLevelFaithful.criticalValue q a < hi)) :
+  N = M
+'FixedLevelFaithful.maximizers_equal_in_critical_free_interval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FixedLevelFaithful.simple_first_transition_in_clean_window {v H p : ℕ} (hclean : FixedLevelFaithful.CleanWindow v H)
+  (hpS : p ∈ FixedLevelFaithful.primeWindow v H) :
+  Nonempty (FixedLevelFaithful.SimpleFirstTransition p (FixedLevelFaithful.criticalValue p 1))
+'FixedLevelFaithful.simple_first_transition_in_clean_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.critical_free_between_window_primes {v H p q : ℕ} (hclean : FixedLevelFaithful.CleanWindow v H)
+  (hpS : p ∈ FixedLevelFaithful.primeWindow v H) (hqS : q ∈ FixedLevelFaithful.primeWindow v H) (_hpq : p < q)
+  (hadj : ∀ (t : ℕ), Nat.Prime t → p < t → t < q → False) (t a : ℕ) :
+  Nat.Prime t →
+    1 ≤ a →
+      ¬(FixedLevelFaithful.criticalValue q 1 < FixedLevelFaithful.criticalValue t a ∧
+          FixedLevelFaithful.criticalValue t a < FixedLevelFaithful.criticalValue p 1)
+'FixedLevelFaithful.critical_free_between_window_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.simple_transitions_join {p q : ℕ} (hp : Nat.Prime p) (hq : Nat.Prime q) (hpq : p < q)
+  (Tp : FixedLevelFaithful.SimpleFirstTransition p (FixedLevelFaithful.criticalValue p 1))
+  (Tq : FixedLevelFaithful.SimpleFirstTransition q (FixedLevelFaithful.criticalValue q 1))
+  (hfree :
+    ∀ (t a : ℕ),
+      Nat.Prime t →
+        1 ≤ a →
+          ¬(FixedLevelFaithful.criticalValue q 1 < FixedLevelFaithful.criticalValue t a ∧
+              FixedLevelFaithful.criticalValue t a < FixedLevelFaithful.criticalValue p 1)) :
+  Tp.left * p = Tq.left
+'FixedLevelFaithful.simple_transitions_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.cofinal_clean_blocks_of_windows (hWindows : FixedLevelFaithful.CofinalCleanPrimeWindows) :
+  FixedLevelFaithful.CofinalCleanBlocks
+'FixedLevelFaithful.cofinal_clean_blocks_of_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+FixedLevelFaithful.fixed_level_target_of_quantitative_maynard
+  (hMaynard : FixedLevelFaithful.QuantitativeMaynardRequired) (k : ℕ) :
+  1 ≤ k →
+    ∀ (alpha : ℝ),
+      0 < alpha →
+        alpha < 1 →
+          ∃ b,
+            FixedLevelFaithful.ContactEnumeration k alpha b ∧
+              (∀ (j : ℕ), b j ∣ b (j + 1)) ∧ ∀ (M J : ℕ), ∃ j, J ≤ j ∧ M ≤ FixedLevelFaithful.omega (b (j + 1) / b j)
+'FixedLevelFaithful.fixed_level_target_of_quantitative_maynard' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def FixedLevelFaithful.CofinalCleanBlocks : Prop :=
+∀ (M : ℕ),
+  ∃ H,
+    0 ≤ H ∧
+      ∀ (P A : ℕ),
+        ∃ B,
+          M ≤ B.r ∧
+            A ≤ B.state 0 ∧
+              (∀ (i : Fin B.r), P ≤ B.label i) ∧ StrictMono B.label ∧ ∀ (i j : Fin B.r), ↑(B.label j) - ↑(B.label i) ≤ H
+def FixedLevelFaithful.CofinalCleanPrimeWindows : Prop :=
+∀ (m : ℕ),
+  2 ≤ m →
+    ∃ H, ∀ (P : ℕ), ∃ v, P ≤ v ∧ m ≤ (FixedLevelFaithful.primeWindow v H).card ∧ FixedLevelFaithful.CleanWindow v H
+def FixedLevelFaithful.CleanWindow : ℕ → ℕ → Prop :=
+fun v H =>
+  2 ≤ v ∧
+    ∀ (q a : ℕ),
+      Nat.Prime q →
+        2 ≤ a →
+          ¬(FixedLevelFaithful.firstCritical ↑(v + H) ≤ FixedLevelFaithful.criticalValue q a ∧
+              FixedLevelFaithful.criticalValue q a ≤ FixedLevelFaithful.firstCritical ↑v)
+def FixedLevelFaithful.firstCritical : ℝ → ℝ :=
+fun x => Real.log (1 + 1 / x) / Real.log x
+def FixedLevelFaithful.higherCriticalPairs : ℝ → Finset (ℕ × ℕ) :=
+fun x =>
+  {qa ∈
+      (Finset.range (⌈√(FixedLevelFaithful.preEventBudget x)⌉₊ + 1)).product
+        (Finset.range (⌈Real.log (FixedLevelFaithful.preEventBudget x) / Real.log 2⌉₊ + 1)) |
+    Nat.Prime qa.1 ∧ 2 ≤ qa.2 ∧ FixedLevelFaithful.firstCritical x ≤ FixedLevelFaithful.criticalValue qa.1 qa.2}
+
+EXIT_CODE=0

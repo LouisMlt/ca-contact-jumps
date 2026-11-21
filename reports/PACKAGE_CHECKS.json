@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "purpose": "Validate unchanged isolated sources against the supplied successful verification archive",
+  "source_identity_checks_date": "2026-11-21",
+  "compilation_and_kernel_replay_evidence_date": "2026-10-25",
+  "unchanged_mathematical_source_modules": 24,
+  "canonical_axiom_reports_checked": 185,
+  "main_theorem": "FixedLevelFaithful.fixed_level_target_of_quantitative_maynard",
+  "explicit_external_mathematical_hypotheses": [
+    "FixedLevelFaithful.QuantitativeMaynardRequired"
+  ],
+  "implicit_theorem_hypotheses": [],
+  "kernel_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "archived_complete_compilation": "PASS",
+  "archived_kernel_replay": "PASS",
+  "additional_full_rebuild_completed_for_this_packaging": false,
+  "unconditional_machine_verification_claimed": false,
+  "note": "Uses archived successful compilation/replay and byte-identical proof sources. The optional extra rebuild was stopped after user clarification; it is not presented as complete."
+}

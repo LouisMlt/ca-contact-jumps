@@ -1,0 +1,529 @@
+import CACleanBlockConstruction
+import MaynardRequired
+
+/-! Full declaration types and actual kernel dependency evidence. -/
+
+#check FixedLevelAudit.parameter_order_of_distinct_unique_optimizers
+#print axioms FixedLevelAudit.parameter_order_of_distinct_unique_optimizers
+#check FixedLevelAudit.threshold_count_monotone
+#print axioms FixedLevelAudit.threshold_count_monotone
+#check FixedLevelAudit.threshold_support_monotone
+#print axioms FixedLevelAudit.threshold_support_monotone
+#check FixedLevelAudit.three_point_exclusion
+#print axioms FixedLevelAudit.three_point_exclusion
+#check FixedLevelAudit.exclude_internal_chain_points
+#print axioms FixedLevelAudit.exclude_internal_chain_points
+#check FixedLevelAudit.slope_strict_of_local_log_bound
+#print axioms FixedLevelAudit.slope_strict_of_local_log_bound
+#check FixedLevelAudit.cofinally_unbounded_of_absorbed_prime_blocks
+#print axioms FixedLevelAudit.cofinally_unbounded_of_absorbed_prime_blocks
+#check FixedLevelFaithful.rho_pos
+#print axioms FixedLevelFaithful.rho_pos
+#check FixedLevelFaithful.X_lt_of_lt
+#print axioms FixedLevelFaithful.X_lt_of_lt
+#check FixedLevelFaithful.log_caObjective
+#print axioms FixedLevelFaithful.log_caObjective
+#check FixedLevelFaithful.unique_ca_parameter_order
+#print axioms FixedLevelFaithful.unique_ca_parameter_order
+#check FixedLevelFaithful.global_contact_chain_exclusion
+#print axioms FixedLevelFaithful.global_contact_chain_exclusion
+#check FixedLevelFaithful.prime_set_card_le_omega
+#print axioms FixedLevelFaithful.prime_set_card_le_omega
+#check FixedLevelFaithful.fresh_prime_dvd_exact_quotient
+#print axioms FixedLevelFaithful.fresh_prime_dvd_exact_quotient
+#check FixedLevelFaithful.exact_quotient_identity
+#print axioms FixedLevelFaithful.exact_quotient_identity
+#check FixedLevelFaithful.block_state_dvd
+#print axioms FixedLevelFaithful.block_state_dvd
+#check FixedLevelFaithful.block_label_dvd_last
+#print axioms FixedLevelFaithful.block_label_dvd_last
+#check FixedLevelFaithful.bracket_enumeration
+#print axioms FixedLevelFaithful.bracket_enumeration
+#check FixedLevelFaithful.block_absorption
+#print axioms FixedLevelFaithful.block_absorption
+#check FixedLevelFaithful.conditional_fixed_level_jumps
+#print axioms FixedLevelFaithful.conditional_fixed_level_jumps
+#check FixedLevelFaithful.conditional_fixed_level_target
+#print axioms FixedLevelFaithful.conditional_fixed_level_target
+#check FixedLevelFaithful.rho_mul
+#print axioms FixedLevelFaithful.rho_mul
+#check FixedLevelFaithful.rho_prime
+#print axioms FixedLevelFaithful.rho_prime
+#check FixedLevelFaithful.rho_mul_fresh_prime
+#print axioms FixedLevelFaithful.rho_mul_fresh_prime
+#check FixedLevelFaithful.A_pos
+#print axioms FixedLevelFaithful.A_pos
+#check FixedLevelFaithful.ordinate_increment_ratio
+#print axioms FixedLevelFaithful.ordinate_increment_ratio
+#check FixedLevelFaithful.power_increment_monotone
+#print axioms FixedLevelFaithful.power_increment_monotone
+#check FixedLevelFaithful.A_eq_increment_div
+#print axioms FixedLevelFaithful.A_eq_increment_div
+#check FixedLevelFaithful.A_ratio_lower_bound
+#print axioms FixedLevelFaithful.A_ratio_lower_bound
+#check FixedLevelFaithful.log_prime_ratio_le
+#print axioms FixedLevelFaithful.log_prime_ratio_le
+#check FixedLevelFaithful.avgDerivative_continuous
+#print axioms FixedLevelFaithful.avgDerivative_continuous
+#check FixedLevelFaithful.power_increment_integral
+#print axioms FixedLevelFaithful.power_increment_integral
+#check FixedLevelFaithful.avgDerivative_pos
+#print axioms FixedLevelFaithful.avgDerivative_pos
+#check FixedLevelFaithful.avgDerivative_ratio_bound
+#print axioms FixedLevelFaithful.avgDerivative_ratio_bound
+#check FixedLevelFaithful.avgDerivative_log_ratio_bound
+#print axioms FixedLevelFaithful.avgDerivative_log_ratio_bound
+#check FixedLevelFaithful.log_ordinate_ratio_bound
+#print axioms FixedLevelFaithful.log_ordinate_ratio_bound
+#check FixedLevelFaithful.log_log_ratio_bound
+#print axioms FixedLevelFaithful.log_log_ratio_bound
+#check FixedLevelFaithful.log_abscissa_ratio_bound
+#print axioms FixedLevelFaithful.log_abscissa_ratio_bound
+#check FixedLevelFaithful.ordinate_increment_pos
+#print axioms FixedLevelFaithful.ordinate_increment_pos
+#check FixedLevelFaithful.X_mul
+#print axioms FixedLevelFaithful.X_mul
+#check FixedLevelFaithful.slope_pos_fresh_prime
+#print axioms FixedLevelFaithful.slope_pos_fresh_prime
+#check FixedLevelFaithful.local_slope_log_bound
+#print axioms FixedLevelFaithful.local_slope_log_bound
+#check FixedLevelFaithful.local_slope_strict_of_positive_bound
+#print axioms FixedLevelFaithful.local_slope_strict_of_positive_bound
+#check CAOrderingAllTies.parameter_antitone_all_ties
+#print axioms CAOrderingAllTies.parameter_antitone_all_ties
+#check CAOrderingAllTies.parameter_strict_if_left_unique
+#print axioms CAOrderingAllTies.parameter_strict_if_left_unique
+#check CAOrderingAllTies.parameter_strict_if_right_unique
+#print axioms CAOrderingAllTies.parameter_strict_if_right_unique
+#check CAOrderingAllTies.exponent_monotone_strict_parameters
+#print axioms CAOrderingAllTies.exponent_monotone_strict_parameters
+#check CAOrderingAllTies.no_hidden_between_simple_event
+#print axioms CAOrderingAllTies.no_hidden_between_simple_event
+#check CAOrderingAllTies.new_prime_support_bracket
+#print axioms CAOrderingAllTies.new_prime_support_bracket
+#check FixedLevelFaithful.caObjective_pos
+#print axioms FixedLevelFaithful.caObjective_pos
+#check FixedLevelFaithful.global_log_optimality
+#print axioms FixedLevelFaithful.global_log_optimality
+#check FixedLevelFaithful.ca_parameter_antitone_all_ties
+#print axioms FixedLevelFaithful.ca_parameter_antitone_all_ties
+#check FixedLevelFaithful.ca_parameter_strict_left_unique
+#print axioms FixedLevelFaithful.ca_parameter_strict_left_unique
+#check FixedLevelFaithful.ca_parameter_strict_right_unique
+#print axioms FixedLevelFaithful.ca_parameter_strict_right_unique
+#check FixedLevelFaithful.rho_lcm_mul_gcd
+#print axioms FixedLevelFaithful.rho_lcm_mul_gcd
+#check FixedLevelFaithful.log_lcm_add_log_gcd
+#print axioms FixedLevelFaithful.log_lcm_add_log_gcd
+#check FixedLevelFaithful.log_rho_lcm_add_log_rho_gcd
+#print axioms FixedLevelFaithful.log_rho_lcm_add_log_rho_gcd
+#check FixedLevelFaithful.ca_divides_of_strict_parameters
+#print axioms FixedLevelFaithful.ca_divides_of_strict_parameters
+#check FixedLevelFaithful.unique_ca_divisibility
+#print axioms FixedLevelFaithful.unique_ca_divisibility
+#check FixedLevelFaithful.unique_left_ca_divisibility
+#print axioms FixedLevelFaithful.unique_left_ca_divisibility
+#check FixedLevelFaithful.unique_right_ca_divisibility
+#print axioms FixedLevelFaithful.unique_right_ca_divisibility
+#check FixedLevelFaithful.unique_ca_factorization_monotone
+#print axioms FixedLevelFaithful.unique_ca_factorization_monotone
+#check FixedLevelFaithful.unique_ca_support_monotone
+#print axioms FixedLevelFaithful.unique_ca_support_monotone
+#check FixedLevelFaithful.no_hidden_actual_simple_event
+#print axioms FixedLevelFaithful.no_hidden_actual_simple_event
+#check FixedLevelFaithful.no_hidden_of_stable_sides
+#print axioms FixedLevelFaithful.no_hidden_of_stable_sides
+#check FixedLevelFaithful.conditional_jumps_reduced
+#print axioms FixedLevelFaithful.conditional_jumps_reduced
+#check FixedLevelFaithful.conditional_target_reduced
+#print axioms FixedLevelFaithful.conditional_target_reduced
+#check FixedLevelFaithful.primePowerSum_ge_last
+#print axioms FixedLevelFaithful.primePowerSum_ge_last
+#check FixedLevelFaithful.criticalValue_pos
+#print axioms FixedLevelFaithful.criticalValue_pos
+#check FixedLevelFaithful.criticalValue_upper_bound
+#print axioms FixedLevelFaithful.criticalValue_upper_bound
+#check FixedLevelFaithful.finite_critical_pairs_above
+#print axioms FixedLevelFaithful.finite_critical_pairs_above
+#check FixedLevelFaithful.finite_critical_values_above
+#print axioms FixedLevelFaithful.finite_critical_values_above
+#check FixedLevelFaithful.critical_value_isolated
+#print axioms FixedLevelFaithful.critical_value_isolated
+#print FixedLevelFaithful.GlobalCAMax
+#print FixedLevelFaithful.UniqueCAMax
+#print FixedLevelFaithful.CA
+#print FixedLevelFaithful.D
+#print FixedLevelFaithful.Contact
+#print FixedLevelFaithful.ContactEnumeration
+#print FixedLevelFaithful.FixedLevelTarget
+#print FixedLevelFaithful.ReducedFixedLevelInputs
+#print FixedLevelFaithful.primePowerSum
+#print FixedLevelFaithful.criticalValue
+
+/-! New elementary and integrated declarations (2026-10-25). -/
+
+#check FixedLevelFaithful.rho_eq_sum_inv_divisors
+#print axioms FixedLevelFaithful.rho_eq_sum_inv_divisors
+
+#check FixedLevelFaithful.rho_le_harmonic
+#print axioms FixedLevelFaithful.rho_le_harmonic
+
+#check FixedLevelFaithful.rho_le_one_add_log
+#print axioms FixedLevelFaithful.rho_le_one_add_log
+
+#check FixedLevelFaithful.caObjective_tendsto_zero
+#print axioms FixedLevelFaithful.caObjective_tendsto_zero
+
+#check FixedLevelFaithful.exists_globalCAMax
+#print axioms FixedLevelFaithful.exists_globalCAMax
+
+#check FixedLevelFaithful.harmonic_le_rho_factorial
+#print axioms FixedLevelFaithful.harmonic_le_rho_factorial
+
+#check FixedLevelFaithful.rho_unbounded
+#print axioms FixedLevelFaithful.rho_unbounded
+
+#check FixedLevelFaithful.exists_positive_parameter_above
+#print axioms FixedLevelFaithful.exists_positive_parameter_above
+
+#check FixedLevelFaithful.caObjective_le_rho
+#print axioms FixedLevelFaithful.caObjective_le_rho
+
+#check FixedLevelFaithful.ca_rho_unbounded
+#print axioms FixedLevelFaithful.ca_rho_unbounded
+
+#check FixedLevelFaithful.rho_le_self
+#print axioms FixedLevelFaithful.rho_le_self
+
+#check FixedLevelFaithful.D_rho_unbounded
+#print axioms FixedLevelFaithful.D_rho_unbounded
+
+#check FixedLevelFaithful.localSlopeLowerBound_pos_of_size
+#print axioms FixedLevelFaithful.localSlopeLowerBound_pos_of_size
+
+#check FixedLevelFaithful.eventually_localSlopeLowerBound_pos
+#print axioms FixedLevelFaithful.eventually_localSlopeLowerBound_pos
+
+#check FixedLevelFaithful.eventually_local_slope_strict
+#print axioms FixedLevelFaithful.eventually_local_slope_strict
+
+#check FixedLevelFaithful.D_Y_unbounded
+#print axioms FixedLevelFaithful.D_Y_unbounded
+
+#check FixedLevelFaithful.contact_parameter_pos
+#print axioms FixedLevelFaithful.contact_parameter_pos
+
+#check FixedLevelFaithful.strict_rpow_tangent
+#print axioms FixedLevelFaithful.strict_rpow_tangent
+
+#check FixedLevelFaithful.pow_log_tangent
+#print axioms FixedLevelFaithful.pow_log_tangent
+
+#check FixedLevelFaithful.contact_strict_log_on_D
+#print axioms FixedLevelFaithful.contact_strict_log_on_D
+
+#check FixedLevelFaithful.uniqueCAMax_of_strict_on_D
+#print axioms FixedLevelFaithful.uniqueCAMax_of_strict_on_D
+
+#check FixedLevelFaithful.contact_unique_of_reference
+#print axioms FixedLevelFaithful.contact_unique_of_reference
+
+#check FixedLevelFaithful.X_tendsto_atTop
+#print axioms FixedLevelFaithful.X_tendsto_atTop
+
+#check FixedLevelFaithful.X_pos_on_D
+#print axioms FixedLevelFaithful.X_pos_on_D
+
+#check FixedLevelFaithful.contact_objective_tendsto_atBot
+#print axioms FixedLevelFaithful.contact_objective_tendsto_atBot
+
+#check FixedLevelFaithful.exists_max_on_nat_of_tendsto_atBot
+#print axioms FixedLevelFaithful.exists_max_on_nat_of_tendsto_atBot
+
+#check FixedLevelFaithful.exists_contact_support_max
+#print axioms FixedLevelFaithful.exists_contact_support_max
+
+#check FixedLevelFaithful.contacts_cofinal_of_sublinear
+#print axioms FixedLevelFaithful.contacts_cofinal_of_sublinear
+
+#check FixedLevelFaithful.contactEnumeration_of_sublinear
+#print axioms FixedLevelFaithful.contactEnumeration_of_sublinear
+
+#check FixedLevelFaithful.caObjective_mul
+#print axioms FixedLevelFaithful.caObjective_mul
+
+#check FixedLevelFaithful.caArithmetic_multiplicative
+#print axioms FixedLevelFaithful.caArithmetic_multiplicative
+
+#check FixedLevelFaithful.caObjective_prod_factorization
+#print axioms FixedLevelFaithful.caObjective_prod_factorization
+
+#check FixedLevelFaithful.caObjective_prod_on_superset
+#print axioms FixedLevelFaithful.caObjective_prod_on_superset
+
+#check FixedLevelFaithful.globalCAMax_prime_power
+#print axioms FixedLevelFaithful.globalCAMax_prime_power
+
+#check FixedLevelFaithful.globalCAMax_iff_prime_power
+#print axioms FixedLevelFaithful.globalCAMax_iff_prime_power
+
+#check FixedLevelFaithful.primePowerSum_succ_sigma
+#print axioms FixedLevelFaithful.primePowerSum_succ_sigma
+
+#check FixedLevelFaithful.sigma_prime_pow_eq_one_add_sum
+#print axioms FixedLevelFaithful.sigma_prime_pow_eq_one_add_sum
+
+#check FixedLevelFaithful.rho_prime_pow_succ
+#print axioms FixedLevelFaithful.rho_prime_pow_succ
+
+#check FixedLevelFaithful.log_caObjective_prime_pow_step
+#print axioms FixedLevelFaithful.log_caObjective_prime_pow_step
+
+#check FixedLevelFaithful.primePowerSum_lt_succ
+#print axioms FixedLevelFaithful.primePowerSum_lt_succ
+
+#check FixedLevelFaithful.criticalValue_succ_lt
+#print axioms FixedLevelFaithful.criticalValue_succ_lt
+
+#check FixedLevelFaithful.criticalValue_antitone_exponent
+#print axioms FixedLevelFaithful.criticalValue_antitone_exponent
+
+#check FixedLevelFaithful.prime_power_max_iff_boundary
+#print axioms FixedLevelFaithful.prime_power_max_iff_boundary
+
+#check FixedLevelFaithful.globalCAMax_iff_exponent_boundaries
+#print axioms FixedLevelFaithful.globalCAMax_iff_exponent_boundaries
+
+#check FixedLevelFaithful.exponent_boundary_eq_of_noncritical
+#print axioms FixedLevelFaithful.exponent_boundary_eq_of_noncritical
+
+#check FixedLevelFaithful.exists_uniqueCAMax_of_noncritical
+#print axioms FixedLevelFaithful.exists_uniqueCAMax_of_noncritical
+
+#check FixedLevelFaithful.uniqueCAMax_of_strict_boundaries
+#print axioms FixedLevelFaithful.uniqueCAMax_of_strict_boundaries
+
+#check FixedLevelFaithful.critical_lt_thirtieth_of_power_lt
+#print axioms FixedLevelFaithful.critical_lt_thirtieth_of_power_lt
+
+#check FixedLevelFaithful.thirtieth_lt_critical_of_power_lt
+#print axioms FixedLevelFaithful.thirtieth_lt_critical_of_power_lt
+
+#check FixedLevelFaithful.critical_first_lt_thirtieth_of_large
+#print axioms FixedLevelFaithful.critical_first_lt_thirtieth_of_large
+
+#check FixedLevelFaithful.reference_factorization
+#print axioms FixedLevelFaithful.reference_factorization
+
+#check FixedLevelFaithful.reference_strict_boundaries
+#print axioms FixedLevelFaithful.reference_strict_boundaries
+
+#check FixedLevelFaithful.reference_uniqueCAMax
+#print axioms FixedLevelFaithful.reference_uniqueCAMax
+
+#check FixedLevelFaithful.reference_CA
+#print axioms FixedLevelFaithful.reference_CA
+
+#check FixedLevelFaithful.contact_unique
+#print axioms FixedLevelFaithful.contact_unique
+
+#check FixedLevelFaithful.exactly_two_at_simple_first_event
+#print axioms FixedLevelFaithful.exactly_two_at_simple_first_event
+
+#check FixedLevelFaithful.simple_first_transition
+#print axioms FixedLevelFaithful.simple_first_transition
+
+#check FixedLevelFaithful.block_label_fresh_at
+#print axioms FixedLevelFaithful.block_label_fresh_at
+
+#check FixedLevelFaithful.reducedInputs_of_growth_and_sized_blocks
+#print axioms FixedLevelFaithful.reducedInputs_of_growth_and_sized_blocks
+
+#check FixedLevelFaithful.fixed_level_of_growth_and_sized_clean_blocks
+#print axioms FixedLevelFaithful.fixed_level_of_growth_and_sized_clean_blocks
+
+#check FixedLevelFaithful.contact_enumeration_and_divisibility
+#print axioms FixedLevelFaithful.contact_enumeration_and_divisibility
+
+/-! Exact public dependency interfaces and unchanged target. -/
+
+#print FixedLevelFaithful.FixedLevelTarget
+
+#print FixedLevelFaithful.SublinearContactGrowth
+
+#print FixedLevelFaithful.CofinalSizedCleanBlocks
+
+#print FixedLevelFaithful.ReducedFixedLevelInputs
+
+#print FixedLevelFaithful.SimpleFirstTransition
+
+#print FixedLevelFaithful.AdmissiblePositiveShifts
+
+#print FixedLevelFaithful.clusterStarts
+
+#print FixedLevelFaithful.QuantitativeMaynardRequired
+
+/-! Maynard-only milestone declarations. -/
+
+#check FixedLevelFaithful.nat_rpow_tsum_le
+#print axioms FixedLevelFaithful.nat_rpow_tsum_le
+
+#check FixedLevelFaithful.finite_euler_product_le
+#print axioms FixedLevelFaithful.finite_euler_product_le
+
+#check FixedLevelFaithful.rho_prime_pow_le_euler
+#print axioms FixedLevelFaithful.rho_prime_pow_le_euler
+
+#check FixedLevelFaithful.log_rho_prime_pow_le
+#print axioms FixedLevelFaithful.log_rho_prime_pow_le
+
+#check FixedLevelFaithful.log_rho_eq_sum
+#print axioms FixedLevelFaithful.log_rho_eq_sum
+
+#check FixedLevelFaithful.primeFactors_card_log_two_le
+#print axioms FixedLevelFaithful.primeFactors_card_log_two_le
+
+#check FixedLevelFaithful.sum_prime_rpow_le_log_bound
+#print axioms FixedLevelFaithful.sum_prime_rpow_le_log_bound
+
+#check FixedLevelFaithful.small_prime_reciprocal_bound
+#print axioms FixedLevelFaithful.small_prime_reciprocal_bound
+
+#check FixedLevelFaithful.log_rho_bound_at_cutoff
+#print axioms FixedLevelFaithful.log_rho_bound_at_cutoff
+
+#check FixedLevelFaithful.log_rho_loglog_bound
+#print axioms FixedLevelFaithful.log_rho_loglog_bound
+
+#check FixedLevelFaithful.rhoLoglogConstant_pos
+#print axioms FixedLevelFaithful.rhoLoglogConstant_pos
+
+#check FixedLevelFaithful.rho_le_loglog_pow
+#print axioms FixedLevelFaithful.rho_le_loglog_pow
+
+#check FixedLevelFaithful.sublinearContactGrowth
+#print axioms FixedLevelFaithful.sublinearContactGrowth
+
+#check FixedLevelFaithful.unconditional_contact_enumeration_and_divisibility
+#print axioms FixedLevelFaithful.unconditional_contact_enumeration_and_divisibility
+
+#check FixedLevelFaithful.fixed_level_of_sized_clean_blocks
+#print axioms FixedLevelFaithful.fixed_level_of_sized_clean_blocks
+
+#check FixedLevelFaithful.critical_first_antitone
+#print axioms FixedLevelFaithful.critical_first_antitone
+
+#check FixedLevelFaithful.critical_first_lower_bound
+#print axioms FixedLevelFaithful.critical_first_lower_bound
+
+#check FixedLevelFaithful.critical_first_strictAnti
+#print axioms FixedLevelFaithful.critical_first_strictAnti
+
+#check FixedLevelFaithful.pre_event_prime_le
+#print axioms FixedLevelFaithful.pre_event_prime_le
+
+#check FixedLevelFaithful.pre_event_prime_power_le
+#print axioms FixedLevelFaithful.pre_event_prime_power_le
+
+#check FixedLevelFaithful.preEventBudget_ge_one
+#print axioms FixedLevelFaithful.preEventBudget_ge_one
+
+#check FixedLevelFaithful.pre_event_higher_factor_sqrt
+#print axioms FixedLevelFaithful.pre_event_higher_factor_sqrt
+
+#check FixedLevelFaithful.pre_event_higher_card_bound
+#print axioms FixedLevelFaithful.pre_event_higher_card_bound
+
+#check FixedLevelFaithful.pre_event_log_bound
+#print axioms FixedLevelFaithful.pre_event_log_bound
+
+#check FixedLevelFaithful.preEventError_logpow_ratio_tendsto_zero
+#print axioms FixedLevelFaithful.preEventError_logpow_ratio_tendsto_zero
+
+#check FixedLevelFaithful.preEventError_ratio_tendsto_zero
+#print axioms FixedLevelFaithful.preEventError_ratio_tendsto_zero
+
+#check FixedLevelFaithful.eventually_pre_event_size_bound
+#print axioms FixedLevelFaithful.eventually_pre_event_size_bound
+
+#check FixedLevelFaithful.eventually_fresh_CA_size_bound
+#print axioms FixedLevelFaithful.eventually_fresh_CA_size_bound
+
+#check FixedLevelFaithful.sized_clean_blocks_of_clean_blocks
+#print axioms FixedLevelFaithful.sized_clean_blocks_of_clean_blocks
+
+#check FixedLevelFaithful.fixed_level_of_clean_blocks
+#print axioms FixedLevelFaithful.fixed_level_of_clean_blocks
+
+#check FixedLevelFaithful.firstCritical_nat
+#print axioms FixedLevelFaithful.firstCritical_nat
+
+#check FixedLevelFaithful.firstCritical_pos
+#print axioms FixedLevelFaithful.firstCritical_pos
+
+#check FixedLevelFaithful.firstCritical_strictAnti
+#print axioms FixedLevelFaithful.firstCritical_strictAnti
+
+#check FixedLevelFaithful.firstCritical_lower
+#print axioms FixedLevelFaithful.firstCritical_lower
+
+#check FixedLevelFaithful.preEventBudget_ge_one_real
+#print axioms FixedLevelFaithful.preEventBudget_ge_one_real
+
+#check FixedLevelFaithful.higher_pair_power_bound
+#print axioms FixedLevelFaithful.higher_pair_power_bound
+
+#check FixedLevelFaithful.mem_higherCriticalPairs_iff
+#print axioms FixedLevelFaithful.mem_higherCriticalPairs_iff
+
+#check FixedLevelFaithful.higherCriticalPairs_card_bound
+#print axioms FixedLevelFaithful.higherCriticalPairs_card_bound
+
+#check FixedLevelFaithful.higherCriticalPairs_quantitative_sparsity
+#print axioms FixedLevelFaithful.higherCriticalPairs_quantitative_sparsity
+
+#check FixedLevelFaithful.firstCritical_antitone
+#print axioms FixedLevelFaithful.firstCritical_antitone
+
+#check FixedLevelFaithful.criticalWindowStarts_card_le
+#print axioms FixedLevelFaithful.criticalWindowStarts_card_le
+
+#check FixedLevelFaithful.spoiledStarts_card_le
+#print axioms FixedLevelFaithful.spoiledStarts_card_le
+
+#check FixedLevelFaithful.spoiledStarts_quantitative_sparsity
+#print axioms FixedLevelFaithful.spoiledStarts_quantitative_sparsity
+
+#check FixedLevelFaithful.factorial_shifts_admissible
+#print axioms FixedLevelFaithful.factorial_shifts_admissible
+
+#check FixedLevelFaithful.clean_prime_windows_of_maynard
+#print axioms FixedLevelFaithful.clean_prime_windows_of_maynard
+
+#check FixedLevelFaithful.maximizers_equal_in_critical_free_interval
+#print axioms FixedLevelFaithful.maximizers_equal_in_critical_free_interval
+
+#check FixedLevelFaithful.simple_first_transition_in_clean_window
+#print axioms FixedLevelFaithful.simple_first_transition_in_clean_window
+
+#check FixedLevelFaithful.critical_free_between_window_primes
+#print axioms FixedLevelFaithful.critical_free_between_window_primes
+
+#check FixedLevelFaithful.simple_transitions_join
+#print axioms FixedLevelFaithful.simple_transitions_join
+
+#check FixedLevelFaithful.cofinal_clean_blocks_of_windows
+#print axioms FixedLevelFaithful.cofinal_clean_blocks_of_windows
+
+#check FixedLevelFaithful.fixed_level_target_of_quantitative_maynard
+#print axioms FixedLevelFaithful.fixed_level_target_of_quantitative_maynard
+
+#print FixedLevelFaithful.CofinalCleanBlocks
+
+#print FixedLevelFaithful.CofinalCleanPrimeWindows
+
+#print FixedLevelFaithful.CleanWindow
+
+#print FixedLevelFaithful.firstCritical
+
+#print FixedLevelFaithful.higherCriticalPairs

@@ -1,0 +1,106 @@
+theorem FixedLevelFaithful.fixed_level_target_of_quantitative_maynard : FixedLevelFaithful.QuantitativeMaynardRequired →
+  ∀ (k : ℕ),
+    1 ≤ k →
+      ∀ (alpha : ℝ),
+        0 < alpha →
+          alpha < 1 →
+            ∃ b,
+              FixedLevelFaithful.ContactEnumeration k alpha b ∧
+                (∀ (j : ℕ), b j ∣ b (j + 1)) ∧
+                  ∀ (M J : ℕ), ∃ j, J ≤ j ∧ M ≤ FixedLevelFaithful.omega (b (j + 1) / b j) :=
+fun hMaynard =>
+  FixedLevelFaithful.fixed_level_of_clean_blocks
+    (FixedLevelFaithful.cofinal_clean_blocks_of_windows (FixedLevelFaithful.clean_prime_windows_of_maynard hMaynard))
+'FixedLevelFaithful.fixed_level_target_of_quantitative_maynard' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+axiom propext : ∀ {a b : Prop}, (a ↔ b) → a = b
+axiom Classical.choice.{u} : {α : Sort u} → Nonempty α → α
+axiom Quot.sound.{u} : ∀ {α : Sort u} {r : α → α → Prop} {a b : α}, r a b → Quot.mk r a = Quot.mk r b
+UNIVERSE_PARAMETERS: []
+BINDER[0]: name=hMaynard; binderInfo=Lean.BinderInfo.default; type=FixedLevelFaithful.QuantitativeMaynardRequired
+BINDER[1]: name=k; binderInfo=Lean.BinderInfo.default; type=ℕ
+BINDER[2]: name=a._@._internal._hyg.0; binderInfo=Lean.BinderInfo.default; type=1 ≤ k
+BINDER[3]: name=alpha; binderInfo=Lean.BinderInfo.default; type=ℝ
+BINDER[4]: name=a._@._internal._hyg.0; binderInfo=Lean.BinderInfo.default; type=0 < alpha
+BINDER[5]: name=a._@._internal._hyg.0; binderInfo=Lean.BinderInfo.default; type=alpha < 1
+FINAL_RESULT: ∃ b,
+  FixedLevelFaithful.ContactEnumeration k alpha b ∧
+    (∀ (j : ℕ), b j ∣ b (j + 1)) ∧ ∀ (M J : ℕ), ∃ j, J ≤ j ∧ M ≤ FixedLevelFaithful.omega (b (j + 1) / b j)
+FixedLevelFaithful.fixed_level_target_of_quantitative_maynard : ∀
+  (hMaynard : FixedLevelFaithful.QuantitativeMaynardRequired) (k : Nat),
+  @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) k →
+    ∀ (alpha : Real),
+      @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) alpha →
+        @LT.lt.{0} Real Real.instLT alpha (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) →
+          @Exists.{1} (Nat → Nat) fun (b : Nat → Nat) =>
+            And (FixedLevelFaithful.ContactEnumeration k alpha b)
+              (And
+                (∀ (j : Nat),
+                  @Dvd.dvd.{0} Nat Nat.instDvd (b j)
+                    (b
+                      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) j
+                        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+                (∀ (M J : Nat),
+                  @Exists.{1} Nat fun (j : Nat) =>
+                    And (@LE.le.{0} Nat instLENat J j)
+                      (@LE.le.{0} Nat instLENat M
+                        (FixedLevelFaithful.omega
+                          (@HDiv.hDiv.{0, 0, 0} Nat Nat Nat (@instHDiv.{0} Nat Nat.instDiv)
+                            (b
+                              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) j
+                                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                            (b j))))))
+def FixedLevelFaithful.QuantitativeMaynardRequired : Prop :=
+∀ (m : ℕ),
+  2 ≤ m →
+    ∃ K,
+      m ≤ K ∧
+        ∀ (h : Fin K → ℕ),
+          FixedLevelFaithful.AdmissiblePositiveShifts h →
+            ∃ c,
+              0 < c ∧
+                ∃ T₀,
+                  2 ≤ T₀ ∧ ∀ (T : ℕ), T₀ ≤ T → c * ↑T / Real.log ↑T ^ K ≤ ↑(FixedLevelFaithful.clusterStarts h m T).card
+def FixedLevelFaithful.AdmissiblePositiveShifts : {K : ℕ} → (Fin K → ℕ) → Prop :=
+fun {K} h => Function.Injective h ∧ (∀ (i : Fin K), 0 < h i) ∧ ∀ (p : ℕ), Nat.Prime p → ∃ a, ∀ (i : Fin K), ¬p ∣ a + h i
+def FixedLevelFaithful.clusterStarts : {K : ℕ} → (Fin K → ℕ) → ℕ → ℕ → Finset ℕ :=
+fun {K} h m T => {v ∈ Finset.Icc T (2 * T) | m ≤ {i | Nat.Prime (v + h i)}.card}
+def FixedLevelFaithful.sigma : ℕ → ℕ :=
+fun n => (ArithmeticFunction.sigma 1) n
+def FixedLevelFaithful.rho : ℕ → ℝ :=
+fun n => ↑(FixedLevelFaithful.sigma n) / ↑n
+def FixedLevelFaithful.caObjective : ℝ → ℕ → ℝ :=
+fun eps n => FixedLevelFaithful.rho n * ↑n ^ (-eps)
+def FixedLevelFaithful.GlobalCAMax : ℝ → ℕ → Prop :=
+fun eps n =>
+  0 < n ∧ 0 < eps ∧ ∀ (m : ℕ), 0 < m → FixedLevelFaithful.caObjective eps m ≤ FixedLevelFaithful.caObjective eps n
+def FixedLevelFaithful.CA : ℕ → Prop :=
+fun n => ∃ eps, FixedLevelFaithful.GlobalCAMax eps n
+def FixedLevelFaithful.D : ℕ → Prop :=
+fun n => FixedLevelFaithful.CA n ∧ 55440 ≤ n
+def FixedLevelFaithful.X : ℝ → ℕ → ℝ :=
+fun alpha n => Real.log ↑n ^ alpha
+def FixedLevelFaithful.Y : ℕ → ℕ → ℝ :=
+fun k n => FixedLevelFaithful.rho n ^ k
+def FixedLevelFaithful.GlobalContact : (ℕ → Prop) → (ℕ → ℝ) → (ℕ → ℝ) → ℕ → Prop :=
+fun Allowed x y n => Allowed n ∧ ∃ lam, 0 ≤ lam ∧ ∀ (m : ℕ), Allowed m → y m - lam * x m ≤ y n - lam * x n
+def FixedLevelFaithful.Contact : ℕ → ℝ → ℕ → Prop :=
+fun k alpha n =>
+  n ≠ 55440 ∧
+    FixedLevelFaithful.GlobalContact FixedLevelFaithful.D (FixedLevelFaithful.X alpha) (FixedLevelFaithful.Y k) n
+def FixedLevelFaithful.ContactEnumeration : ℕ → ℝ → (ℕ → ℕ) → Prop :=
+fun k alpha b => StrictMono b ∧ ∀ (n : ℕ), FixedLevelFaithful.Contact k alpha n ↔ ∃ j, b j = n
+def FixedLevelFaithful.omega : ℕ → ℕ :=
+fun n => n.primeFactors.card
+def FixedLevelFaithful.FixedLevelTarget : Prop :=
+∀ (k : ℕ),
+  1 ≤ k →
+    ∀ (alpha : ℝ),
+      0 < alpha →
+        alpha < 1 →
+          ∃ b,
+            FixedLevelFaithful.ContactEnumeration k alpha b ∧
+              (∀ (j : ℕ), b j ∣ b (j + 1)) ∧ ∀ (M J : ℕ), ∃ j, J ≤ j ∧ M ≤ FixedLevelFaithful.omega (b (j + 1) / b j)
+
+EXIT_CODE=0
