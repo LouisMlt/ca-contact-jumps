@@ -42,10 +42,11 @@
     "scripts/verify_submission.py": "8b12efe8b01f861ec453dc39e5de09466731cd1feb4151c6ba7aef4025bc2403",
     "review/ARCHIVE_PROVENANCE.json": "c1e42e89f2a0c716c46154f1ae9a0c99e2ce5cf09dd4fb9f81bcad74789efee3",
     "scripts/compile_modules.py": "3d756abd5d5534641ec0ccf1d0ea6166dcafd1f8aa8c159c0f15504972c179ad",
-    "README.md": "41452f67e8cc49f6c4d82ec76ed17b250852e51de5825d9f7db3a3cfeb9afb1f",
+    "README.md": "6999d312a7a4b0fbed38150639d627842971927f257cbf13f588915a79fe0bc8",
     ".gitignore": "6d73db9037efc1c4b21b2e5fb14d6a42b4064a17d77bc334496734b0edadfb8f",
     ".gitattributes": "ff1048e48d088c73f3080bc116d228f022ce2c9b0a1816b4ad72fc9e82a92fc8",
     "CITATION.cff": "6fff0ddbff5ef2bf7eef4b064f07bba8376d8f31112919d63206e1fdf305be76",
-    ".github/workflows/verify-archive.yml": "149cb06b3309fe7922260dc2c5e0348c0befd8df2183e2e68b945ea953f18b4d"
+    ".github/workflows/verify-archive.yml": "149cb06b3309fe7922260dc2c5e0348c0befd8df2183e2e68b945ea953f18b4d",
+    ".github/workflows/verify-lean.yml": "37cb64de250e811245987cd3980b1b7cdbe9956b4c4fc6a3d9d76f3ff4e75da2"
   }
 }

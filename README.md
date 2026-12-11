@@ -51,7 +51,9 @@ python3 scripts/verify_submission.py archive
 
 See [the exact type and binders](reports/historical/statement_audit.log), [compilation log](reports/historical/clean_build.log), [kernel replay](reports/historical/kernel_replay.log), [proof-export audit](reports/historical/proof_export_audit.json), and [verification checks](reports/PACKAGE_CHECKS.json).
 
-The current packaging checks are distinct from the dated compiler and replay evidence. The optional additional rebuild started during packaging was stopped; no completed new full compilation or new kernel replay is claimed. The GitHub workflow checks source identity, archived evidence and script syntax; it does not rerun Lean.
+GitHub Actions has two checks. **Source and archived evidence checks** validates source identity, the historical reports, and script syntax. **Lean build and kernel replay** runs on pushes to `main` and can be dispatched manually. It starts from a clean checkout, installs the toolchain from `lean-toolchain`, fetches the exact dependency commits in `lake-manifest.json`, then compiles all 24 modules, prints the theorem types and axiom dependencies, and replays the proof with the pinned Lean kernel. [GitHub Actions runs](https://github.com/LouisMlt/ca-contact-jumps/actions)
+
+The `lean-verification-<commit>` artifact on each run includes the commit and workflow identity, dependency pins, build and audit logs, and replay evidence. A successful replay produces `SUMMARY.json` with the scope and the external hypothesis. The successful 25 October evidence remains in `reports/historical/`.
 
 ## Reproduce the Lean build
 
@@ -67,9 +69,8 @@ Do not run `lake update`.
 elan toolchain install leanprover/lean4:v4.35.0
 python3 scripts/bootstrap_review_dependencies.py
 lake exe cache get
-bash scripts/check_submission.sh > reports/verification_run.log 2>&1
-bash scripts/replay_submission.sh > reports/replay_run.log 2>&1
-python3 scripts/verify_submission.py results
+bash scripts/check_submission.sh
+bash scripts/replay_submission.sh
 ```
 
 The check script removes local project artifacts and compiles every local module in dependency order against the pinned third-party cache. The replay script regenerates the proof export and checks it using the standard pinned Lean kernel; it is not a separate implementation of the kernel. If your home cache is unwritable, set `XDG_CACHE_HOME` to a writable directory before setup.

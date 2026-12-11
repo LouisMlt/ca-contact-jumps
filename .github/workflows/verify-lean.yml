@@ -1,0 +1,70 @@
+name: Lean build and kernel replay
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Record source and dependency pins
+        run: |
+          mkdir -p reports/verification
+          {
+            git rev-parse HEAD
+            printf 'Workflow: %s\nWorkflow commit: %s\n' "$GITHUB_WORKFLOW_REF" "$GITHUB_WORKFLOW_SHA"
+            printf 'Runner: %s / %s\n' "$RUNNER_OS" "$RUNNER_ARCH"
+            sha256sum lean-toolchain lake-manifest.json review/ORIGINAL_PROOF_HASHES.json
+            df -h .
+          } | tee reports/verification/provenance.log
+          python3 scripts/verify_submission.py sources
+
+      - name: Install pinned Lean toolchain
+        run: |
+          export ELAN_HOME="$RUNNER_TEMP/elan"
+          installer_dir="$(mktemp -d "$RUNNER_TEMP/elan-installer.XXXXXX")"
+          installer="$installer_dir/elan.tar.gz"
+          curl --fail --show-error --silent --location --retry 3 \
+            --output "$installer" \
+            https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz
+          printf '797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  %s\n' "$installer" | sha256sum --check
+          tar -xzf "$installer" -C "$installer_dir"
+          "$installer_dir/elan-init" -y --no-modify-path --default-toolchain none
+          printf 'ELAN_HOME=%s\n' "$ELAN_HOME" >> "$GITHUB_ENV"
+          printf '%s\n' "$ELAN_HOME/bin" >> "$GITHUB_PATH"
+          "$ELAN_HOME/bin/elan" toolchain install "$(cat lean-toolchain)" 2>&1 | tee reports/verification/toolchain-install.log
+
+      - name: Fetch pinned dependencies and Mathlib cache
+        run: |
+          python3 scripts/bootstrap_review_dependencies.py 2>&1 | tee reports/verification/dependency-setup.log
+          lake exe cache get 2>&1 | tee reports/verification/mathlib-cache.log
+
+      - name: Compile every local module and print declarations and axioms
+        run: bash scripts/check_submission.sh
+
+      - name: Replay the exported proof in the pinned Lean kernel
+        run: bash scripts/replay_submission.sh
+
+      - name: Upload verification logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: lean-verification-${{ github.sha }}
+          path: |
+            reports/verification/
+            lean-toolchain
+            lake-manifest.json
+          if-no-files-found: error
