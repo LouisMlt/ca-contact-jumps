@@ -10,15 +10,35 @@ permissions:
 
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          python-version: '3.12'
+          fetch-depth: 0
+          persist-credentials: false
       - name: Verify unchanged sources and archived compiler evidence
-        run: python3 scripts/verify_submission.py archive
+        run: |
+          mkdir -p reports/verification
+          {
+            git rev-parse HEAD
+            printf 'Workflow: %s\n' "$GITHUB_WORKFLOW_REF"
+            python3 scripts/verify_submission.py archive
+          } 2>&1 | tee reports/verification/archive-check.log
+        shell: bash
       - name: Check reproduction script syntax
         run: |
-          python3 -m py_compile scripts/*.py
-          bash -n scripts/check_submission.sh scripts/replay_submission.sh
+          {
+            python3 -m py_compile scripts/*.py
+            for script in scripts/check_submission.sh scripts/replay_submission.sh; do
+              bash -n "$script"
+            done
+            printf 'PASS: reproduction scripts parse\n'
+          } 2>&1 | tee reports/verification/script-syntax.log
+        shell: bash
+      - name: Upload archive verification logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: archive-verification-${{ github.sha }}
+          path: reports/verification/
+          if-no-files-found: error

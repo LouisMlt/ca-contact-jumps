@@ -1,5 +1,8 @@
 # Fixed-level CA contact jumps in Lean
 
+[![Lean build and kernel replay](https://github.com/LouisMlt/ca-contact-jumps/actions/workflows/verify-lean.yml/badge.svg?branch=main)](https://github.com/LouisMlt/ca-contact-jumps/actions/workflows/verify-lean.yml)
+[![Source and archive checks](https://github.com/LouisMlt/ca-contact-jumps/actions/workflows/verify-archive.yml/badge.svg?branch=main)](https://github.com/LouisMlt/ca-contact-jumps/actions/workflows/verify-archive.yml)
+
 Lean 4 sources for the fixed-level unbounded-jump theorem. For every fixed integer `k ≥ 1` and real `0 < α < 1`, the contact set is infinite, consecutive contacts divide one another, and their quotients have arbitrarily many distinct prime factors beyond every finite initial segment.
 
 **Formal status:** the connected Lean theorem assumes one explicit mathematical hypothesis, `QuantitativeMaynardRequired`, a specialization of Maynard's published quantitative prime-cluster theorem. Maynard's theorem itself is not formalized here. This repository therefore supplies a conditional machine-checked implication, not an unconditional machine-checked proof.
@@ -53,6 +56,8 @@ See [the exact type and binders](reports/historical/statement_audit.log), [compi
 
 GitHub Actions has two checks. **Source and archived evidence checks** validates source identity, the historical reports, and script syntax. **Lean build and kernel replay** runs on pushes to `main` and can be dispatched manually. It starts from a clean checkout, installs the toolchain from `lean-toolchain`, fetches the exact dependency commits in `lake-manifest.json`, then compiles all 24 modules, prints the theorem types and axiom dependencies, and replays the proof with the pinned Lean kernel. [GitHub Actions runs](https://github.com/LouisMlt/ca-contact-jumps/actions)
 
+The archive check uses the original packaging commit for historical checksums of the README, citation metadata, and the CI files that have since evolved. It checks the current mathematical sources and dependency pins against the unchanged source manifest, and compares every historical report with the original published tree. Use a full clone for these comparisons. Fresh archive logs are uploaded as `archive-verification-<commit>`.
+
 The `lean-verification-<commit>` artifact on each run includes the commit and workflow identity, dependency pins, build and audit logs, and replay evidence. A successful replay produces `SUMMARY.json` with the scope and the external hypothesis. The successful 25 October evidence remains in `reports/historical/`.
 
 ## Reproduce the Lean build
@@ -87,6 +92,4 @@ The article, cheat sheet, figures, dependency caches, compiled artifacts and lar
 
 ## Citation and license
 
-Use GitHub's **Cite this repository** entry or [CITATION.cff](CITATION.cff) when citing the code, and identify the commit used. No software license has been selected yet.
-
-To cite the formalization, use the repository title and the commit you verified.
+To cite the formalization, use the repository title and the commit you verified. No software license has been selected yet.

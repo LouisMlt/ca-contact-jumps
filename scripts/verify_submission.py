@@ -4,16 +4,52 @@ from pathlib import Path
 import hashlib
 import json
 import re
+import subprocess
 import sys
 
 root = Path(__file__).resolve().parents[1]
 allowed = {'propext', 'Classical.choice', 'Quot.sound'}
 target = 'FixedLevelFaithful.fixed_level_target_of_quantitative_maynard'
+packaging_commit = 'a894ab652654189e072bf582ffb5167d799e875c'
+review_commit = '7e68dcda685b774c8b26d635eadc74e3e00c1a47'
+# These files can change as the repository and its CI evolve. Their original
+# checksums still apply to the historical package at packaging_commit.
+repository_metadata = {
+    'README.md',
+    'CITATION.cff',
+    '.github/workflows/verify-archive.yml',
+    '.github/workflows/verify-lean.yml',
+    'scripts/verify_submission.py',
+}
+
+
+def git_output(*args):
+    return subprocess.check_output(['git', '-C', root, *args])
+
+
+def verify_historical_reports():
+    archived = git_output(
+        'ls-tree', '-r', '--name-only', review_commit, '--', 'reports/historical'
+    ).decode().splitlines()
+    current = {
+        str(path.relative_to(root))
+        for path in (root / 'reports/historical').rglob('*') if path.is_file()
+    }
+    assert archived and current == set(archived), 'historical report inventory'
+    for name in archived:
+        assert (root / name).read_bytes() == git_output('show', f'{review_commit}:{name}'), name
+
 
 def sources():
-    manifest = json.loads((root / 'review/SOURCE_MANIFEST.json').read_text())['sha256']
+    manifest_path = 'review/SOURCE_MANIFEST.json'
+    manifest_bytes = (root / manifest_path).read_bytes()
+    assert manifest_bytes == git_output('show', f'{packaging_commit}:{manifest_path}'), manifest_path
+    manifest = json.loads(manifest_bytes)['sha256']
     for name, digest in manifest.items():
-        assert hashlib.sha256((root / name).read_bytes()).hexdigest() == digest, name
+        data = (git_output('show', f'{packaging_commit}:{name}')
+                if name in repository_metadata else (root / name).read_bytes())
+        assert hashlib.sha256(data).hexdigest() == digest, name
+    verify_historical_reports()
     originals = json.loads((root / 'review/ORIGINAL_PROOF_HASHES.json').read_text())
     order = json.loads((root / 'review/MODULE_ORDER.json').read_text())
     assert set(originals) == {m + '.lean' for m in order}
@@ -28,7 +64,7 @@ def sources():
                 for module in line.split()[1:]:
                     assert module == 'Mathlib' or module in order[:order.index(name[:-5])], module
     assert not list(root.glob('AlphaOne*'))
-    print('PASS: all 24 proof modules unchanged, import closure acyclic, source hashes and pins intact')
+    print('PASS: all 24 proof modules unchanged, import closure acyclic, source hashes, dependency pins and historical reports intact')
 
 def axiom_reports(text):
     result = {}
@@ -117,7 +153,9 @@ def archive():
         'unconditional_machine_verification_claimed': False,
         'note': 'Uses archived successful compilation/replay and byte-identical proof sources. The optional extra rebuild was stopped after user clarification; it is not presented as complete.',
     }
-    (root / 'reports/PACKAGE_CHECKS.json').write_text(json.dumps(result, indent=2) + '\n')
+    output = root / 'reports/verification/ARCHIVE_SUMMARY.json'
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(result, indent=2) + '\n')
     print('PASS: unchanged sources, archived successful compilation, exact types and kernel replay evidence')
     print('Compilation/replay evidence: 25 October; source and package checks: 21 November')
 
