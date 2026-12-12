@@ -1,6 +1,6 @@
 # Fixed-level CA contact jumps in Lean
 
-Lean 4 sources for the fixed-level unbounded-jump theorem studied by Louis Milhiet. For every fixed integer `k ≥ 1` and real `0 < α < 1`, the contact set is infinite, consecutive contacts divide one another, and their quotients have arbitrarily many distinct prime factors beyond every finite initial segment.
+Lean 4 sources for the fixed-level unbounded-jump theorem. For every fixed integer `k ≥ 1` and real `0 < α < 1`, the contact set is infinite, consecutive contacts divide one another, and their quotients have arbitrarily many distinct prime factors beyond every finite initial segment.
 
 **Formal status:** the connected Lean theorem assumes one explicit mathematical hypothesis, `QuantitativeMaynardRequired`, a specialization of Maynard's published quantitative prime-cluster theorem. Maynard's theorem itself is not formalized here. This repository therefore supplies a conditional machine-checked implication, not an unconditional machine-checked proof.
 
@@ -88,3 +88,5 @@ The article, cheat sheet, figures, dependency caches, compiled artifacts and lar
 ## Citation and license
 
 Use GitHub's **Cite this repository** entry or [CITATION.cff](CITATION.cff) when citing the code, and identify the commit used. No software license has been selected yet.
+
+To cite the formalization, use the repository title and the commit you verified.
