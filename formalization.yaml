@@ -76,19 +76,15 @@ status:
           source: "Dense clusters of primes in subsets"
 automation:
   methods:
-    - method: copilot
+    - method: agent
       framework: OpenAI ChatGPT
       models: ["sol 6"]
-      tool_setup: "The article provenance credits generative AI with most of the mathematical strategy, derivations and manuscript text."
-    - method: copilot
-      framework: OpenAI Codex
-      models: ["sol 6"]
-      tool_setup: "The article provenance credits Codex with assistance on the original Lean 4 formalization."
+      tool_setup: "Assisted with the mathematical strategy, derivations, and manuscript."
     - method: agent
       framework: OpenAI Codex
-      models: ["GPT-6"]
-      tool_setup: "Prepared the Palomar modules, metadata and verification setup, porting visibility and imports while preserving proof bodies."
-  notes: "Louis Milhiet selected the research direction and directed the investigation, as recorded on the source article."
+      models: ["sol 6", "GPT-6"]
+      tool_setup: "Assisted with Lean formalization and packaging."
+  notes: "Louis Milhiet selected the research direction and directed the investigation."
 fidelity:
   divergences: >-
     The paper invokes a published prime-cluster theorem. The Lean proof takes
