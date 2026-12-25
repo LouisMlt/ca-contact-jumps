@@ -1,5 +1,9 @@
-import CAHigherSparsity
-import MaynardRequired
+module
+
+public import CAHigherSparsity
+public import MaynardRequired
+
+public section
 
 /-! Quantitative deletion of spoiled windows. The sole analytic input in the
 clean-window theorem is the exact explicit Maynard specialization. -/
@@ -14,11 +18,11 @@ theorem firstCritical_antitone {x y : ℝ} (hx : 1 < x) (hxy : x ≤ y) :
   · rfl
   · exact (firstCritical_strictAnti hx hlt).le
 
-def criticalWindowStarts (T H : ℕ) (qa : ℕ × ℕ) : Finset ℕ :=
+@[expose] def criticalWindowStarts (T H : ℕ) (qa : ℕ × ℕ) : Finset ℕ :=
   (Finset.Icc T (2*T)).filter (fun v =>
     firstCritical ((v+H : ℕ) : ℝ) ≤ criticalValue qa.1 qa.2 ∧ criticalValue qa.1 qa.2 ≤ firstCritical v)
 
-def spoiledStarts (T H : ℕ) : Finset ℕ := by
+@[expose] def spoiledStarts (T H : ℕ) : Finset ℕ := by
   classical
   exact (Finset.Icc T (2*T)).filter (fun v => ∃ q a : ℕ,
     Nat.Prime q ∧ 2 ≤ a ∧ firstCritical ((v+H : ℕ) : ℝ) ≤ criticalValue q a ∧ criticalValue q a ≤ firstCritical v)
@@ -90,13 +94,13 @@ theorem spoiledStarts_quantitative_sparsity (H K : ℕ) :
     have hh := div_le_div_of_nonneg_right hmul hT0.le
     convert hh using 1; push_cast; field_simp
 
-def primeWindow (v H : ℕ) : Finset ℕ := (Finset.Icc v (v+H)).filter Nat.Prime
+@[expose] def primeWindow (v H : ℕ) : Finset ℕ := (Finset.Icc v (v+H)).filter Nat.Prime
 
-def CleanWindow (v H : ℕ) : Prop :=
+@[expose] def CleanWindow (v H : ℕ) : Prop :=
   2 ≤ v ∧ ∀ q a : ℕ, Nat.Prime q → 2 ≤ a →
     ¬ (firstCritical ((v+H : ℕ) : ℝ) ≤ criticalValue q a ∧ criticalValue q a ≤ firstCritical v)
 
-def CofinalCleanPrimeWindows : Prop :=
+@[expose] def CofinalCleanPrimeWindows : Prop :=
   ∀ m : ℕ, 2 ≤ m → ∃ H : ℕ, ∀ P : ℕ, ∃ v : ℕ,
     P ≤ v ∧ m ≤ (primeWindow v H).card ∧ CleanWindow v H
 

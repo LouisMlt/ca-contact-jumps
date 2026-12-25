@@ -1,4 +1,8 @@
-import CAElementaryIntegration
+module
+
+public import CAElementaryIntegration
+
+public section
 
 /-! Quantitative sparsity of actual higher-exponent events. Coordinates are
 encoded by their defining decreasing first-critical function, so no inverse
@@ -8,7 +12,7 @@ open scoped BigOperators
 open Filter Topology
 namespace FixedLevelFaithful
 
-def firstCritical (x : ℝ) : ℝ := Real.log (1+1/x)/Real.log x
+@[expose] def firstCritical (x : ℝ) : ℝ := Real.log (1+1/x)/Real.log x
 
 theorem firstCritical_nat (n : ℕ) : firstCritical n = criticalValue n 1 := by
   simp [firstCritical, criticalValue, primePowerSum]
@@ -69,7 +73,7 @@ theorem higher_pair_power_bound {x : ℝ} {q a : ℕ} (hx : 2 ≤ x)
   rw [show (2/Real.log 2)*x*Real.log x = (2*x*Real.log x)/Real.log 2 by ring]
   exact (le_div_iff₀ hl2).mpr hmul
 
-def higherCriticalPairs (x : ℝ) : Finset (ℕ × ℕ) :=
+@[expose] def higherCriticalPairs (x : ℝ) : Finset (ℕ × ℕ) :=
   (((Finset.range (⌈Real.sqrt (preEventBudget x)⌉₊+1)).product
     (Finset.range (⌈Real.log (preEventBudget x)/Real.log 2⌉₊+1)))).filter
       (fun qa => Nat.Prime qa.1 ∧ 2 ≤ qa.2 ∧ firstCritical x ≤ criticalValue qa.1 qa.2)

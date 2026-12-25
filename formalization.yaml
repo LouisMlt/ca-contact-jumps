@@ -1,0 +1,115 @@
+version: "v0.4"
+project:
+  name: "Unbounded Prime-Factor Jumps in Fixed-Level Colossally Abundant Contact Sets"
+  description: >-
+    Assuming a fixed-shift specialization of Maynard's published quantitative
+    prime-cluster theorem, the classical colossally abundant contact set is
+    infinite for every fixed integer k ≥ 1 and real 0 < α < 1.
+    Its increasing enumeration has consecutive terms that divide one another.
+    The quotients between consecutive contacts have arbitrarily many distinct
+    prime factors beyond every finite initial segment.
+  authors:
+    - name: Louis Milhiet
+      github: LouisMlt
+      orcid: "0009-0008-0059-3244"
+  responsible_maintainers:
+    - name: Louis Milhiet
+      github: LouisMlt
+      orcid: "0009-0008-0059-3244"
+  license: Apache-2.0
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11N64", "11A25", "11N05"]
+sources:
+  - title: "Unbounded Prime-Factor Jumps in Fixed-Level Colossally Abundant Contact Sets"
+    type: paper
+    id: https://hexagonmath.org/2612.07269v1
+    authors:
+      - name: Louis Milhiet
+        orcid: "0009-0008-0059-3244"
+    relationship: formalizes
+    license: CC-BY-4.0
+    note: "The Lean theorem states explicitly the published Maynard input used by the article."
+  - title: "Dense clusters of primes in subsets"
+    type: paper
+    id: https://doi.org/10.1112/S0010437X16007296
+    location: "Theorem 3.4, Compositio Mathematica 152 (2016), 1517–1554"
+    authors: [James Maynard]
+    relationship: other
+    note: >-
+      The proof assumes a fixed-shift specialization of this published theorem,
+      using unit leading coefficients, x = y = T, and a fixed short-interval
+      parameter. The specialization is stated as a Lean proposition, and its
+      derivation from Theorem 3.4 is outside this formalization.
+  - title: "Higher-order colossally abundant numbers"
+    type: paper
+    id: https://arxiv.org/abs/2609.33794
+    authors: [Oleg R. Musin]
+    relationship: background
+    note: "Source for the fixed-level contact sets studied in Paper I."
+  - title: "On highly composite and similar numbers"
+    type: paper
+    id: https://www.renyi.hu/~p_erdos/1944-03.pdf
+    authors: [Leonidas Alaoglu, Paul Erdős]
+    relationship: background
+    note: "Classical colossally abundant numbers and their transition structure."
+related_formalizations: []
+status:
+  scope: >-
+    Covers Paper I for positive integer k and 0 < α < 1. The endpoint α = 1
+    and later papers are outside scope. Novelty has not been independently assessed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Quot.sound, Classical.choice]
+  main_results:
+    - declaration: FixedLevelFaithful.fixed_level_target_of_quantitative_maynard
+      file: CACleanBlockConstruction.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+      literature_dependencies:
+        - statement: >-
+            For every m ≥ 2, some K ≥ m works for every fixed tuple of K
+            positive, pairwise distinct admissible shifts. For that tuple,
+            some c > 0 and T₀ ≥ 2 give at least cT/(log T)^K starts in [T, 2T]
+            with at least m primes among the shifted values, for every integer T ≥ T₀.
+          source: "Dense clusters of primes in subsets"
+automation:
+  methods:
+    - method: copilot
+      framework: OpenAI ChatGPT
+      models: ["sol 6"]
+      tool_setup: "The article provenance credits generative AI with most of the mathematical strategy, derivations and manuscript text."
+    - method: copilot
+      framework: OpenAI Codex
+      models: ["sol 6"]
+      tool_setup: "The article provenance credits Codex with assistance on the original Lean 4 formalization."
+    - method: agent
+      framework: OpenAI Codex
+      models: ["GPT-6"]
+      tool_setup: "Prepared the Palomar modules, metadata and verification setup, porting visibility and imports while preserving proof bodies."
+  notes: "Louis Milhiet selected the research direction and directed the investigation, as recorded on the source article."
+fidelity:
+  divergences: >-
+    The paper invokes a published prime-cluster theorem. The Lean proof takes
+    its quantitative specialization as an explicit proposition argument.
+    All three fixed-level contact conclusions are stated together.
+review:
+  status: unchecked
+  notes: >-
+    The article reports partial human checking and understanding and no independent
+    mathematical peer review. This repository preserves the original compiler,
+    statement audit, and Lean kernel replay records in reports/historical.
+alignment:
+  namespace: FixedLevelFaithful
+  statements:
+    - source: "Paper I, fixed-level contact jump theorem"
+      lean: FixedLevelFaithful.fixed_level_target_of_quantitative_maynard
+      module: CACleanBlockConstruction
+      status: proved
+      note: "Conditional on the explicit QuantitativeMaynardRequired argument."
+    - source: "Maynard, Theorem 3.4, fixed-shift specialization"
+      lean: FixedLevelFaithful.QuantitativeMaynardRequired
+      module: MaynardRequired
+      status: literature-dependency
+      note: "The proof takes this proposition as its sole external mathematical premise."

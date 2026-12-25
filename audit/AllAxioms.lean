@@ -1,3 +1,5 @@
+module
+
 import CACleanBlockConstruction
 import MaynardRequired
 

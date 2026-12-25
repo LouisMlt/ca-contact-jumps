@@ -1,4 +1,8 @@
-import CAPreEventBound
+module
+
+public import CAPreEventBound
+
+public section
 
 /-! Discharge both growth and block-size inputs in the connected target. -/
 noncomputable section
@@ -18,7 +22,7 @@ theorem eventually_fresh_CA_size_bound :
 
 /-- Actual clean blocks with cofinal labels and starting states. No growth,
 size estimate, contact existence, or slope inequality is included as an input. -/
-def CofinalCleanBlocks : Prop :=
+@[expose] def CofinalCleanBlocks : Prop :=
   ∀ M : ℕ, ∃ H : ℝ, 0 ≤ H ∧ ∀ P A : ℕ, ∃ B : CleanPrimeBlock D,
     M ≤ B.r ∧ A ≤ B.state 0 ∧
     (∀ i : Fin B.r, P ≤ B.label i) ∧ StrictMono B.label ∧

@@ -1,4 +1,8 @@
-import CASublinearGrowth
+module
+
+public import CASublinearGrowth
+
+public section
 
 /-! Uniform size bound for actual maximizers before a first-prime event. -/
 noncomputable section
@@ -6,7 +10,7 @@ open scoped BigOperators
 open Filter Topology
 namespace FixedLevelFaithful
 
-def preEventBudget (x : ℝ) : ℝ := (2/Real.log 2)*x*Real.log x
+@[expose] def preEventBudget (x : ℝ) : ℝ := (2/Real.log 2)*x*Real.log x
 
 theorem critical_first_antitone {p q : ℕ} (hp : Nat.Prime p) (hq : Nat.Prime q)
     (hpq : p ≤ q) : criticalValue q 1 ≤ criticalValue p 1 := by
@@ -173,7 +177,7 @@ theorem pre_event_log_bound {N p : ℕ} {eps : ℝ} (hp : Nat.Prime p)
   change (∑ q ∈ N.primeFactors, (N.factorization q : ℝ)*Real.log q) ≤ _
   linarith
 
-def preEventError (x : ℝ) : ℝ :=
+@[expose] def preEventError (x : ℝ) : ℝ :=
   (Real.sqrt (preEventBudget x)+2)*Real.log (preEventBudget x)
 
 theorem preEventError_logpow_ratio_tendsto_zero (K : ℕ) :

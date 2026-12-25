@@ -40,13 +40,17 @@ This is a weaker specialization of J. Maynard, *Dense clusters of primes in subs
 
 Contact existence and uniqueness, divisibility, the elementary growth and size estimates, threshold transitions, higher-power sparsity, clean windows and the local slope inequality are proved in the included sources; they are not additional premises of the final declaration.
 
+## Palomar
+
+[Challenge.lean](Challenge.lean) gives the auditable statement and its definitions using only Mathlib imports. [Solution.lean](Solution.lean) imports the existing proof without importing the Challenge. [comparator.json](comparator.json) selects the original theorem, and [formalization.yaml](formalization.yaml) records provenance and the quantitative Maynard premise.
+
 ## Verification evidence
 
-The 24 mathematical source modules are byte-for-byte identical to those in the successful final review of **25 October 2026**. That review recorded clean compilation, complete declaration and axiom reports, and replay of the final theorem's proof dependencies in Lean's standard kernel.
+The 24 mathematical source modules retain the proofs and definitions from the successful final review of **25 October 2026**. The Palomar version adds module headers and visibility annotations. The historical review recorded clean compilation, complete declaration and axiom reports, and replay of the final theorem's proof dependencies in Lean's standard kernel.
 
 The only reported kernel axioms are `propext`, `Classical.choice` and `Quot.sound`. The explicit Maynard hypothesis is a theorem argument, not a kernel axiom. No proof holes or custom axioms are introduced.
 
-Source identity and the archived verification evidence can be checked without installing Lean:
+Proof source correspondence and the archived verification evidence can be checked without installing Lean:
 
 ```sh
 python3 scripts/verify_submission.py archive
@@ -92,4 +96,4 @@ The article, cheat sheet, figures, dependency caches, compiled artifacts and lar
 
 ## Citation and license
 
-To cite the formalization, use the repository title and the commit you verified. No software license has been selected yet.
+To cite the formalization, use the repository title and the commit you verified. The formalization is licensed under Apache-2.0. Louis Milhiet’s Paper I is available under CC BY 4.0. [Paper I on Hexagon](https://hexagonmath.org/2612.07269v1)

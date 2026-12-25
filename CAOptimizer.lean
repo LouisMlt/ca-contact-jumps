@@ -1,4 +1,8 @@
-import CAFoundation
+module
+
+public import CAFoundation
+
+public section
 
 /-! The multiplicative optimization problem is reduced to genuine prime-power
 optimization. This module uses actual objectives, not an assumed threshold model. -/
@@ -12,7 +16,7 @@ theorem caObjective_mul {m n : ℕ} (h : m.Coprime n) (eps : ℝ) :
   rw [rho_mul h, Nat.cast_mul, Real.mul_rpow (by positivity) (by positivity)]
   ring
 
-def caArithmetic (eps : ℝ) : ArithmeticFunction ℝ :=
+@[expose] def caArithmetic (eps : ℝ) : ArithmeticFunction ℝ :=
   ⟨caObjective eps, by simp [caObjective, rho]⟩
 
 theorem caArithmetic_multiplicative (eps : ℝ) : (caArithmetic eps).IsMultiplicative := by

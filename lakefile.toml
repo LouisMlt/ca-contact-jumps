@@ -78,3 +78,9 @@ name = "CACriticalGapBridge"
 
 [[lean_lib]]
 name = "CACleanBlockConstruction"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

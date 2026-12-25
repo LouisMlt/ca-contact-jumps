@@ -1,5 +1,9 @@
-import CAOrderingAllTies
-import FixedLevelSlope
+module
+
+public import CAOrderingAllTies
+public import FixedLevelSlope
+
+public section
 
 /-! Actual CA parameter order and divisibility, retaining all ties.
 Divisibility is proved by the gcd/lcm identity for the divisor sum, rather than

@@ -1,0 +1,6 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": ["FixedLevelFaithful.fixed_level_target_of_quantitative_maynard"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

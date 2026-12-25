@@ -1,4 +1,8 @@
-import CACleanWindows
+module
+
+public import CACleanWindows
+
+public section
 
 /-! Assemble actual simple events across critical-free parameter intervals. -/
 noncomputable section

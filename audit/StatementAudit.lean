@@ -1,3 +1,5 @@
+module
+
 import CACleanBlockConstruction
 
 /-! Audit commands and compatibility examples only. No new named mathematical

@@ -1,4 +1,8 @@
-import CAOptimizer
+module
+
+public import CAOptimizer
+
+public section
 
 /-! The exact all-ties threshold rule, derived from the actual global objective. -/
 noncomputable section
@@ -27,7 +31,7 @@ theorem criticalValue_antitone_exponent {p a b : ℕ} (hp : Nat.Prime p)
   exact (antitoneOn_nat_Ici_of_succ_le (fun j hj => (criticalValue_succ_lt hp hj).le)) ha
     (ha.trans hab) hab
 
-def ExponentBoundary (eps : ℝ) (p e : ℕ) : Prop :=
+@[expose] def ExponentBoundary (eps : ℝ) (p e : ℕ) : Prop :=
   criticalValue p (e+1) ≤ eps ∧ (e = 0 ∨ eps ≤ criticalValue p e)
 
 theorem prime_power_max_iff_boundary {p e : ℕ} {eps : ℝ} (hp : Nat.Prime p) :

@@ -1,4 +1,8 @@
-import CAReference
+module
+
+public import CAReference
+
+public section
 
 /-! Simple first-prime events: exactly two tied states, unique stable sides,
 and actual numeric consecutiveness among all CA integers. -/

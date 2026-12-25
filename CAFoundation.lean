@@ -1,4 +1,8 @@
-import CAThresholdFiniteness
+module
+
+public import CAThresholdFiniteness
+
+public section
 
 /-! Elementary foundations for the actual CA objective. All maximizers here range
 over every positive integer, including all ties. No external analytic input is used. -/

@@ -1,4 +1,8 @@
-import CACriticalGapBridge
+module
+
+public import CACriticalGapBridge
+
+public section
 
 /-! Actual all-ties CA blocks from clean prime windows, with no block, size,
 contact, or transition hypotheses added to the final Maynard implication. -/

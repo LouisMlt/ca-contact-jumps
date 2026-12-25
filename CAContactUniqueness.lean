@@ -1,4 +1,8 @@
-import CAFoundation
+module
+
+public import CAFoundation
+
+public section
 
 /-! A direct strict-tangent proof of contact uniqueness. The sole reference
 input in the final theorem is CA membership of the fixed integer 55440. -/

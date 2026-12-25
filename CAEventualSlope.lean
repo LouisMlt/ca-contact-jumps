@@ -1,4 +1,8 @@
-import CAThresholdFiniteness
+module
+
+public import CAThresholdFiniteness
+
+public section
 
 /-! Eventual strict slope increase, with the numerical margin proved rather
 than supplied. The pre-event size bound is kept explicit until established. -/

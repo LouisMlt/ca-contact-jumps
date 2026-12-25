@@ -1,4 +1,8 @@
-import CAOptimizer
+module
+
+public import CAOptimizer
+
+public section
 
 /-! Elementary, quantitative Euler-product bounds for the actual abundancy.
 Only proved Mathlib finite Euler products and the integral test are used. -/
@@ -7,7 +11,7 @@ open scoped BigOperators
 open Filter Topology
 namespace FixedLevelFaithful
 
-def natNegRpowHom (s : ℝ) : ℕ →* ℝ where
+@[expose] def natNegRpowHom (s : ℝ) : ℕ →* ℝ where
   toFun n := (n : ℝ)^(-s)
   map_one' := by simp
   map_mul' m n := by simp only [Nat.cast_mul, Real.mul_rpow (Nat.cast_nonneg _) (Nat.cast_nonneg _)]

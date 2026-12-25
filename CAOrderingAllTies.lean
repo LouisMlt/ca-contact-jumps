@@ -1,3 +1,9 @@
+module
+
+public import Mathlib
+
+public section
+
 /-
 # CA parameter ordering and all-ties bridge (AUDIT DRAFT)
 
@@ -12,7 +18,6 @@ Interpretation:
   tie-sensitive logic, conditional on local stability and simple-event facts.
 * No Maynard/Musin theorem is proved in this file.
 -/
-import Mathlib
 
 namespace CAOrderingAllTies
 

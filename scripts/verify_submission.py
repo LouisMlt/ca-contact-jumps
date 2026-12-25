@@ -40,6 +40,30 @@ def verify_historical_reports():
         assert (root / name).read_bytes() == git_output('show', f'{review_commit}:{name}'), name
 
 
+def audited_source(name):
+    """Match the historical bytes or the mechanical Palomar port of those bytes."""
+    current = (root / name).read_bytes()
+    if name.endswith('.lean') and current.startswith(b'module\n\n'):
+        original = git_output('show', f'{packaging_commit}:{name}')
+        if name.startswith('audit/'):
+            expected = b'module\n\n' + original
+        else:
+            imports = list(re.finditer(rb'^import .+\n', original, re.M))
+            prefix = original[:imports[0].start()]
+            header = b''.join(b'public ' + match[0] for match in imports)
+            body = original[imports[-1].end():]
+            body = re.sub(rb'^def ', b'@[expose] def ', body, flags=re.M)
+            expected = b'module\n\n' + header + b'\npublic section\n'
+            expected += (b'\n' + prefix if prefix else b'') + body
+        assert current == expected, name
+        return original
+    if name == 'lakefile.toml' and (root / 'comparator.json').is_file():
+        palomar_targets = b'\n[[lean_lib]]\nname = "Challenge"\n\n[[lean_lib]]\nname = "Solution"\n'
+        assert current.endswith(palomar_targets), name
+        return current.removesuffix(palomar_targets)
+    return current
+
+
 def sources():
     manifest_path = 'review/SOURCE_MANIFEST.json'
     manifest_bytes = (root / manifest_path).read_bytes()
@@ -47,15 +71,16 @@ def sources():
     manifest = json.loads(manifest_bytes)['sha256']
     for name, digest in manifest.items():
         data = (git_output('show', f'{packaging_commit}:{name}')
-                if name in repository_metadata else (root / name).read_bytes())
+                if name in repository_metadata else audited_source(name))
         assert hashlib.sha256(data).hexdigest() == digest, name
     verify_historical_reports()
     originals = json.loads((root / 'review/ORIGINAL_PROOF_HASHES.json').read_text())
     order = json.loads((root / 'review/MODULE_ORDER.json').read_text())
     assert set(originals) == {m + '.lean' for m in order}
     for name, digest in originals.items():
-        source = (root / name).read_text()
-        assert hashlib.sha256((root / name).read_bytes()).hexdigest() == digest, name
+        data = audited_source(name)
+        assert hashlib.sha256(data).hexdigest() == digest, name
+        source = data.decode()
         source = re.sub(r'/-.*?-/', '', source, flags=re.S)
         source = re.sub(r'--[^\n]*', '', source)
         assert not re.search(r'\b(sorry|admit|axiom|native_decide)\b|exact\?', source), name
@@ -64,7 +89,7 @@ def sources():
                 for module in line.split()[1:]:
                     assert module == 'Mathlib' or module in order[:order.index(name[:-5])], module
     assert not list(root.glob('AlphaOne*'))
-    print('PASS: all 24 proof modules unchanged, import closure acyclic, source hashes, dependency pins and historical reports intact')
+    print('PASS: all 24 proof bodies match the archive, import closure acyclic, dependency pins and historical reports intact')
 
 def axiom_reports(text):
     result = {}
@@ -138,10 +163,10 @@ def archive():
     assert export['maynard_proposition_record'] == {'kind': 'def', 'has_value': True}
     result = {
         'status': 'PASS',
-        'purpose': 'Validate unchanged isolated sources against the supplied successful verification archive',
+        'purpose': 'Validate the isolated proofs against the historical verification archive',
         'source_identity_checks_date': '2026-11-21',
         'compilation_and_kernel_replay_evidence_date': '2026-10-25',
-        'unchanged_mathematical_source_modules': 24,
+        'mathematical_sources_matching_archived_proof_bodies': 24,
         'canonical_axiom_reports_checked': len(actual),
         'main_theorem': target,
         'explicit_external_mathematical_hypotheses': ['FixedLevelFaithful.QuantitativeMaynardRequired'],
@@ -151,12 +176,12 @@ def archive():
         'archived_kernel_replay': 'PASS',
         'additional_full_rebuild_completed_for_this_packaging': False,
         'unconditional_machine_verification_claimed': False,
-        'note': 'Uses archived successful compilation/replay and byte-identical proof sources. The optional extra rebuild was stopped after user clarification; it is not presented as complete.',
+        'note': 'Compilation and kernel replay summarized here are from the historical archive. The source check allows the Palomar module-system port.',
     }
     output = root / 'reports/verification/ARCHIVE_SUMMARY.json'
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(result, indent=2) + '\n')
-    print('PASS: unchanged sources, archived successful compilation, exact types and kernel replay evidence')
+    print('PASS: archived proof bodies, historical compilation, exact types and kernel replay evidence')
     print('Compilation/replay evidence: 25 October; source and package checks: 21 November')
 
 if __name__ == '__main__':

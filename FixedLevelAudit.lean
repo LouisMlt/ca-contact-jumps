@@ -1,3 +1,9 @@
+module
+
+public import Mathlib
+
+public section
+
 /-
 # Fixed-level CA jump audit — FORMALIZATION DRAFT ONLY
 
@@ -5,7 +11,6 @@ Compiled with the pinned Lean/Mathlib release; see reports/VERIFICATION_STATUS.m
 and the literal compiler logs for evidence and the dependency ledger.
 Deep number-theoretic connections remain explicit hypotheses.
 -/
-import Mathlib
 
 noncomputable section
 
@@ -37,7 +42,7 @@ CA maximizer is a DEEP UNVERIFIED INPUT from the CA threshold theorem.
 The finite cutoff K must exceed the actual exponent for that prime/state.
 -/
 
-def thresholdCount (F : ℕ → ℕ → ℝ) (K p : ℕ) (eps : ℝ) : ℕ :=
+@[expose] def thresholdCount (F : ℕ → ℕ → ℝ) (K p : ℕ) (eps : ℝ) : ℕ :=
   ((Finset.range K).filter (fun a => eps < F p (a+1))).card
 
 theorem threshold_count_monotone
@@ -119,7 +124,7 @@ This inequality is merely restated as an EXPLICIT input. The nontrivial
 calculus/multiplicativity proof of manuscript formula (6) is NOT provided.
 -/
 
-def localSlopeLowerBound (t p H alpha : ℝ) (k : ℕ) : ℝ :=
+@[expose] def localSlopeLowerBound (t p H alpha : ℝ) (k : ℕ) : ℝ :=
   (1 - alpha) * Real.log p / (t + 2 * Real.log p)
   - (k : ℝ) * H / p - H / (p * Real.log p)
 
@@ -150,7 +155,7 @@ For nonnegative integer jump counts, this cofinal formulation is equivalent
 to an infinite limsup, once the contact enumeration/division is established.
 -/
 
-def CofinallyUnboundedJumps (b : ℕ → ℕ) (jumpCount : ℕ → ℕ) : Prop :=
+@[expose] def CofinallyUnboundedJumps (b : ℕ → ℕ) (jumpCount : ℕ → ℕ) : Prop :=
   ∀ m J : ℕ, ∃ j : ℕ,
     J ≤ j ∧ m ≤ jumpCount (b (j+1) / b j)
 

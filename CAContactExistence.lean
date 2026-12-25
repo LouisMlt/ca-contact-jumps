@@ -1,4 +1,8 @@
-import CAContactUniqueness
+module
+
+public import CAContactUniqueness
+
+public section
 
 /-! Actual contact existence and enumeration from the explicit sublinear-growth
 dependency. That analytic dependency is not asserted as an axiom or proved here. -/
@@ -7,7 +11,7 @@ open scoped BigOperators
 open Filter Topology
 namespace FixedLevelFaithful
 
-def SublinearContactGrowth (k : ℕ) (alpha : ℝ) : Prop :=
+@[expose] def SublinearContactGrowth (k : ℕ) (alpha : ℝ) : Prop :=
   Tendsto (fun n : ℕ => Y k n / X alpha n) atTop (𝓝 0)
 
 theorem X_tendsto_atTop {alpha : ℝ} (ha : 0 < alpha) :

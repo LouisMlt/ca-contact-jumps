@@ -1,4 +1,8 @@
-import FixedLevelAudit
+module
+
+public import FixedLevelAudit
+
+public section
 
 /-! Faithful definitions and elementary bridges. External number-theoretic inputs
 are theorem parameters, never axioms. No claim of a completed CA theorem is made. -/
@@ -6,36 +10,36 @@ noncomputable section
 open scoped BigOperators
 namespace FixedLevelFaithful
 
-def sigma (n : ℕ) : ℕ := ArithmeticFunction.sigma 1 n
-def rho (n : ℕ) : ℝ := (sigma n : ℝ) / (n : ℝ)
-def caObjective (eps : ℝ) (n : ℕ) : ℝ := rho n * (n : ℝ) ^ (-eps)
+@[expose] def sigma (n : ℕ) : ℕ := ArithmeticFunction.sigma 1 n
+@[expose] def rho (n : ℕ) : ℝ := (sigma n : ℝ) / (n : ℝ)
+@[expose] def caObjective (eps : ℝ) (n : ℕ) : ℝ := rho n * (n : ℝ) ^ (-eps)
 
-def GlobalCAMax (eps : ℝ) (n : ℕ) : Prop :=
+@[expose] def GlobalCAMax (eps : ℝ) (n : ℕ) : Prop :=
   0 < n ∧ 0 < eps ∧ ∀ m : ℕ, 0 < m → caObjective eps m ≤ caObjective eps n
 
-def UniqueCAMax (eps : ℝ) (n : ℕ) : Prop :=
+@[expose] def UniqueCAMax (eps : ℝ) (n : ℕ) : Prop :=
   GlobalCAMax eps n ∧
     ∀ m : ℕ, 0 < m → caObjective eps m = caObjective eps n → m = n
 
-def CA (n : ℕ) : Prop := ∃ eps : ℝ, GlobalCAMax eps n
-def D (n : ℕ) : Prop := CA n ∧ 55440 ≤ n
-def X (alpha : ℝ) (n : ℕ) : ℝ := (Real.log (n : ℝ)) ^ alpha
-def Y (k : ℕ) (n : ℕ) : ℝ := rho n ^ k
+@[expose] def CA (n : ℕ) : Prop := ∃ eps : ℝ, GlobalCAMax eps n
+@[expose] def D (n : ℕ) : Prop := CA n ∧ 55440 ≤ n
+@[expose] def X (alpha : ℝ) (n : ℕ) : ℝ := (Real.log (n : ℝ)) ^ alpha
+@[expose] def Y (k : ℕ) (n : ℕ) : ℝ := rho n ^ k
 
-def GlobalContact (Allowed : ℕ → Prop) (x y : ℕ → ℝ) (n : ℕ) : Prop :=
+@[expose] def GlobalContact (Allowed : ℕ → Prop) (x y : ℕ → ℝ) (n : ℕ) : Prop :=
   Allowed n ∧ ∃ lam : ℝ, 0 ≤ lam ∧
     ∀ m : ℕ, Allowed m → y m - lam * x m ≤ y n - lam * x n
 
-def Contact (k : ℕ) (alpha : ℝ) (n : ℕ) : Prop :=
+@[expose] def Contact (k : ℕ) (alpha : ℝ) (n : ℕ) : Prop :=
   n ≠ 55440 ∧ GlobalContact D (X alpha) (Y k) n
 
-def omega (n : ℕ) : ℕ := n.primeFactors.card
+@[expose] def omega (n : ℕ) : ℕ := n.primeFactors.card
 
 /-- Zero-based enumeration of exactly the manuscript's contact set. -/
-def ContactEnumeration (k : ℕ) (alpha : ℝ) (b : ℕ → ℕ) : Prop :=
+@[expose] def ContactEnumeration (k : ℕ) (alpha : ℝ) (b : ℕ → ℕ) : Prop :=
   StrictMono b ∧ ∀ n, Contact k alpha n ↔ ∃ j, b j = n
 
-def FixedLevelTarget : Prop :=
+@[expose] def FixedLevelTarget : Prop :=
   ∀ k : ℕ, 1 ≤ k → ∀ alpha : ℝ, 0 < alpha → alpha < 1 →
     ∃ b : ℕ → ℕ, ContactEnumeration k alpha b ∧
       (∀ j, b j ∣ b (j+1)) ∧

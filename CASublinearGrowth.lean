@@ -1,12 +1,16 @@
-import CAEulerBound
-import CAIntegrated
+module
+
+public import CAEulerBound
+public import CAIntegrated
+
+public section
 
 /-! Discharge the growth input of the existing connected theorem. -/
 noncomputable section
 open Filter Topology
 namespace FixedLevelFaithful
 
-def rhoLoglogConstant : ℝ :=
+@[expose] def rhoLoglogConstant : ℝ :=
   Real.exp (2/Real.log 2)*(1+1/Real.log 2)^4
 
 theorem rhoLoglogConstant_pos : 0 < rhoLoglogConstant := by

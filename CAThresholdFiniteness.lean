@@ -1,4 +1,8 @@
-import CARealOrdering
+module
+
+public import CARealOrdering
+
+public section
 
 /-! Actual classical critical values: finite above every positive cutoff.
 This does not assume or prove the full optimizer/threshold representation. -/
@@ -6,8 +10,8 @@ noncomputable section
 open scoped BigOperators
 namespace FixedLevelFaithful
 
-def primePowerSum (p a : ℕ) : ℝ := ∑ j ∈ Finset.range a, (p : ℝ)^(j+1)
-def criticalValue (p a : ℕ) : ℝ :=
+@[expose] def primePowerSum (p a : ℕ) : ℝ := ∑ j ∈ Finset.range a, (p : ℝ)^(j+1)
+@[expose] def criticalValue (p a : ℕ) : ℝ :=
   Real.log (1+1/primePowerSum p a) / Real.log (p : ℝ)
 
 theorem primePowerSum_ge_last {p a : ℕ} (ha : 1 ≤ a) :

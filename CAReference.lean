@@ -1,5 +1,9 @@
-import CAThresholdRule
-import CAContactUniqueness
+module
+
+public import CAThresholdRule
+public import CAContactUniqueness
+
+public section
 
 /-! The fixed reference integer is certified against every positive integer.
 The finite integer tests alone are not substituted for this global result. -/

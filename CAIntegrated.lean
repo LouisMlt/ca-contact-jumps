@@ -1,6 +1,10 @@
-import CAContactExistence
-import CAEventualSlope
-import CASimpleTransitions
+module
+
+public import CAContactExistence
+public import CAEventualSlope
+public import CASimpleTransitions
+
+public section
 
 /-! Integrated original target. Exactly two mathematical dependencies remain
 in this interface; neither is asserted to have been proved in Lean. In particular,
@@ -26,7 +30,7 @@ theorem block_label_fresh_at {Allowed : ℕ → Prop} (B : CleanPrimeBlock Allow
 
 /-- Fixed width is chosen before demanding arbitrarily large prime labels and
 starting states. The local size estimate is explicit; no slope is assumed. -/
-def CofinalSizedCleanBlocks : Prop :=
+@[expose] def CofinalSizedCleanBlocks : Prop :=
   ∀ M : ℕ, ∃ H : ℝ, 0 ≤ H ∧ ∀ P A : ℕ, ∃ B : CleanPrimeBlock D,
     M ≤ B.r ∧ A ≤ B.state 0 ∧
     (∀ i : Fin B.r, P ≤ B.label i) ∧ StrictMono B.label ∧

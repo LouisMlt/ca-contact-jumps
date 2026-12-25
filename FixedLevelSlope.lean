@@ -1,4 +1,8 @@
-import FixedLevelFaithful
+module
+
+public import FixedLevelFaithful
+
+public section
 
 /-! First-principles pieces of manuscript Lemma 3.1.
 The final analytic inequality is only certified if a theorem below proves it;
@@ -6,8 +10,8 @@ no hExactBound input is used to claim that inequality. -/
 noncomputable section
 namespace FixedLevelFaithful
 
-def A (k : ℕ) (z : ℝ) : ℝ := (1 + 1/z)^k - 1
-def slope (k : ℕ) (alpha : ℝ) (n m : ℕ) : ℝ :=
+@[expose] def A (k : ℕ) (z : ℝ) : ℝ := (1 + 1/z)^k - 1
+@[expose] def slope (k : ℕ) (alpha : ℝ) (n m : ℕ) : ℝ :=
   (Y k m - Y k n) / (X alpha m - X alpha n)
 
 theorem rho_mul {m n : ℕ} (h : m.Coprime n) : rho (m*n) = rho m * rho n := by
@@ -89,7 +93,7 @@ theorem log_prime_ratio_le {p q H : ℝ} (hp : 0 < p) (hq : 0 < q)
   rw [heq] at h
   exact h.trans ((div_le_div_iff_of_pos_right hp).2 hgap)
 
-def avgDerivative (t d alpha : ℝ) : ℝ :=
+@[expose] def avgDerivative (t d alpha : ℝ) : ℝ :=
   ∫ u in (0 : ℝ)..1, (t + u*d)^(alpha-1)
 
 theorem avgDerivative_continuous {t d alpha : ℝ} (ht : 0 < t) (hd : 0 < d) :
