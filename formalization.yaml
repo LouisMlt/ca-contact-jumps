@@ -93,9 +93,9 @@ fidelity:
 review:
   status: unchecked
   notes: >-
-    The article reports partial human checking and understanding and no independent
-    mathematical peer review. This repository preserves the original compiler,
-    statement audit, and Lean kernel replay records in reports/historical.
+    Louis Milhiet checked and understood parts of the work. The work has yet to
+    undergo independent mathematical peer review. The original compiler,
+    statement audit, and Lean kernel replay records are in reports/historical.
 alignment:
   namespace: FixedLevelFaithful
   statements:
