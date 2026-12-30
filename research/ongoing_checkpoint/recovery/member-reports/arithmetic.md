@@ -44,3 +44,21 @@ Then ∑ w_e sup_{α≤|ξ|≤β, g}|O_e(ξ,g)| ≪ √ε D, with the supremum a
 
 In particular for each fixed m, the weighted outgoing residues W_f/log p_e modulo m are asymptotically uniform relative to the selected mass for almost every sender, even for arbitrarily chosen nested receiver cutoffs u_f and complex marks c_f. Fourier modes have phases exp(2πi ξ S_e), which are harmless sender factors and exact roots of unity for ξ=k/m. The sup applies simultaneously across all admissible frequencies for outgoing, while incoming needs frequencies chosen before testing roots. No rate in D beyond sublinearity is needed for bounded frequencies, and arbitrary β with log β=o(R/(1+D(C_T R))) is available if α=1.
 
+
+## Replace the logarithmic frequency cost by one short-band occupancy test
+
+Define
+ Q(R,K;E)=(R D)⁻¹∑_e∑_{w_e/K≤w_h≤w_e, |W_h−W_e|≤C_T Rw_e} w_h.
+Take K=2 max(β,β/α,1). Then the adaptive oscillatory law holds with error parameter
+ ε=(Rα)⁻¹ + Q(R,K;E) + δ²,
+instead of the logarithmic cost, even for arbitrarily fast β and arbitrarily small α with Rα→∞. Here δ=(1+D(C_T R))/R as above. Proof: separated-pair estimates unchanged, remaining spatial products sum to O(QD) by absolute integration O(w_h/R). For arbitrary u≥w_f define
+ A_f(u)=R⁻¹ # {e:u≤w_e≤Ku, |W_f−W_e|≤(T+1)Rw_e}.
+Then ∑ w_f sup_u A_f(u)²≪Q D. Expand into all pairs e,h of senders with ratio ≤K, w_e≥w_h≥w_f. Dropping u and summing w_f in the (T+1)Rw_h neighborhood costs O(Rw_h) by packing, with |W_h−W_e|≤2(T+1)Rw_e. In the prefix comparison first force u≥max(β,β/α,1)w_f, so both r=u/β and αr are ≥w_f. This deletion costs at most A_f(w_f). The intermediate window αr≤w_e<u similarly costs at most A_f(αr). All other errors are bounded uniformly by O(δ+(Rα)⁻¹), as before.
+
+If Q fails to tend to zero in either variable then some e has total mass ≥c Rw_e of neighbors of ratio at most K, in a fixed C_T Rw_e radius, and that sublist plus e has span O_C(D') and cardinality between cR and O(RK) by packing. Hence for any prescribed growing K(R), failure with finite M either has explicit K(R)-bounded local witnesses at arbitrarily large fixed radii (height afterward), or the adaptive law holds for the full band of frequencies (take β=K/2, α=1 for example). Positive limsup D(t)/t itself gives this short-band witness with K=2. Choosing K as a polynomial, exponential, or faster schedule is valid. The law only needs Q→0 on the selected lists, stronger than using worst-case D.
+
+
+**Removing δ² and D=o(t) entirely.** For 0<c≤1 define A_f^c(v)=R⁻¹ # {e:v≤w_e≤2v, |W_f−W_e|≤(T+1)Rw_e}, v≥c w_f. Pair expansion now allows w_f≤w_h/c, so packing gives ∑w_f sup_{v≥c w_f} (A_f^c(v))²≪(1+1/(cR))QD. The lower classes r/R≤w_e<αr can be grouped into [c αr,2c αr) with c=2^−j, j≥1. Each contributes O(c sup A_f^c), whose normalized L² norms sum to O(√Q) because ∑ c√(1+1/(cR))≪1. Above u use the same geometric bound with c=1 in A and dyadically decaying coefficients. Hence only
+ ε=(Rα)⁻¹ + Q
+is needed. No hypothesis D=o(t), only finite M(1) and Q evaluated on the list. This works even if global D is large.
+
