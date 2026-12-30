@@ -102,3 +102,19 @@ every CP85 combination forces an extra exact equation
 rank, whereas periodic masks already succumb to CP85 by fixed equally
 spaced shifts. Looking for a deterministic rank lower bound from
 the lack of high-density complete translates.
+
+Krylov interpretation. For bad coefficient row vectors m(a) supported
+only at missed shifts, a rank upper bound for
+[ m(a), a m(a), ..., a^{D−1}m(a) ] would constrain the combinatorial
+zeros. An ordinary rank lower bound for m(a) does not suffice
+(m(a)=(1,a,...,a^{r−1}) gives rank growth by one). Need to exploit that
+each m_h vanishes on a positive fraction of samples a+h.
+
+Veronese possibility. Suppose at all a, m(a) is an arbitrary linear
+combination of k fixed row-polynomials A_h(a) and vanishes on δr
+coordinates h, with k≈R and r≫R. The k×k minors only see joint
+frequencies δ^k. Instead use symmetric d-th powers of the A_h columns.
+All δr hits lie in a hyperplane, whose Veronese space has dimension
+fraction (k−1)/(k−1+d). Taking d≫k/δ forces large simultaneous
+rank loss, gain potentially proportional d/k per hit after multiplicity.
+Need rank lower bound or structured alternative, and small weighted degree.
