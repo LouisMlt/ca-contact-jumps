@@ -1,0 +1,3 @@
+# CP86 incoming angular law — member-reported, pending review
+
+Let x_e = W_e. Write m for D_E and use a higher-only array with finite M(1), D(t)=o(t). No span hypothesis is needed for the angular estimate. Height limsup precedes the large-R limit throughout. The aim is angular discrepancy o(1) averaged with w_f/m for incoming arrows, allowing arbitrary scalar weights |a_e|≤1 on senders, all cutoffs w_e≥u≥w_f for each recipient f. A first consequence by duality should be angular discrepancy with arbitrary weights on recipients averaged at outgoing roots. In progress. No script, credit information unavailable.
