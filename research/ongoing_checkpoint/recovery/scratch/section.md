@@ -166,3 +166,45 @@ It is bounded by packing. Moving the sender within a fixed packet changes eligib
 
 **Scope of the selection.** At any fixed bounded ratio and radius the extremal list agrees with the full higher-prime neighborhood at all but $o(m)$ root weight. Indeed its span is $O(X\log X)$ by localization (or first use $s\le Cm$, $\max w\le\log(\min W+s)$ and the higher short-interval bound after localization). Here is a direct bootstrap to avoid a localization assumption. In $[T,T+s]$ there are $O(\log(T+s))$ possible exponents, and at most $1+(T+s)^{1/2}O(1)$ bases per higher exponent, giving $s=O(\sqrt{T+s}\log^2(T+s))$. Thus $s=o(T)$. Each exponent contributes $O(1+s/\sqrt T)$ bases since successive weights differ by at least $T/q\gg\sqrt T$ there. Absorb the resulting $O(s\log^2 T/\sqrt T)$ in $s\le Cm$ to obtain $s=O(\log^2 T)$, sufficient here. The enlarged window by $O_{K_0,r_0}(w_{\max})$ still has distinct bases. Adding missing neighbors costs $o(m)$ mass by maximality, and bounded reverse degrees give the assertion. This does not justify adding unrestricted heavier senders. For fixed $R$ one may truncate to ratio $H$ before taking high lists: either direction loses $O_T((M(TR)+1)/(RH))$ in mean by packing the bottom tail by count and reversing. Thus all fixed bounded continuous functions of finitely many such totals can be included by countably many local approximations.
 
+
+### 8.4 The short-ratio alternative and an exponential law
+
+**Theorem 139 (written, coordinator-checked, conditional).** In the diffuse setting of §8.1 suppose $\mathsf F$ holds. Then either
+
+1. for some $c>0$ at arbitrarily large fixed $R$ there are arbitrarily high higher centers with lighter higher neighbors of total mass at least $cRw_e$ in $|z_{ef}|\le R$ and $w_e/R\le w_f\le w_e$, or
+2. on **every** extremal sequence
+$$
+ \mathbb P(h>t)\longrightarrow \exp(-t/\lambda)\quad(t\ge0),\qquad
+ \mathbb E|d-\lambda|\longrightarrow0. \tag{362}
+$$
+In the second case, for every fixed $T$, partition $[-TR,TR]$ into whole cells $C_j$ of length $1/R$ in $z$ coordinates, with arbitrary translations per sender. With $u_f=w_f,c_f=1$ in Corollary 136,
+$$
+ \mathbb E_e\sum_j|\mu_e(C_j)-\lambda/R^2|=o(1). \tag{363}
+$$
+In particular this alternative has nearly constant mass through order $R^2$ consecutive cells in mean total variation. Either the first configuration or even a positive outgoing lower bound over one fixed angular interval in the second gives $\mathsf F$ by a height diagonal. The first configuration has between $cR$ and $O(R^2)$ neighbors by packing. It need not be comparable in the sense of (294).
+
+**Proof.** In the absence of 1, $Q_R(BR)\to0$ for every fixed $B\ge2$ and every fixed support constant. Otherwise one sender suffices, increasing the tested radius to $\max(B,C_T)R$ and adjusting $c$. Fix an arbitrary subsequential root limit of $h$ in the stated limit order, with survival function $S(t)$. Tightness and a bounded density $\rho(t)\le1/\lambda$ follow from Lemma 137. Equivalently one can take diagonals with the fixed estimates below for each integer auxiliary radius and each required fixed ratio, since their height thresholds come after $R$. By (358) and (357),
+$$
+ S(t)\le\lambda\rho(t)\quad\text{a.e.}
+$$
+
+To reverse this inequality consider the ordinary line length of $\{F_R>t+2\epsilon\}$ for fixed $\epsilon>0$. At an auxiliary fixed radius $r$ color the intervals $[x_f-rw_f,x_f+rw_f]$ by $h_f\ge t$ or $h_f<t$. The union in the first color has length $m(S(t)/\lambda+o(1))$ and the uncovered part of the list span has length $o(m)$, where $r\to\infty$ **last**. Indeed the colors are slow for fixed packets: $h$ varies by $o(1)$ there by the estimate for $H$ and the bounded number of intervening dyadic bands, and threshold ties cost $o(1)$ by (358). The overlap of the two unions is negligible by the same bounded-ratio and $M(2r)$ argument as in (361). Each union needs length at least its mass divided by $\lambda+o(1)$ by the component bound. Their combined length is at most the extremal span plus negligible errors, proving the assertions without any extreme vector selection.
+
+On a low-color interval containing $x$ the contribution to $F_R(x)$ from senders heavier than $f$ is $h_f+o(1)$ by the variation estimate. For fixed $B\ge2$ the contribution from $w_f/(BR)\le w_e\le w_f$ has square bounded pointwise by
+$$
+ \sum_{1/(BR)\le w_i/w_j\le BR} G_i(x)G_j(x).
+$$
+Its integral is $O(mQ_R(BR))$ by overlap and the pair bound from §8.1. This estimate holds even if the covering $f$ varies with $x$. Finally any contributing $e$ below $w_f/(BR)$ has $|x_e-x_f|\le(r+1)w_f$. The union of their supports over all $f$ has length at most $2(M(r+1)+1)m/B$ by the count bound. Send $B\to\infty$ after the radius limit at fixed $r$, then $r\to\infty$. The support outside the list span costs $o(m)$. Consequently
+$$
+ \limsup |\{F_R>t+2\epsilon\}|/m\le S(t)/\lambda .
+$$
+By the area comparison in Lemma 137, for $0<a<b$ the limiting integral of $|\{F_R>y\}|/m$ over $[a,b]$ is $\int_a^b\rho(y)\,dy$. Bound it by $(b-a)S(a-2\epsilon)/\lambda$ for $0<2\epsilon<a$. Continuity and differentiation give $\rho\le S/\lambda$ a.e. Hence $S'=-S/\lambda$, $S(0)=1$. All subsequential limits agree. Bounded second moments give $\mathbb E d=\mathbb E h\to\lambda$, and (357) gives the $L^1$ conclusion.
+
+For (363) discard recipients of ratio $w_e/w_f<BR$ at mean cost $o(1)$. Each remaining cell has mass at most $(\lambda+o(1))/R^2$ by the interval bound after (357), since its physical length is $w_e/R$ and its largest retained weight at most $w_e/(BR)$. Here $B\to\infty$ last. End fragments obey the same upper bound by enlargement. By angular convergence and (362) the total over $[-TR,TR]$ tends in root $L^1$ to $2T\lambda$. The sum of positive excesses tends to zero by the cell bounds, hence so does the sum of deficits. $\square$
+
+**Corollary 140 (written, coordinator-checked, recurrence and proof burden).** Take any prescribed radii tending to infinity. In the general diffuse case, from any positive-probability fixed local restriction in Theorem 138 one can continue at every sufficiently large radius to an incoming value in a prescribed open subinterval of $(0,\lambda)$ about $t$ and outgoing value at least $\lambda-t-\epsilon$, for any $\epsilon>0$. In case 2 of Theorem 139 one may prescribe **any** $t>0$, with outgoing value within $\epsilon$ of $\lambda$. In both cases each of finitely many prescribed earlier tests can simultaneously be required to have its limiting proportions (360) to any fixed positive accuracy, together with the angular and cell conclusions (353), (355), and in case 2 also (363). The assertion for (353) uses a fixed finite collection of sender assignments, with errors tending to zero in the specified limit. Thus a single sequence of roots can realize a prescribed succession of such tests at every member of a sufficiently thinned subsequence. There is no claim of success at all original radii.
+
+Indeed use a bounded Lipschitz cutoff in $(h,d)$ supported on the desired open ranges and equal to one on a slightly smaller range of positive lower probability, by (359) or (362). Both coordinates are slow by the proof of (360) with constant marks and ordinary thresholds. Apply (361) to the earlier restriction to obtain a positive lower bound for the joint probability. All stipulated mean errors can be made smaller than any fixed fraction of this probability. This proves extension, including any finite set of earlier positive-probability restrictions tested separately. For iteration use a countable test family closed in advance under finite rooted tests with rational bounds at the designated radii. Include only intrinsic assignments in conditions to be reused. Truncate each fixed stage to finite ratios by the tail estimate after (361), using slightly tighter tolerances before truncation, so there is a positive-probability fixed local event to continue from. The tests on truncated lists agree eventually on the chosen finite packets, and can be imposed directly on the actual higher-prime neighborhoods with those finite cutoffs by the completion observation. At each step choose a sufficiently late radius and keep a positive limiting fraction for the new finite conjunction. A height diagonal realizes every fixed stage eventually. The errors need not be uniform in a growing list of tests.
+
+In particular one can seek a contradiction by excluding **one split of the density with one earlier pattern of positive frequency** in the respective alternatives. The same probabilities apply to congruences of $(q,b,S)$ and to nested finite neighborhoods, with frequencies given by the selected law. No particular congruence is assumed to have positive frequency. The earlier criterion (347) did not require these proportions, the individual-cell law or continuation from arbitrary positive-probability restrictions.
+
