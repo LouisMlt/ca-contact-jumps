@@ -157,3 +157,9 @@ on all h satisfies P(a)m=0 for every short combination P. Ordinary
 Dirichlet reaches only O(MA/H) coordinates. Restricting combinations
 per sample to h either hit or in this small selected subset avoids
 the single-row obstruction but may lose necessary polynomial rank.
+
+Entropy caveat. If P_h(a) values can be assigned independently at
+all rows, Dirichlet gives rH≈(u+M)A. Then (1−δ)rH<MA is possible by
+taking M≫u/δ and dual denominators fit. But this captures no
+cross-row dependence. The challenge is coupling these independently
+chosen values while retaining the entropy advantage from δ-fraction hits.
