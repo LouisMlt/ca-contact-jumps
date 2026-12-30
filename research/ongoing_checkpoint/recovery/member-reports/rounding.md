@@ -222,3 +222,68 @@ O_k(r exp((k(H+4)+2−L)A)) of an integer and tends to zero.
 Its first nonzero summand has modulus ≥exp(−B(T_i)A), all later
 ones together are exponentially smaller. The error is smaller too.
 Contradiction.
+
+**Gap-test proof.** Use CP85 §7.2 notation l=1/C,u=1/c,
+t=log(a/A), I, R=100πr, U,F_{jh},σ_r. Expansion (350) holds
+for the exact inverse y at every real start, by the same contraction
+and Taylor argument with the hit error omitted. Fix T≥1. Take
+ K0 l>T+5, H0>20(K0+1)(u+T+7)^2, B0>3000H0,
+ K>K0, (K+1)l>B0+7,
+ D=ceil(H0 A/(r log r)), m=ceil(4(u+T+5)A/log r).
+All constants precede r, chosen sufficiently large. Use §7.2
+integer binomial coefficients c_{hk}∈[0,floor(exp A)] for k<D.
+Each P_h, Q_j on |t|≤R is bounded by exp(2A), since the unit-coefficient
+bound there is exp(γ A), γ=101πH0/log r<1. Place the first m
+Taylor coefficients of Q_0,...,Q_{K0} in boxes of sidelength
+exp(−(u+T+3)A). There are at most
+exp((u+T+6)A m(K0+1)) boxes, fewer than the exp(A rD) candidate
+vectors (or its ceiling). A nonzero difference yields integer-valued
+P_h, max ≤exp(2A) on the real band. On I each of Q_0,...,Q_{K0}
+has its first m terms bounded together by exp(−(u+T+2)A) for large
+r, and the same bound on the tail follows from
+2 exp(2A)(max(1,sup_I|t|)/√r)^m as in §7.2. Since
+log U=A exp(−t)+o(1), inserting (350) through K0 gives
+|λ|=|∑P_h y_{a+h}|≤exp(−T A) everywhere; the remainder is
+O_{K0}(r exp((2−K0(l−σ_r))A)).
+
+For the other direction set B(T)=B0+6. Normalize all c_{hk} by
+their positive maximum modulus M≥1. The normalized Q_j satisfy
+the same bounds as in §7.2, independently of the pigeonhole step.
+On every sample with |λ|≤exp(−B(T)A), expansion through K gives
+|∑_{j=0}^K U^{-j} Q_j|≤exp(−(B0+5)A) for large r,A:
+the exact extra term |λ|/(M U) is ≤exp(−(B0+6)A), and the remainder
+is O_K(r exp((−(K+1)l+Kσ_r+γ)A)).
+The §7.2 monodromy bound sup_I|Q_0|>exp(−B0 A) uses only
+normalization, D and the chosen B0, not hit integrality.
+The Taylor truncations T_j of degree ceil(4(B0+8)A/log r)
+in §7.2 therefore obey sup_I|T_0|>exp(−B0 A)/2 and
+|∑U^{-j}T_j|≤exp(−(B0+4)A) at the small samples.
+The §7.2 sample count from exactly these inequalities gives
+O_{c,C,T}(A/log r) exceptions. The unit coefficient bound and
+monodromy remain uniform for r≤(log A)^{1/3} by the §7.2 addendum,
+since all increased parameters are fixed before r. This completes
+the proof relative to the written CP85 estimates.
+
+**Consequence.** Failure of (56) in a compact band supplies a sequence
+with ≥δ A hit labels. Put r=floor((log A)^{1/3}) and h=0,...,r−1.
+Restrict to starts keeping all labels in the band. Counting incidences
+gives ≥δ A r−O(r²), so ≫_{c,C,δ} A starts have ≥δ r/(2(C−c+1))
+hits. For every fixed k,H the rank theorem excludes the displayed GAP
+cover of the missing coordinates on all but o(A) starts, since genuine
+hits cost zero coefficients with negligible error. Countably many k,H
+positive integers are available on a slow diagonal. Hence one window
+sequence has positive hit density and, simultaneously for every fixed
+k,H, its missing inverse roots cannot even be approximately covered by
+that bounded-rank family at precision exp(−L(k,H)A). Conversely, a bound
+on this rank for a positive fraction of such dense starts (fixed H,k,
+arbitrarily high exp(−ω(A)) precision) would imply (56). No such
+bound has been proved. A fixed number of arbitrary exceptions to the
+cover is absorbed by that many extra generators and the new L.
+
+**Final status.** Member-written, pending coordinator review, no new
+external input or scripts. Proof checks cover the enlarged pigeonhole
+and both normalization bounds, all parameters fixed before the
+uniform range of r. This is a new necessary condition on partial masks,
+not a deduction of (56), WSC, or a numerical hit survey. Earlier
+interpolation and completion ideas above remain unproved; none is
+used for the rank theorem. Credit balance not visible.

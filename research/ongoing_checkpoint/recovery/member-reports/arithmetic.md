@@ -62,3 +62,10 @@ If Q fails to tend to zero in either variable then some e has total mass ≥c Rw
  ε=(Rα)⁻¹ + Q
 is needed. No hypothesis D=o(t), only finite M(1) and Q evaluated on the list. This works even if global D is large.
 
+
+## Nonlinear adaptive oscillations
+
+For a fixed degree d arbitrary real P_e(t)=∑_{j=1}^d a_{je} t^j with A_e=max|a_{je}|∈[V,V′], V→∞, the outgoing conclusion holds with exp(2πi P_e(λ_fe/R)) whenever Q(R,K;E)→0 for every fixed multiple K=C max(V′/R,V′/V,1). This includes joint Haar distribution of (λ, λ²/R,…,λ^d/R^{d−1}) mod 1 with only D(t)=o(t) and fixed d. With Q→0 for K=C R^{d−1} one gets the full unscaled powers (λ,…,λ^d), using V≈R and V′≈R^d for fixed Fourier modes.
+
+Proof. Remove the arcs |P_e′(t)|≤2τ A_e on |t|≤T using a smooth cutoff vanishing below τ A_e. The cutoff has bounded Lipschitz constant depending only on τ,d,T. Each removed set has O_d(1) components and length o_{τ→0}(1) uniformly by compactness of normalized polynomials (nonzero derivative a.e.). Their recipient mass is o_τ(1)+O_d(1/R) after normalization by unit packing. On remaining supports slopes in x range between α/w_e and β/w_e with α=τ V/R, β=C_{d,T} V′/R. For separated pairs the derivative of the phase difference has size ≥α/(2w_h) and is monotone on O_d(1) pieces, where supports may first be restricted by the derivative cutoffs (O_d(1) intervals). Integrating by parts on each monotone piece uses bounded total variation of the reciprocal derivative, giving the same O(w_h/(R²α)). The individual average and heavy-prefix variation estimates hold identically. Thus duality applies and then τ↓0. Choosing P_e independently as a near-maximizer gives the outgoing supremum. The incoming statement for untrimmed phases follows in weighted L¹ by reversal on the removed arcs, without a pointwise small derivative assertion.
+
