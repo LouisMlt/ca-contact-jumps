@@ -65,3 +65,10 @@ integer constraints after denominator clearing, without differentiating
 q. But rank loss requires m at least the number of independent P_h,
 since any m×r matrix with m<r automatically has a nonzero kernel.
 The Taylor constraints for m≈r derivatives eliminate the large-r gain.
+
+Interchanged rows. Let b range over all hit labels and h over nearby
+shifts, viewing y_{b+h}(X) as an analytic vector in h. Every row h
+contains δ-fraction integer entries, varying in b. Ordinary pigeonhole
+recovers a subspace of relations approximating the vector for all
+nearby h, but each row only tests its own support. Seeking a propagation
+using the transpose direction.
