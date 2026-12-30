@@ -193,3 +193,32 @@ tests then handles exceptional generators by reducing rank one at a
 time, charging height in the next test. This bypasses missing-coordinate
 elimination whenever missing entries have bounded effective additive
 rank at small coefficient height.
+
+**Rank theorem draft (pending review).** Fix compact c,C, fixed integer
+k≥0 and fixed H>0. There are L>0 and r0 such that for any fixed r≥r0,
+r distinct shifts h with |h|≤exp(−1000r)A, the number of starts
+a∈[cA,CA] where y_{a+h}=y_{a+h}(e^X) all satisfy
+  ||y_{a+h}−∑_{j=1}^k m_{hj} θ_j|| ≤ exp(−L A),
+  |m_{hj}|≤exp(H A), m_{hj} integers
+is O_{c,C,k,H}(A/log r). Generators and coefficients can depend
+arbitrarily on a. The same holds for r≤(log A)^{1/3} uniformly.
+Coordinates already genuine hits use all coefficients zero. Other
+coordinates may be unconstrained up to k exceptions by taking unit
+coefficients.
+
+Gap tests: For each fixed T≥1, CP85 supplies nonzero integer-valued
+polynomials P_h(a) with max|P_h|≤exp(2A) on the real band and for
+all starts except O_{c,C,T}(A/log r),
+  exp(−B(T) A) ≤ |∑P_h(a)y_{a+h}| ≤ exp(−T A).
+Here B(T) finite. Details below. Choose k+1 tests with
+ T1>k(H+4)+4, T_{i+1}>B(T_i)+k(H+4)+4,
+ L=B(T_{k+1})+k(H+4)+7, taking B(T)>T. At a start surviving all tests,
+write each sum as λ_i=integer+∑_j c_{ij}θ_j+O(r exp((2−L)A)),
+where |c_{ij}|≤exp((H+3) A). The (k+1)×k integer matrix c
+has a nonzero left null vector z of sup norm ≤exp(k(H+4)A), by
+cofactors on a maximal independent row and column minor (rank zero
+uses one unit vector). Thus ∑ z_i λ_i is within
+O_k(r exp((k(H+4)+2−L)A)) of an integer and tends to zero.
+Its first nonzero summand has modulus ≥exp(−B(T_i)A), all later
+ones together are exponentially smaller. The error is smaller too.
+Contradiction.
