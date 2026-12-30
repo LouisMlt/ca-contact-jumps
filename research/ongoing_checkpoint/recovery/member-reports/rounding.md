@@ -118,3 +118,23 @@ All δr hits lie in a hyperplane, whose Veronese space has dimension
 fraction (k−1)/(k−1+d). Taking d≫k/δ forces large simultaneous
 rank loss, gain potentially proportional d/k per hit after multiplicity.
 Need rank lower bound or structured alternative, and small weighted degree.
+
+Cost adjustment. Symmetric determinant degree should be d/k times total
+Plücker degree m if monomials balance variables, giving contradiction
+against rank-loss multiplicity δ²d/k per sample since m≪A. Full
+Veronese rank may fail, requiring a Hilbert-function version.
+
+Equivalent interpolation. Construct F(t,z) homogeneous degree d in
+k variables and t-degree E. At each a impose divisibility by
+(m(a)·z)^s to multiplicity s−j on the jth t derivative, j<s.
+A codimension fraction ≈sk/d suffices. Then F(t,A_h(t)) vanishes to
+order s at δA samples, forcing identically zero if E+dD<sδA. Taking
+d≈sk/δ works if kD≪δ²A. When columns lie in a variety, seek F nonzero
+modulo its ideal. Components entirely inside some hyperplanes matter.
+
+Arithmetic gap. Even if the interpolation argument succeeds, obtaining
+the exact vectors m(a) from approximate integer equations requires a
+determinant clearance. For coefficient log height H, clearing r rows
+costs rH≈R M² A in the naïve CP85 parameter choice for accuracy M A.
+Need amortization across a, or a method avoiding exact projected
+vectors.
