@@ -107,3 +107,62 @@ $$
 $$
 Indeed the integral in (358) is at least $(b-a)(1-b/\lambda)-o(1)$. Subtract $(\lambda-b-\eta)\mathbb P(a<h<b)$ and use (357). No identity $h+d=\lambda$ is asserted. $\square$
 
+
+### 8.3 Transmission of arbitrary earlier local patterns
+
+A fixed local test at $e$ is any bounded real function of the rooted list
+$$
+ \{i:\ K_0^{-1}\le w_i/w_e\le K_0,\quad |x_i-x_e|\le r_0w_e\},
+$$
+including exact prime and exponent data, for fixed finite $K_0,r_0$. Labels that are fixed functions of the events may be used. Local tests with several fixed nested steps are included by increasing the two constants. An independence test must recompute its graph at its own center. A list-dependent external coloring cannot silently be treated as intrinsic.
+
+**Theorem 138 (written, coordinator-checked, conditional on failure).** For any prescribed countable family of such tests there is one extremal sequence on which their root means converge, say to $p_A$ for test $A$. For every fixed Lipschitz angular kernel $k$ of compact support the two quantities
+$$
+ \begin{split}
+ &\mathbb E_f\sup_{u\ge w_f}\left|
+ \frac1R\sum_{w_e\ge u}(A(e)-p_A)k(z_{ef}/R)\right|,\\
+ &\mathbb E_e\sup_{0<v\le w_e}\left|
+ \frac1{Rw_e}\sum_{w_f\le v}w_f(A(f)-p_A)k(z_{ef}/R)\right|
+ \end{split} \tag{360}
+$$
+tend to zero for every test in the family. Bounded angular intervals are allowed as in §8.2. In particular the *same* pattern law occurs on both sides. For incoming prefixes the corresponding unmarked angular totals are equidistributed. For outgoing prefixes (360) compares to each prefix's own angular total.
+
+**Proof, selection.** Normalize all tests to modulus at most one. Form the compact set of vectors of limiting test means on extremal sequences, using diagonal subsequences for closedness. Take its closed convex hull in the countable product of compact intervals. Maximize coordinates successively on the previous maximizing face. Nested compactness gives a single vector $p$ which is extreme. It belongs to the original set: for the first coordinate its maximizing face is the closed convex hull of original maximizers, since a fixed deficit has vanishing weight in any convex combinations approaching the maximum, and near maximizers approach the compact maximizing subset. Repeat for finitely many coordinates, then use compactness. Fix a realizing sequence.
+
+Here and below an iterated $o(1)$ for a bounded quantity is uniform over all sufficiently high indices at each sufficiently large fixed radius. Call $b_e\in[0,1]$ slow if for every fixed $K_0,r_0$,
+$$
+ \mathbb E_e\sum_{i\text{ in the fixed rooted list}} |b_e-b_i|=o(1).
+$$
+Then
+$$
+ \mathbb E[b(A-p_A)]=o(1). \tag{361}
+$$
+To prove it, cut by a uniform threshold on $[0,1]$ into two colors according as $b_e$ exceeds the threshold or not. For a fixed auxiliary $r$ form the union of intervals $[x_e-rw_e,x_e+rw_e]$ in each color. Expected length of overlap is at most
+$$
+ 2r\sum_{\substack{w_i\le w_e\\ |x_i-x_e|\le2rw_e}} w_i|b_i-b_e|=o_r(m)
+$$
+where here the error vanishes at fixed $r$ as height and then $R$ tend to infinity. Indeed bounded ratios use slowness and ratios $>K_0$ cost $O_r((M(2r)+1)m/K_0)$ before $K_0\to\infty$.
+
+Split each union into connected components of lengths $s$. Total expected length is at most $m/\lambda+o_r(m)$ by the span and overlap bounds. Each component list has $w_{\max}\le s/(2r)$, hence mass $\le(\lambda+o(1))s$ by (357) as $r\to\infty$ last. Since masses add to $m$, lists with density bounded below $\lambda$ by any fixed amount carry vanishing expected mass. All remaining component lists with density tending to $\lambda$ approach the original compact set of test vectors: cardinality diverges, span is at most $s$, and any excess density over span contradicts maximality. For each fixed local test, restrict to $r>r_0$. A root sees the same list for this test unless its neighborhood crosses a color, which costs vanishing expected root mass by slowness.
+
+Thus if (361) fails, pass to a diagonal with $r$ tending to infinity slowly, enforcing the fixed tests and estimates in order. Take the expected mass-weighted vectors of components in each color, normalized by that color's expected mass. Any limit for a color of positive limiting fraction belongs to the closed convex hull just constructed, by the preceding concentration (equivalently, test finite linear combinations of coordinates). Their mixture is $p$. Extremality forces each such limit to be $p$. Colors of vanishing fraction contribute zero. Averaging the threshold proves (361). By clipping and scaling, (361) also applies to slow real or complex quantities bounded in root $L^2$, since the clipped tails cost $O(1/B)$ in $L^1$ at level $B$.
+
+**Proof, reversal.** The number of neighbors and reverse neighbors in a fixed bounded-ratio packet is bounded by a constant depending on $K_0,r_0$, by finite $M$ and recentering at the heaviest. Replacing a root by any of these neighbors therefore costs only a bounded factor in root-averaged errors. We need two small-band estimates.
+
+1. At any recipient a fixed-factor band of senders above its weight costs $O_{K_0}(\Delta_R)$ in normalized count on a fixed angular range, by the dyadic bound.
+2. At any sender a fixed-factor band of recipients below its weight costs $o(1)$ in normalized mass **uniformly in band location**. Discard $w_f<w_e/H_R$ with $H_R$ so large at fixed $R$ that $(M(TR)+1)/(R H_R)=o(1)$. For the finitely many remaining dyadic bands $(2^{-j-1},2^{-j}]w_e$ recenter to obtain a bound $2^{-j}(1+D(C_T 2^j R))/R$ each. Its supremum tends to zero by sublinearity. Only boundedly many bands meet a given fixed-factor interval.
+
+Dualize the second absolute supremum of (360) by choosing thresholds $v_e\le w_e$ and signs $\sigma_e$ at each sender. Its transpose multiplying $A(f)-p_A$ is
+$$
+ b_f=R^{-1}\sum_{e:\,v_e\ge w_f}\sigma_e k(z_{ef}/R).
+$$
+This has bounded second moment by Lemma 137. Moving $f$ within a fixed packet changes common terms by $o(1)$ by Lipschitz variation summed over heavier bands. Eligibility can change only when $v_e$ is within a factor $K_0$ of $w_f$. Charge each changed term at the endpoint where eligible, enlarging the fixed angular support if necessary. After reversal its mean cost is $o(1)$ by estimate 2 and bounded packet degrees. Thus $b$ is slow.
+
+For the first supremum the transpose with tags $u_f\ge w_f$ is
+$$
+ b_e=(Rw_e)^{-1}\sum_{f:\,u_f\le w_e}w_f\sigma_f k(z_{ef}/R).
+$$
+It is bounded by packing. Moving the sender within a fixed packet changes eligibility at mean cost $o(1)$ by estimate 1 after reversal. With the original eligible set kept, a center shift costs $O_{r_0,K_0}(1/R)$ by packing. A weight change by a factor $a\in[1/K_0,K_0]$ replaces $k(t)$ by $a^{-1}k(t/a)$. The difference has mean zero. Apply the dual of (353) with tags $u_f$ and marks $\sigma_f$, uniformly in the chosen dilations since the profile bounds are common. Hence this $b$ too is slow. Applying (361) twice proves (360). Supremum over bounded angular intervals follows by a finite mesh, controlling the omitted strips by the full absolute counts and §8.2. $\square$
+
+**Scope of the selection.** At any fixed bounded ratio and radius the extremal list agrees with the full higher-prime neighborhood at all but $o(m)$ root weight. Indeed its span is $O(X\log X)$ by localization (or first use $s\le Cm$, $\max w\le\log(\min W+s)$ and the higher short-interval bound after localization). Here is a direct bootstrap to avoid a localization assumption. In $[T,T+s]$ there are $O(\log(T+s))$ possible exponents, and at most $1+(T+s)^{1/2}O(1)$ bases per higher exponent, giving $s=O(\sqrt{T+s}\log^2(T+s))$. Thus $s=o(T)$. Each exponent contributes $O(1+s/\sqrt T)$ bases since successive weights differ by at least $T/q\gg\sqrt T$ there. Absorb the resulting $O(s\log^2 T/\sqrt T)$ in $s\le Cm$ to obtain $s=O(\log^2 T)$, sufficient here. The enlarged window by $O_{K_0,r_0}(w_{\max})$ still has distinct bases. Adding missing neighbors costs $o(m)$ mass by maximality, and bounded reverse degrees give the assertion. This does not justify adding unrestricted heavier senders. For fixed $R$ one may truncate to ratio $H$ before taking high lists: either direction loses $O_T((M(TR)+1)/(RH))$ in mean by packing the bottom tail by count and reversing. Thus all fixed bounded continuous functions of finitely many such totals can be included by countably many local approximations.
+
