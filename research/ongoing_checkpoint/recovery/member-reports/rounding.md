@@ -39,3 +39,15 @@ This cannot itself contradict integer supply since even arbitrary
 integers of log size O(A) admit many relations on that support.
 To exploit exponential accuracy e^{-A²} one needs simultaneous
 cancellation at several starts or a rank argument beyond one relation.
+
+Discrepancy obstacle. Thickening exact hits to |q−y|<r for fixed
+small r creates intervals in X of length roughly A exp(−A/c). A
+generic oscillatory Fourier saving exp(−A/(2c)) cannot by itself
+exclude them. More derivatives generally worsen the exponent.
+
+Multiplicity possibility. To handle a common-start set of density δ^r,
+one could try to extract high-order vanishing of one auxiliary at each
+of these starts. Differentiating the inverse root introduces log q
+factors. The common-weight identity replaces each log q by e^X/S(q,b)
+up to tiny error, but clearing S costs e^{A²}. No useful differential
+operator with arithmetic coefficients found yet.
