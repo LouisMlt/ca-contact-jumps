@@ -235,3 +235,42 @@ Take the moving cutoff $\sqrt{s/u}$. For one fixed test, $J$ and tolerance, the 
 
 Use summable exceptional fractions for countably many tests, rational intervals and tolerances and a slow diagonal to obtain one root sequence. Arbitrary intervals follow by approximation using packing. Taking $t$ tending to infinity on this sequence proves the converse. $\square$
 
+
+### 8.6 Varying missing translates at one height
+
+**Theorem 142 (written, coordinator-checked relative to the analytic estimates of §7.2).** Use $A=\sqrt X$, $0<c<C$ and the exact inverses $y_b=y_b(e^X)$ from §3.3. Fix $k\ge0$ integral and $H>0$. There exist $L>0$ and $r_0$ depending only on these parameters and the band such that for $r_0\le r\le(\log A)^{1/3}$, any $r$ distinct integral shifts $|h|\le e^{-1000r}A$ have only $O_{c,C,k,H}(A/\log r)$ integral starts $a\in[cA,CA]$ satisfying
+$$
+ \left\|y_{a+h}-\sum_{j=1}^k m_{hj}\theta_j\right\|\le e^{-LA}
+ \quad\text{for all }h,\qquad
+ m_{hj}\in\mathbb Z,\quad |m_{hj}|\le e^{HA}. \tag{365}
+$$
+The real generators and the matrix may change completely at every start. Thus arbitrary holes in up to $k$ positions are allowed by using unit vectors, and many more holes are allowed if their fractional parts have the displayed low-rank description. At genuine hits take the zero row, by the inverse error estimate of §7.2. No primality is needed.
+
+**Proof.** We first extract a two-sided estimate from §7.2. Given any fixed $T\ge1$ there is $B(T)>T$ and a family of integer-valued polynomials $P_h$ bounded in modulus by $e^{2A}$ on the real band such that
+$$
+ e^{-B(T)A}<\left|\sum_h P_h(a)y_{a+h}\right|\le e^{-TA} \tag{366}
+$$
+outside $O_{c,C,T}(A/\log r)$ starts. The threshold on $r$ may depend on $T$.
+
+Here are the changes and budgets. In the notation of §7.2, (350) holds for the exact inverse at every real start, omitting the hit error. Use $l=1/C,u=1/c$. Choose $K_0l>T+5$, $H_0>20(K_0+1)(u+T+7)^2$, $B_0>3000H_0$, $K>K_0$ with $(K+1)l>B_0+7$, taking the expansion orders integral. Put
+$$
+ D=\left\lceil H_0 A/(r\log r)\right\rceil,\qquad
+ m_0=\left\lceil4(u+T+5)A/\log r\right\rceil.
+$$
+Use the binomial polynomials of §7.2 with $D$ coefficients each in $[0,\lfloor e^A\rfloor]$. On $|t|\le100\pi r$ their bounds and those of the corresponding $Q_j$ are $e^{2A}$ since the unit-coefficient bound is $e^{\gamma A}$, $\gamma=101\pi H_0/\log r<1$ for large $r$. Box the first $m_0$ Taylor coefficients of $Q_0,\ldots,Q_{K_0}$ at side $e^{-(u+T+3)A}$. The number of boxes is at most $\exp((u+T+6)A m_0(K_0+1))$, smaller than the number of choices, at least $\exp(A rD)$. A nonzero difference yields $P_h$ with the stated bound. On $I$ the first $m_0$ terms for each difference together are bounded by $e^{-(u+T+2)A}$ for large $r$, and the tail satisfies the same bound by $2e^{2A}(\max(1,\sup_I|t|)/\sqrt r)^{m_0}$. Insert (350) through $K_0$. Since $\log U=Ae^{-t}+o(1)$ and the remainder is $O_{K_0}(r\exp((2-K_0(l-\sigma_r))A))$, this proves the upper bound everywhere.
+
+For the other direction set $B(T)=B_0+6$. Divide coefficients by their positive maximum modulus $M\ge1$. On samples violating the strict lower bound, (350) through $K$ gives for the normalized functions
+$$
+ \left|\sum_{j=0}^K U^{-j}Q_j\right|\le e^{-(B_0+5)A}.
+$$
+Indeed the extra term is at most $e^{-B(T)A}/(MU)$ and the remainder is $O_K(r\exp((-(K+1)l+K\sigma_r+\gamma)A))$. The monodromy lower bound $\sup_I|Q_0|>e^{-B_0A}$ of §7.2 uses only coefficient normalization, the same $D$ and $B_0>3000H_0$. It uses no hit information. Its Taylor truncations at degree $\lceil4(B_0+8)A/\log r\rceil$ therefore satisfy $\sup_I|T_0|>e^{-B_0A}/2$ and $|\sum U^{-j}T_j|\le e^{-(B_0+4)A}$ on the exceptional samples. These are precisely the two inequalities used in §7.2, “Counting the remaining samples”. That argument gives the stated exception count. The uniform growth addendum applies because all increased constants precede $r$.
+
+Choose $k+1$ tests (366) with $J=k(H+4)$, $T_1>J+4$, $T_{i+1}>B(T_i)+J+4$. Set $L=B(T_{k+1})+J+7$, and take the largest required $r_0$. At a start surviving all tests, (365) writes their respective sums as
+$$
+ \lambda_i=n_i+\sum_j c_{ij}\theta_j+O(r e^{(2-L)A}),\qquad
+ n_i,c_{ij}\in\mathbb Z,\quad |c_{ij}|\le e^{(H+3)A}.
+$$
+The $(k+1)\times k$ matrix has a nonzero integral left null vector $z$ with sup norm at most $e^{JA}$. Use signed maximal minors on independent columns and one more row than the rank, including a nonzero maximal minor, or a unit vector for rank zero. Then $\sum z_i\lambda_i$ tends to zero and differs from an integer by $O_k(r e^{(J+2-L)A})$. This integer must be zero. But the first nonzero summand has modulus at least $e^{-B(T_i)A}$ and all later summands together, as well as the error, are exponentially smaller. This contradiction proves the theorem by union over the fixed tests. $\square$
+
+**Consequence for (56).** If a compact band has $\ge\delta A$ hits, take $r=\lfloor(\log A)^{1/3}\rfloor$ and shifts $0,\ldots,r-1$. Starts staying inside the band give at least $\delta A r-O(r^2)$ incidences. Thus $\gg_{c,C,\delta}A$ starts have at least $\delta r/(2(C-c+1))$ hits. For every fixed $k,H$, all but $o(A)$ starts escape (365). Consequently there must be dense rows whose missing coordinates simultaneously escape every fixed such description, using a slow diagonal over integer $k,H$ and their corresponding $L$. A bounded-rank cover at this precision on a positive proportion of dense rows would suffice to prove (56). Positive density by itself supplies no such cover.
+
