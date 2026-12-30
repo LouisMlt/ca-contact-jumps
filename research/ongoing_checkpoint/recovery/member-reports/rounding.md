@@ -88,3 +88,17 @@ a later fixed-shift CP85 test. No denominator product over all
 unobserved variables is required. Pigeonhole alone gives many
 independent relations, but no guarantee of a pivot at h. Need
 surjectivity or low-cost iterative closure on masks.
+
+One obstruction to naive rank completion: all missing reals could be
+of the form m_i θ+n_i for the same irrational θ. Then a codimension-one
+space of integer relations can still fail to recover any of them.
+Imposing all but one bad coordinate vanish separately per sample costs
+#bad−1 extra constraints for each induced final vanishing, so the
+relative gain is only 1/r, smaller than the lost Taylor rank.
+
+Rank route. If missing values share one irrational obstruction m_b θ,
+every CP85 combination forces an extra exact equation
+∑_h P_h(a)m_{a+h}=0 for each a. A random mask appears to force large
+rank, whereas periodic masks already succumb to CP85 by fixed equally
+spaced shifts. Looking for a deterministic rank lower bound from
+the lack of high-density complete translates.

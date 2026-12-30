@@ -42,3 +42,18 @@ by the vertical tiling at x_f and integrating the small-rank bound. Hence root m
 Near-saturation and slab bound imply
  E[b_e 1_{h_e(r)≤δ}] = (δ/λ) E[b_e] + O_λ(δ²) + o(1)
 uniformly over such b. Here limits are height first, later R→∞, then r→∞. Later slab indicators allowed by smoothing with the universal anti-concentration bound. Hence fixed finite nested scales with sequentially chosen sufficiently small δ_i support simultaneous near-maximal outgoing marks. Choose initial δ_1 small relative to later success probability. This gives positive-mass extremal recurrence on every finite sequence of sufficiently separated scales. No contradiction with the adaptive low-mass barrier of CP85.
+
+**Strengthening to a uniform conditional bound.** For fixed earlier r, later binary mark b_e with vanishing average variation across overlapping r-tubes (including any finite pattern of h and d^g slabs at later radii at continuity endpoints), define F_i=∑_{b_e=i} G_e^{(r)}, i=0,1. Then
+ m^{-1}∫F_0F_1=o(1)
+by direct overlap bound O_g(w_f/r) for lighter f and slow variation. Consequently ∫min(F_0,F_1)=o(m) by support size. For b=1, with p=E b, the preceding vertical identity yields
+ E[b 1_{h≤s}]≥s p/(λ+s)−o(1)
+because d≤λ+o(1), min(h,s)≥s 1_{h>s}. Equivalently ∫min(s,F_1)≥m(s p/(λ+s)−o(1)) via tiling only in that class: deleting opposite-color predecessors changes ranks in weighted mean by o(1) from the same arrow bound, and rank thresholds are continuous. Similarly ∫min(s,F_0)≥m(s(1−p)/(λ+s)−o(1)). For fixed s, on the disjoint set {F_1≥F_0}∩supp F, length is at least m(p/(λ+s)−o(1)), and the opposite set has the analogous lower bound. Letting s↓0 after scale limits and using |supp F|≤m(1/λ+o(1)), the available spatial lengths are exactly p m/λ and (1−p)m/λ up to o(m). Thus for every bounded rank interval I,
+ E[b 1_{h(r)∈I}]≤p |I|/λ+o(1).
+Apply the vertically weighted identity with b. For δ small fixed,
+ E[b 1_{h≤δ}(λ−d)]≤p δ²/(2λ)+o(1),
+ E[b 1_{δ/2<h≤δ}]≥p (δ/(2λ)−δ²/(2λ²))+o(1).
+Hence for fixed ε>0 all sufficiently small fixed δ>0,
+ E[b 1_{δ/2<h≤δ, d≥λ−ε}]≥p δ/(4λ)−o(1).
+No lower bound on p needed, unlike the previous absolute error bound. This implies simultaneous near-extremal returns with a uniform lower incoming bound on every member of an infinite sufficiently lacunary subsequence, by compactness of finite-dimensional laws and induction.
+
+To justify d^{g}(R) as slow: for a pair of earlier points with |x_f−x_e|≤C r w_e and weights comparable by K, centers shift o(Rw_e), and changing lighter threshold costs O_K((D(C'KR)+1)/R). Comparing angular test g at scales differing by ≤K costs o(1) in weighted L¹ by outgoing angular discrepancy for a finite net of dilations and uniform packing. The exceptional set costs o(1) on fixed earlier packets by their bounded degree for comparable K. Upper radii go to infinity first, then r, all after height. For discontinuous marks choose continuity thresholds of the later limiting laws, or use smooth cutoffs.
