@@ -163,3 +163,9 @@ all rows, Dirichlet gives rH≈(u+M)A. Then (1−δ)rH<MA is possible by
 taking M≫u/δ and dual denominators fit. But this captures no
 cross-row dependence. The challenge is coupling these independently
 chosen values while retaining the entropy advantage from δ-fraction hits.
+
+Lifted linear transformations. Seek row space L and column space R so
+LMR uses only successes, through exact cancellation of unknown diagonals
+a+h constant. The condition for each missed b is
+∑_h l(b−h)P_h(b−h)=0 for all retained row vectors l and
+column polynomial tuples P. Need both dimensions ≫A/log r.
