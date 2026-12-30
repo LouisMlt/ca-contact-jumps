@@ -6,9 +6,12 @@ CP86-progress.md (SHA256 2bea3446ebd82d634dbd274e6f38ce532aa0bc23b670ecd846f5ba4
 ends before the center transfer and quantifiers. No additional interrupted
 proof or member files are present. WSC is open. See scratch/ for coordinator
 records, member-reports/ for independent work and scripts/ for computations.
-GitHub metadata reports a public repository. Remote saves and final push
-were expressly requested for this branch. No archives used.
+No archives used.
 
 First check the remote synchronization with scripts/sync.sh (from repository
 root, watch for periodic mode). Only then examine the proof. Initial status
 unreviewed. Resource balance unavailable.
+
+First push verified at c7833de, recovery index independently read back via
+GitHub with identical blob 47e950acad8884332f8525f461a647a07a83801d.
+The watcher should pick up this second save across tool calls.
