@@ -138,3 +138,9 @@ determinant clearance. For coefficient log height H, clearing r rows
 costs rH≈R M² A in the naïve CP85 parameter choice for accuracy M A.
 Need amortization across a, or a method avoiding exact projected
 vectors.
+
+Nonlinear lifting caveat. There are ~r^d formal products of d shifted
+roots but only r missing root variables. Eliminating nonlinear unknowns
+at one row generally costs d^r in degree, larger than the formal
+dimension binom(r+d,d); treating products independently loses the
+nonlinear gain.
