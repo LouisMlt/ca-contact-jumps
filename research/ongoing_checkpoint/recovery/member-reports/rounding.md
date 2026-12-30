@@ -24,3 +24,18 @@ minima estimate, not just pigeonhole, because the exact hit vector
 could be orthogonal to every short relation in a proper subspace.
 Even assuming success, the row-dependent masks still obstruct zero
 counting. No resulting exclusion asserted.
+
+Potential completion target. If positive-density hits imply rational
+approximations y_b≈n_b/d_b at *almost every* b, denominator e^{o(A)}
+and error e^{-M A} for arbitrary fixed M, CP85 on fixed consecutive
+shifts would contradict it. Simple minor inversion loses r*H in
+denominator height (H log coefficient), which may exceed M A.
+Averaging over alternative short linear forms at each row might avoid
+charging r*H individually. No proof of the completion step.
+
+Single-height direct pigeonholing. With δA hits a fixed integer
+combination of actual q_a can be made <1 at that height and hence zero.
+This cannot itself contradict integer supply since even arbitrary
+integers of log size O(A) admit many relations on that support.
+To exploit exponential accuracy e^{-A²} one needs simultaneous
+cancellation at several starts or a rank argument beyond one relation.
