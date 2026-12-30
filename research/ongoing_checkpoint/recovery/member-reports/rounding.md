@@ -174,3 +174,22 @@ Current unresolved issue. The masks require exact arithmetic information,
 not only approximate rank over reals. The following alternative focuses
 on whether CP85 for complete translates has implications for long-range
 correlations of the hit indicator beyond a single fixed deficit.
+
+Possible clean criterion. For any many-hit sequence, define completion
+profile C(τ,M): labels b where some d≤exp(τ A) has
+||d y_b||≤exp(−M A). CP85 should exclude neighborhoods where
+C(τ,M) covers all but o(1) of positions. Need a mechanism forcing
+such cover from positive hit density, or a stronger low-complexity
+correlation test implying many simultaneous completions.
+
+**New partial result direction.** CP85 does not require each y to be
+integer if all fractional parts belong up to exp(−M A) to a generalized
+arithmetic progression of bounded rank k and side lengths exp(τ A),
+even with arbitrary generators chosen separately at each start.
+For k=1, a CP85 combination ∑P_h y_{a+h} tiny is either exactly tiny to
+the needed exp(−B A) precision, or exposes an exceptional small
+denominator approximation to the generator. A finite hierarchy of CP85
+tests then handles exceptional generators by reducing rank one at a
+time, charging height in the next test. This bypasses missing-coordinate
+elimination whenever missing entries have bounded effective additive
+rank at small coefficient height.
