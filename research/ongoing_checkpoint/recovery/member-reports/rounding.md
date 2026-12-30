@@ -144,3 +144,16 @@ roots but only r missing root variables. Eliminating nonlinear unknowns
 at one row generally costs d^r in degree, larger than the formal
 dimension binom(r+d,d); treating products independently loses the
 nonlinear gain.
+
+Global matrix possibility. For N short polynomial combinations P,
+the matrix B_{hk,a}=binom(a,k){y_{a+h}} has entries zero at hits and
+P B≈integer to exp(−M A). A rank argument should exploit the many
+columns a simultaneously, rather than clearing one column at a time.
+The obstruction is obtaining many errors in one determinant.
+
+Dual denominator. For one sample a, if an integer D≤exp(MA/2)
+has max_{miss} ||D y_{a+h}|| < exp(−2H), then m_h=round(D y_{a+h})
+on all h satisfies P(a)m=0 for every short combination P. Ordinary
+Dirichlet reaches only O(MA/H) coordinates. Restricting combinations
+per sample to h either hit or in this small selected subset avoids
+the single-row obstruction but may lose necessary polynomial rank.
