@@ -49,3 +49,61 @@ $$
 $$
 Integrating against $2t\,dt$ gives $\sum w_fP_f^2\ll\int|F|^2$. The smoothed values are bounded by $2\|\phi\|_\infty P_f$. This proves both estimates. $\square$
 
+
+**Corollary 136 (written, coordinator-checked, duality and individual cells).** For prescribed $|c_f|\le1$ and tags $u_f\ge w_f$ define
+$$
+ \mu_e(B)=\frac{1}{Rw_e}\sum_{f:\,u_f\le w_e,\ z_{ef}\in B}w_fc_f .
+$$
+For any one of the vanishing bounds above, $\mathbb E_e\sup_{g_e}|\int g_e\,d\mu_e|=o(1)$ over that profile class. Choose near maximizers and phases independently at the senders, transpose the sum, and apply Cauchy–Schwarz to $B_f$. Thus outgoing frequencies can be optimized at each sender, whereas the incoming frequency assignment precedes the root choice. For example $\alpha=1$ allows $\log^+\beta=o(1/\Delta_R)$.
+
+Partition $[-TR,TR]$ into whole cells $C_{ej}=a_e+\ell[j,j+1)$, with arbitrary translations per sender and discarded end fragments. Put $\mu_{ej}(I)=\mu_e(a_e+\ell(j+I))$, $\mu_{ej}=\mu_e(C_{ej})$. For $\ell=o(R)$, $\ell\ge1$, or also for $\ell<1$ if $Q_R(B/\ell)=o(1)$ for every fixed $B\ge2$,
+$$
+ \mathbb E_e\left[\sum_j\sup_{I\subset[0,1)}
+ |\mu_{ej}(I)-|I|\mu_{ej}|+\sum_j|\mu_{e,j+1}-\mu_{ej}|\right]=o(1). \tag{355}
+$$
+Here $I$ ranges over intervals and both cells of each adjacent pair must be present. With $\ell=1,a_e=0$ the cell index is exactly $\lfloor W_f/\log p_e\rfloor-S_e$.
+
+Indeed test on each cell by an arbitrary unit phase times the centered interval indicator in cell coordinates. For the second sum test by a sum of arbitrary phases times differences of adjacent indicators. These functions have integrals $O(\ell)$ over every interval by centering or telescoping. Convolution with the uniform probability on $[-\tau\ell,\tau\ell]$ gives admissible profiles with enlarged fixed support and Lipschitz constant $O(1/(\tau\ell))$. Discard recipients with $w_f>w_e/B$ if $\ell\ge1$, or $w_f>\ell w_e/B$ otherwise, at mean cost $o_B(1)$ by $Q_R$. The remaining mass affected by smoothing is $O_T(\tau+1/B)$ by packing on $O_T(1+R/\ell)$ strips of width $2\tau\ell w_e$. Pass to the limits before $B\to\infty$ and $\tau\downarrow0$. This proves (355).
+
+**Nonlinear version.** For fixed degree $d$ one may replace the phase in (354) by $P_e(z/R)$ with the largest absolute nonconstant coefficient between $V$ and $V'$, $V\to\infty$, for an $o(1)$ conclusion in incoming $L^1$ and outgoing dual mean, provided $Q_R(K)=o(1)$ at every fixed multiple $K\ge2$ of $\max(1,V'/R,V'/V)$. Normalize by the coefficient maximum and smoothly cut out derivative modulus $\le\tau$, retaining modulus $\ge2\tau$. Removed sets have $O_d(1)$ components and length $o_{\tau\downarrow0}(1)$ uniformly on $[-T,T]$ by compactness, since a limiting normalized derivative has only finitely many zeros. Their outgoing cost is $o_\tau(1)+O_d(1/R)$ by packing, also bounding the incoming $L^1$ loss by reversal. On retained supports take $\alpha=\tau V/R$, $\beta=C_{T,d}V'/R$. On separated pairs the difference derivative in $x$ has modulus at least $\alpha/(2w_h)$ and is monotone on a bounded number of pieces. On each, the reciprocal has variation $O(w_h/\alpha)$, giving the same integration by parts bound, also for the individual kernel averages. The envelope constants can depend on fixed $\tau$. Send $\tau\downarrow0$ last. Thus nontrivial fixed Fourier modes of $(z,z^2/R,\ldots,z^d/R^{d-1})$ vanish under the usual hypotheses, and those of $(z,\ldots,z^d)$ vanish with the additional $Q_R$ condition at multiples of $R^{d-1}$.
+
+### 8.2 Incoming rank and the extremal density
+
+Fix a nonnegative Lipschitz probability density $g$ on $[-1,1]$ vanishing at the endpoints. Here $G_e(x)=g((x-x_e)/(Rw_e))/R$. Order the list by decreasing weight, with $i<j$ meaning earlier. Define
+$$
+ F_R=\sum_eG_e,\quad H_e=\sum_{i<e}G_i,\quad
+ h_e=H_e(x_e),\qquad d_e=\frac1{w_e}\sum_{f>e}w_fG_e(x_f). \tag{356}
+$$
+Only in §§8.2–8.4, $d_e$ denotes outgoing density and $h_e$ incoming rank, distinct from the contact coordinates. In angular assertions the kernel $g$ is replaced by another fixed test $k$ at the same normalization. The incoming count uses the sender's scale throughout. By (353) and duality, in root $L^1$ each new total equals the corresponding $h_e$ or $d_e$ times $\int k$, up to $o(1)$. This holds with any fixed assignment of bounded endpoint marks on the opposite end and, on incoming sums, uniformly over weight prefixes. First use $k-(\int k)g$ for Lipschitz $k$. Intervals follow by upper and lower smooth approximations with arbitrarily small integral difference, using absolute marks, $\mathbb E h=\mathbb E d=O(1)$ by packing, and then a finite mesh for uniformity on bounded intervals. Diagonal terms cost $O(1/R)$.
+
+**Lemma 137 (written, coordinator-checked).** Suppose $\mathsf F$ holds. By Theorem 128 there are higher-only witnesses with $w_{\max}=o(m)$. Let $\lambda$ be the supremum of limiting mass/span among higher-only witnesses. It is finite and positive by packing. A diagonal realizes it. Call any such realizing sequence extremal. For every fixed interval $J$,
+$$
+ \sup_e\frac{1}{Rw_e}\sum_{w_f\le w_e,\ z_{ef}/R\in J}w_f
+ \le\lambda |J|+o(1),\qquad d_e\le\lambda+o(1). \tag{357}
+$$
+Indeed, a fixed excess along increasing radii at arbitrarily high lists gives sublists of diverging size and higher limiting density. Upper step sums give the second assertion. More generally, mass in an interval of length $s$ for lists with $w_{\max}\le s/B$ is at most $(\lambda+o(1))s$ as height then $B$ tend to infinity, by the same diagonal argument.
+
+For bounded $T$ and $|x-x_e|\le TRw_e$,
+$$
+ |H_e(x)-h_e|\ll_T (1+D(C_T R))/R=o(1)
+$$
+by Lipschitz variation and a geometric sum over heavier bands. At any $x$ the successive intervals $[H_e(x),H_e(x)+G_e(x)]$ tile $[0,F_R(x)]$ up to endpoints. On each nonempty piece $t=h_e+o(1)$ uniformly. The area measure $dx\,dt/m$ on this region projects onto the root law by the tile label. On extremal lists the horizontal support has length at most $m/\lambda+o(m)$ for each fixed $R$. Hence
+$$
+ \mathbb P(h\in I)\le |I|/\lambda+o(1),\qquad
+ \mathbb E[1_{h\in I}d]=\int_I\mathbb P(h>t)\,dt+o(1) \tag{358}
+$$
+for bounded intervals $I\subset[0,\infty)$. For the identity transpose the outgoing sum to $f$ and use the tiling up to $h_f$ at $x_f$. Endpoint errors cost at most twice the uniform vertical displacement per endpoint. In fact for the angular interval $J$ the normalized incoming count at $f$ of earlier $e$ with $h_e\in I$ is
+$$
+ |J|\,|I\cap[0,h_f]|+o_{L^1}(1)
+$$
+by (353). A weight interval of senders further restricts $[0,h_f]$ to the corresponding contiguous subinterval of the tiling. This proves the prefix assertion with the correct endpoints.
+
+Uniform integrability needed below follows already from $\int F_R^2=2\sum w_e h_e+o(m)=O(m)$ by the area comparison and packing. In fact $\mathbb E h^2=O(1)$ by transposing the expansion of $h_f^2$ into pairs $i\le j<f$: recipients for each pair cost $O(Rw_j)$ mass and for $i$ fixed the $j$ in range cost $O(Rw_i)$ mass. The same proof bounds the second moment of any fixed bounded angular count divided by $R$.
+
+A useful tradeoff follows. For $0\le a<b<\lambda$ and $0<\eta<\lambda-b$,
+$$
+ \mathbb P(a<h<b,\ d\ge\lambda-b-\eta)
+ \ \ge\ (b-a)\eta/\lambda^2-o(1). \tag{359}
+$$
+Indeed the integral in (358) is at least $(b-a)(1-b/\lambda)-o(1)$. Subtract $(\lambda-b-\eta)\mathbb P(a<h<b)$ and use (357). No identity $h+d=\lambda$ is asserted. $\square$
+
