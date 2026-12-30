@@ -1,0 +1,26 @@
+# alpha1-research branch
+
+This branch holds the active mathematical research for the alpha=1 separation programme, separate from the Lean formalization on `main`. The four handoff files live in this directory:
+
+- [alpha1-separation.md](alpha1-separation.md) — the sole primary living mathematical document; append checkpoints here between rounds.
+- [alpha1-separation-failed-approaches.md](alpha1-separation-failed-approaches.md) — the failed-approach and corrections ledger.
+- [open-math-research-protocol.md](open-math-research-protocol.md) — the operating protocol.
+- [paper1_5_alpha1.tex](paper1_5_alpha1.tex) — Paper I.5 LaTeX source (read-only).
+
+## During a checkpoint: work only inside `ongoing_checkpoint/`
+
+All models and agents (Ultramath, Codex, or any other) doing mathematics research during an ongoing checkpoint must keep their working material inside `research/ongoing_checkpoint/`:
+
+- progress and interim reports;
+- scratch calculations, scripts, member reports, and recovery notes;
+- unfinished proof states and reviewer reports.
+
+Do not edit the four top-level handoff files while a checkpoint is in progress. In particular, do not append to `alpha1-separation.md` during the round; save the progress report in `ongoing_checkpoint/` first.
+
+## Between rounds: reorganize everything outside `ongoing_checkpoint/`
+
+Between rounds the coordinator consolidates the work in `ongoing_checkpoint/` into the canonical files (append the completed checkpoint to `alpha1-separation.md`, update the failed-approach ledger and protocol only when needed), preserves or archives useful material, and organizes the rest of the tree outside `ongoing_checkpoint/`. Do not import historical archives, old ZIPs, or redundant transcripts. Remove superseded checkpoint material only after its useful content is recorded in the canonical files or preserved in verified Git history.
+
+Never push to `main`. Commit and push frequently on `alpha1-research` so work survives interruption or credit exhaustion. Fetch and reconcile the latest branch state before writing; never overwrite another run's work.
+
+Current checkpoint: **86** — initial interim report at [ongoing_checkpoint/CP86-progress.md](ongoing_checkpoint/CP86-progress.md).
