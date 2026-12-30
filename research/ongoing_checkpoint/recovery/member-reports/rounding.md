@@ -51,3 +51,17 @@ of these starts. Differentiating the inverse root introduces log q
 factors. The common-weight identity replaces each log q by e^X/S(q,b)
 up to tiny error, but clearing S costs e^{A²}. No useful differential
 operator with arithmetic coefficients found yet.
+
+Derivative arithmetic refinement. A homogeneous auxiliary of degree d
+in the hit roots gives integer divided derivatives of order m≤d. If
+all divided derivatives through order m vanish at a hit, the scalar
+restriction in a vanishes to that order. However first-layer analytic
+growth scales d A, so m≤d does not improve the common-start estimate
+enough. Need one arithmetic direction tracking the curve rather than
+all formal root derivatives.
+
+Frozen-root derivatives. Requiring P_h^(m)(a)·q_{a+h} small gives
+integer constraints after denominator clearing, without differentiating
+q. But rank loss requires m at least the number of independent P_h,
+since any m×r matrix with m<r automatically has a nonzero kernel.
+The Taylor constraints for m≈r derivatives eliminate the large-r gain.
