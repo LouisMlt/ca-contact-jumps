@@ -72,3 +72,19 @@ contains δ-fraction integer entries, varying in b. Ordinary pigeonhole
 recovers a subspace of relations approximating the vector for all
 nearby h, but each row only tests its own support. Seeking a propagation
 using the transpose direction.
+
+Lifted matrix M_{a,h,k}=binom(a,k)y_{a+h} has exact integer observed
+entries to weight precision; missing entries repeat along a+h constant.
+After factoring U_a, CP85 gives low approximate rank O(A/log r)
+for k<D=O(A/(r log r)), under fixed exponentially large shift count.
+Any elimination should exploit repeated missing diagonals rather than
+treating matrix entries as independent unknowns.
+
+Key completion strategy. For each missing coordinate h seek a *single*
+integer relation involving h and actual hits only, with nonzero
+coefficient at h, error exp(−M A), coefficient height εA. This
+directly gives a rational approximation to y_{a+h} small enough for
+a later fixed-shift CP85 test. No denominator product over all
+unobserved variables is required. Pigeonhole alone gives many
+independent relations, but no guarantee of a pivot at h. Need
+surjectivity or low-cost iterative closure on masks.
