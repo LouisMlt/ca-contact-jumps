@@ -169,3 +169,8 @@ LMR uses only successes, through exact cancellation of unknown diagonals
 a+h constant. The condition for each missed b is
 ∑_h l(b−h)P_h(b−h)=0 for all retained row vectors l and
 column polynomial tuples P. Need both dimensions ≫A/log r.
+
+Current unresolved issue. The masks require exact arithmetic information,
+not only approximate rank over reals. The following alternative focuses
+on whether CP85 for complete translates has implications for long-range
+correlations of the hit indicator beyond a single fixed deficit.
