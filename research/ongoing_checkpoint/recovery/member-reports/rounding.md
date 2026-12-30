@@ -15,3 +15,12 @@ Taylor gain. A route past positive-density combinatorial masks would be
 o(A) for one fixed-length list of shifts by a branch-removing construction,
 since positive density forces many common starts for some fixed shifts.
 No bound yet.
+
+Alternative rank route. For many integer polynomial combinations B(a)
+with |B(a)y(a)| exponentially small uniformly in a, short integer
+combinations eliminating all missing entries at a *single* row may
+suffice to span the elimination subspace. This requires a successive
+minima estimate, not just pigeonhole, because the exact hit vector
+could be orthogonal to every short relation in a proper subspace.
+Even assuming success, the row-dependent masks still obstruct zero
+counting. No resulting exclusion asserted.

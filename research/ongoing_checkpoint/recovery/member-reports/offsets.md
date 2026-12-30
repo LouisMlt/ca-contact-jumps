@@ -18,3 +18,9 @@ For a self-contained maximal bound take intervals of average > λ covering any c
 **Dual conclusion.** Uniformly for arbitrary |b_f|≤1 and u_f≥w_f, summing with w_f b_f and choosing the phase of a_e per sender gives
  ∑_e w_e |(Rw_e)^{-1} ∑_{f:u_f≤w_e} w_f b_f g((x_f−x_e)/(Rw_e))|=o(m).
 Each g fixed, no limit rate in height. This includes outgoing angular discrepancy with any recipient-dependent minimum weight of sender.
+
+**New exact distribution law (member-reported).** Now assume diffuse span ≤Cm and w_max=o(m). Use nonnegative Lipschitz probability g supported on [-A,A], F=∑ G_e, G_e(x)=R^{-1}g((x−x_e)/(Rw_e)). Order from heaviest to lightest and write H_e(x)=∑_{j<e}G_j(x), h_e=H_e(x_e). On supp G_e (or any fixed Rw_e enlargement),
+ |H_e(x)−h_e|≪(D(C'R)+1)/R
+by the same geometric sum. Since ||G_e||∞≤||g||∞/R, for every bounded Lipschitz ψ the change of variables from increments gives
+ m^{-1}∑ w_e ψ(h_e) = m^{-1}∫∫_0^{F(x)} ψ(t)dt dx + o(1).
+Indeed decompose each vertical interval [0,F(x)] into [H_e,H_e+G_e], replace ψ by ψ(h_e) and use ∫G_e=w_e. Thus every joint limit of root incoming counts has decreasing density t↦lim |{F≥t}|/m (weakly at discontinuities), bounded by C globally since |supp F|≤Cm+O(Rw_max). Exact at finite size up to horizontal displacement O_g((D(C'R)+1)/R). In particular all h-slabs of width δ have mass ≤(C+o(1))(δ+o(1))m, and the incoming distribution has no atom. An L² bound for F follows from ∫F²≈2∑w_e h_e and ∑w_e h_e≪m by packing. Next derive joint outgoing control and sharper WSC criteria.
