@@ -1,0 +1,926 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\CA}{\mathrm{CA}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\llk}{\ll_k}
+
+\title{The endpoint $\alpha=1$ of the fixed-level colossally abundant contact-set problem:\\[2pt]
+sharp bounds and a bounded-jump conjecture}
+\author{Louis Milhiet}
+\date{December 2026\\[4pt]
+\small Companion note to \emph{Unbounded Prime-Factor Jumps in Fixed-Level
+Colossally Abundant Contact Sets}, hexagon:2612.07269v1 (Paper I.5)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For fixed $k\in\N^*$ and $\alpha\in]0,1[$, Paper I proves that consecutive
+$(k,\alpha)$-contact numbers of the classical colossally abundant integers have
+quotients with arbitrarily many distinct prime factors. At the endpoint
+$\alpha=1$ the concavity mechanism of Paper I disappears. We record what can be
+proved unconditionally at $\alpha=1$: the contact set is infinite, every contact
+is a unique classical maximiser and consecutive contacts form a divisibility
+chain; the jump size $J_j=\omega(b_{j+1}/b_j)$ satisfies
+$J_j\ll_k\sqrt{\log\log b_j}$, the exceptional jumps are sparse in the index,
+and jumps equal $1$ with natural density one. We give exact finite criteria for
+unbounded jumps, localise a strict triple or quadruple to a bounded window, and
+reduce the case $k=1$ to a bounded-window near-collision statement for the
+exact weights $W(p,a)=(p+\cdots+p^a)\log p$. We state the bounded-jump
+conjecture at $\alpha=1$ and explain why it gives a genuine phase transition,
+with the qualification that the bound $C_k$ must grow with $k$.
+\end{abstract}
+
+\section{Introduction and main results}\label{sec:intro}
+
+All logarithms are natural. For $n\in\N^*$ put
+\[
+ \sigma(n)=\sum_{d\mid n}d,\qquad \rho(n)=\frac{\sigma(n)}{n}.
+\]
+A positive integer is \emph{classically colossally abundant} (CA) if it globally
+maximises $\rho(n)n^{-\eps}$ for some real $\eps>0$; all maximisers at a tied
+parameter are included. Let $\CA$ be the set of such integers, let
+\[
+ n_*=55440=2^4\cdot3^2\cdot5\cdot7\cdot11
+\]
+be the unique classical maximiser at $\eps_*=1/30$, and put
+$D=\{n\in\CA\mid n\ge n_*\}$.  For fixed $k\in\N^*$ and $\alpha\in]0,1[$ Paper I
+sets $X(n)=(\log n)^\alpha$, $Y(n)=\rho(n)^k$ and defines the contact set
+$C_{k,\alpha}$ as the set of $n\in D\setminus\{n_*\}$ for which some
+$\lambda\ge 0$ satisfies
+\[
+ Y(n)-\lambda X(n)\ge Y(m)-\lambda X(m)\qquad(m\in D).
+\]
+At the endpoint $\alpha=1$ we write $C_{k,1}$ for the same construction with
+$X(n)=\log n$ and $Y(n)=\rho(n)^k$.  We enumerate
+$C_{k,1}=\{b_1<b_2<\cdots\}$ and put
+\[
+ J_j(k)=J_j(k,1)=\omega\!\left(\frac{b_{j+1}}{b_j}\right),
+\]
+where $\omega$ counts distinct prime divisors.  The question of Paper I is to
+determine whether $\limsup_jJ_j(k)=+\infty$.
+
+\begin{theorem}[Infinitude and divisibility at $\alpha=1$]\label{thm:Q1Q2}
+For every fixed integer $k\in\N^*$, the contact set $C_{k,1}$ is infinite and
+unbounded, every supporting parameter is positive, and for every pair of
+contacts $a<b$ one has $a\mid b$; in particular $b_j\mid b_{j+1}$.
+Moreover every contact is the unique global minimiser of
+$\log\rho(m)-\eps_n\log m$ over all positive integers $m$ for a noncritical
+parameter $\eps_n\in]0,1/30[$.
+\end{theorem}
+
+The proof is given in Section~\ref{sec:contact-structure}; it is short and
+replaces the strict concavity of $x\mapsto x^\alpha$ in Paper I's Lemma~3 by
+strict convexity of $x\mapsto e^{kx}$.
+
+Our unconditional quantitative information at $\alpha=1$ is the following.
+
+\begin{theorem}[Upper bound and sparsity at $\alpha=1$]\label{thm:main-bound}
+Fix $k\in\N^*$. As $j\to\infty$,
+\[
+ J_j(k)\ll_k\sqrt{\log\log b_j}. \tag{1.1}
+\]
+For every fixed $\eta>0$ there is $m_0(k,\eta)$ such that for each fixed
+integer $m\ge m_0(k,\eta)$,
+\[
+ \#\{j\le N:J_j(k)\ge m\}\ll_{k,m,\eta}N^{(1+\eta)/m}. \tag{1.2}
+\]
+More precisely, for each sufficiently large fixed $m$ depending on $k$,
+\[
+ \#\{j\le N:J_j(k)\ge m\}\ll_{k,m}N^{2^{-\lfloor m/2\rfloor}}. \tag{1.3}
+\]
+Consequently, for every fixed $r>0$,
+\[
+ \sum_{j\le N}J_j(k)\ll_k N,\qquad
+ \sum_{j\le N}\bigl(J_j(k)-1\bigr)^r\ll_{k,r}
+ \begin{cases}
+ \sqrt{N/\log N},&k=1,2,\\
+ N/\log N,&k\ge3,
+ \end{cases} \tag{1.4}
+\]
+and jumps have value $1$ on a set of natural density one. For $k=1,2$ the
+first bound in (1.4) for the excess improves to
+$\sqrt N/(\log N)^{3/2}$.
+\end{theorem}
+
+The bound (1.1) comes from a short-interval theorem for the exact weights
+\[
+ W_e=W(p,a)=S_a(p)\log p,\qquad S_a(p)=p+p^2+\cdots+p^a,
+\]
+which are the actual critical thresholds; the naive replacement
+$z_{p,a}\sim p^a/a$ is not valid at $\sqrt z$ resolution
+(Section~\ref{sec:weights}).  The proof is outlined in
+Section~\ref{sec:weights} and detailed in Appendix~\ref{app:determinant}.
+
+\begin{theorem}[Growing $k$ at $\alpha=1$]\label{thm:growing-k}
+For every $m\ge2$ let $H_m=K_mK_m!$ be the clean-window width furnished by
+Paper I, Section~1 and Lemma~5 (so $K_m\ge m$ and $H_m$ is finite).  For every
+integer $k\ge H_m+1$ there are arbitrarily large $j$ with
+\[
+ \omega\!\left(\frac{b_{j+1}}{b_j}\right)\ge m. \tag{1.5}
+\]
+Consequently, for each fixed $k$,
+$\limsup_jJ_j(k,1)\ge\max\{m:H_m+1\le k\}$, which tends to $+\infty$ as
+$k\to\infty$, and if $k=k(N)$ is allowed to grow with the scale so that
+$k(N)\to+\infty$, then $\limsup_jJ_j(k(N),1)=+\infty$ unconditionally.
+\end{theorem}
+
+In particular, any bound in the conjecture below cannot be uniform in $k$.
+The proof is given in Section~\ref{sec:conjecture}; it is the clean-window
+argument of Paper I with the modification that for $k\ge H_m+1$ the
+higher-prime-power corrections are negligible while the fresh-prime slope
+increments $(k-g)/p$ are positive.
+
+\begin{conjecture}[Bounded fixed-level jumps at $\alpha=1$]\label{conj:bounded}
+For every fixed integer $k\ge1$ there exists a constant $C_k<\infty$ such that
+\[
+ \omega\!\left(\frac{b_{j+1}}{b_j}\right)\le C_k
+\]
+for all sufficiently large $j$, or equivalently
+\[
+ \limsup_{j\to\infty}J_j(k,1)<+\infty. \tag{1.6}
+\]
+\end{conjecture}
+
+If Conjecture~\ref{conj:bounded} holds, then together with Paper I one obtains
+the phase transition
+\[
+ \limsup_{j\to\infty}J_j(k,\alpha)=
+ \begin{cases}
+ +\infty,&0<\alpha<1,\\
+ <+\infty,&\alpha=1,
+ \end{cases}
+ \qquad\text{for every fixed }k\in\N^*, \tag{1.7}
+\]
+with the endpoint bound $C_k$ necessarily growing as $k\to\infty$ by
+Theorem~\ref{thm:growing-k}.  This is a genuine fixed-$k$ phase transition:
+arbitrarily small positive horizontal concavity produces unbounded
+prime-factor jumps, whereas its complete absence is conjectured to force
+boundedness.
+
+The rest of the paper gives the unconditional results supporting this
+conjecture and states precisely what remains open.  Section~\ref{sec:contact-structure}
+proves Theorem~\ref{thm:Q1Q2}.  Section~\ref{sec:events} introduces the exact
+event coordinates, cut tests and finite criteria.  Section~\ref{sec:weights}
+gives the exact weight identity and the unconditional bounds.
+Section~\ref{sec:k1} treats the level $k=1$: localisation, the second-order
+window, structural reduction and the residual bounded-window hypothesis.
+Section~\ref{sec:conjecture} states the conjecture, the growing-$k$ theorem and
+the conditional routes.  Section~\ref{sec:numerics} records the certified
+numerical verification.  Appendix~\ref{app:determinant} gives the
+determinant proof of the short-interval bound.
+
+\section{Contact structure at $\alpha=1$}\label{sec:contact-structure}
+
+Put $x_n=\log n$ and $R_n=\log\rho(n)$, so that at $\alpha=1$,
+$Y(n)=e^{kR_n}$.  We first recall the elementary facts at $\alpha=1$.
+
+\begin{lemma}\label{lem:R-monotone}
+If $a<b$ are both in $\CA$, then $R_a<R_b$.
+\end{lemma}
+\begin{proof}
+Choose $\eps_b>0$ at which $b$ maximises $R_m-\eps_bx_m$ over all positive
+integers.  Comparing $b$ with $a$ gives
+$R_b-\eps_bx_b\ge R_a-\eps_bx_a$, hence
+$R_b-R_a\ge\eps_b(x_b-x_a)>0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:Q1Q2}]
+By Paper I, equation~(3), $\rho(n)\ll(\log\log n)^{10}$, hence
+\[
+ \frac{Y(n)}{X(n)}=\frac{\rho(n)^k}{\log n}\longrightarrow0
+ \qquad(n\to\infty,\ n\in D).
+\]
+Also $\rho$, hence $Y=\rho^k$, is unbounded on $D$: Paper I, Section~2 shows
+$\rho$ is unbounded on $\CA$, and choosing a classical maximiser at a
+sufficiently small parameter gives integers in $D$ with $\rho>R$ for every
+$R$.  For $\lambda>0$ this gives $Y(n)-\lambda X(n)\to-\infty$ on $D$, so the
+objective attains its maximum on $D$.  Given $A\ge n_*$, let
+$R_A=\max\{Y(n):n\in D,\ n\le A\}$.  Choose $m\in D$ with $Y(m)>R_A$ and then
+$\lambda>0$ with $\lambda X(m)<Y(m)-R_A$.  Every maximiser then lies above
+$A$, proving infinitude and unboundedness.  Since $Y$ is unbounded on $D$,
+$\lambda=0$ cannot support a contact, so every supporting parameter is
+positive.
+
+Let now $n\in C_{k,1}$ be supported by $\lambda>0$ and put
+\[
+ \eps_n=\frac{\lambda}{k\rho(n)^k}>0.
+\]
+For $m\in D\setminus\{n\}$, Lemma~\ref{lem:R-monotone} gives $R_m\ne R_n$ and
+strict convexity of $u\mapsto e^{ku}$ gives
+\[
+ \rho(m)^k-\rho(n)^k=e^{kR_m}-e^{kR_n}
+ >k\rho(n)^k(R_m-R_n).
+\]
+The support inequality $\rho(m)^k-\rho(n)^k\le\lambda(x_m-x_n)$ therefore
+gives
+\[
+ R_m-\eps_nx_m<R_n-\eps_nx_n\qquad(m\in D\setminus\{n\}),
+\]
+so $n$ is the unique maximiser of $R_m-\eps_nx_m$ over $D$.  Comparing with
+$n_*$ gives, by the same strict convexity and the classical optimality of
+$n_*$ at $\eps_*=1/30$,
+\[
+ \eps_n<\frac{R_n-R_{n_*}}{x_n-x_{n_*}}\le\frac1{30}.
+\]
+For $a<n_*$, optimality of $n_*$ at $1/30$ gives
+$R_a-R_{n_*}\le(1/30)(x_a-x_{n_*})<\eps_n(x_a-x_{n_*})$ because
+$x_a-x_{n_*}<0$ and $\eps_n<1/30$; hence $a$ is strictly beaten by $n_*$,
+and therefore by $n$, at parameter $\eps_n$.  Every global maximiser at
+$\eps_n$ is a CA integer and, by the same comparison with $n_*$, must lie in
+$D$.  Since $n$ is the unique maximiser over $D$, it is the unique global
+maximiser at $\eps_n$.  In particular $\eps_n$ is noncritical.
+
+Now let $a<b$ be contacts with unique parameters $\eps_a,\eps_b$ from the
+preceding paragraph.  Optimality in both directions gives
+\[
+ \eps_b<\frac{R_b-R_a}{x_b-x_a}<\eps_a.
+\]
+Every prime-power increment $(p,j)$ present in $a$ has
+$F(p,j)>\eps_a>\eps_b$ (noncriticality of $a$), so it is mandatory in $b$ by
+Paper I, Lemma~2.  Therefore $a\mid b$.  Applying this to consecutive
+contacts gives $b_j\mid b_{j+1}$.
+\end{proof}
+
+\begin{remark}
+At $\alpha=1$ the second inequality of Paper I, Lemma~3 becomes weak, but the
+strict convexity of the exponential is strict for distinct CA integers; this
+restores uniqueness and eliminates tied contacts.
+\end{remark}
+
+\section{Events, faces and exact finite criteria}\label{sec:events}
+
+For an event $e=(p,a)$, with $p$ prime and $a\ge1$, put
+\[
+ S_e=S_a(p)=\sum_{i=1}^a p^i,\qquad d_e=\log p,\qquad
+ u_e=\log\!\left(1+\frac1{S_e}\right),\qquad t_e=\frac{d_e}{u_e},\qquad
+ W_e=S_ed_e. \tag{3.1}
+\]
+Thus $t_e$ is the reciprocal critical parameter: $F(p,a)=u_e/d_e=1/t_e$.
+Adding the increment $(p,a)$ adds $d_e$ to $\log n$ and $u_e$ to
+$\log\rho(n)$.  The elementary inequalities
+$\frac1{S+1}<\log(1+1/S)<\frac1S$ give
+\[
+ W_e<t_e<W_e+d_e,\qquad
+ t_e=W_e+\frac12d_e+O\!\left(\frac{d_e}{S_e}\right). \tag{3.2}
+\]
+At a parameter $\eps$, the classical maximiser contains exactly the mandatory
+events $t_e<1/\eps$ and an arbitrary subset of tied events $t_e=1/\eps$
+(Paper I, Lemma~2); there are finitely many events below each threshold.
+Order the events by nondecreasing $t_e$, choosing any order inside a tie
+group; successive prefixes give the increasing divisibility chain of CA
+states.  By Theorem~\ref{thm:Q1Q2}, all contacts at $\alpha=1$ are such
+prefixes and do not split a tie group.
+
+For a nonempty block $B$ of events write
+\[
+ D_B=\sum_{e\in B}d_e,\qquad U_B=\sum_{e\in B}u_e,\qquad
+ h_B=\frac{D_B}{U_B},
+\]
+\[
+ \ell_B=\frac{kD_B}{e^{kU_B}-1},\qquad
+ r_B=\frac{kD_B}{1-e^{-kU_B}}. \tag{3.3}
+\]
+Then $h_B$ is the $d_e$-weighted harmonic mean of the $t_e$, and
+\[
+ \ell_B<h_B<r_B,\qquad r_B-\ell_B=kD_B. \tag{3.4}
+\]
+Call a block \emph{strict} if every internal chain point lies strictly below
+the chord joining the two endpoint states in the $(\log n,\rho^k)$-plane.
+
+\begin{lemma}[Cut test]\label{lem:cut}
+A block $B$ is strict if and only if for every split of a nonempty prefix
+$P$ and nonempty suffix $R$ of $B$,
+\[
+ r_P>\ell_R. \tag{3.5}
+\]
+Every strict block satisfies
+$\operatorname{diam}\{t_e:e\in B\}<kD_B$.
+\end{lemma}
+\begin{proof}
+At the cut let $Y=\rho(n_{\rm cut})^k$.  The slope from the initial point to
+the cut is $kY/r_P$ and the slope from the cut to the final point is
+$kY/\ell_R$; the cut lies strictly below the chord joining the endpoints iff
+the first slope is strictly smaller than the second, i.e.\ iff $r_P>\ell_R$.
+If $|B|\ge2$, applying strictness at the first and last single cuts gives
+$\ell_{e_1}>\ell_B$ and $r_{e_n}<r_B$.  Since $h_{\{e\}}=t_e$ and the chain is
+ordered by nondecreasing $t_e$, every $e\in B$ lies between the first and last
+$t$, hence in $(\ell_B,r_B)$; (3.4) gives the diameter bound.
+\end{proof}
+
+\begin{theorem}[Exact obstruction]\label{thm:exact-obstruction}
+For a specified $k\in\N^*$, the assertion $\limsup_jJ_j(k)=+\infty$ holds if
+and only if for every integer $m\ge2$ there are arbitrarily far out consecutive
+strict blocks of between $m$ and $2m-2$ events.
+\end{theorem}
+\begin{proof}[Proof sketch]
+A face with at least $m$ distinct primes supplies a strict block of size at
+least $m$.  Starting from its individual edges, repeatedly merge adjacent
+blocks whose chord slopes strictly increase; each merged block is strict, and
+if the process stopped with several blocks, the resulting concave polygon
+would have an interior junction on or above the whole chord, contradicting
+strictness.  The first merge reaching size $\ge m$ has size at most
+$2m-2$.  Conversely, no internal point of a strict block can maximise an
+affine functional $Y-\lambda X$, so the contacts bracketing the block absorb
+all its events.  For fixed $m$, the span bound of Lemma~\ref{lem:cut} gives
+$T=\max_Bt_e$ and $D_B=O_{k,m}(\log T)$; at most one event per prime base can
+occur in such a block in the tail, since successive $t$-ratios for a fixed
+base are at least $2$.
+\end{proof}
+
+We shall also use the unordered version from \cite{note}.  For a finite set
+$E$ of events with distinct prime bases put
+\[
+ P_E=\prod_{e\in E}p_e,\qquad
+ R_E=\prod_{e\in E}\left(1+\frac1{S_e}\right),\qquad
+ f_k(E)=\frac{R_E^k-1}{\log P_E}\quad(E\ne\varnothing). \tag{3.6}
+\]
+
+\begin{theorem}[Unordered subsets, \cite{note}]\label{thm:unordered}
+Fix $k\in\N^*$.  Then $\limsup_jJ_j(k)=+\infty$ if and only if there are
+finite sets $E$ with $|E|\to\infty$ and $\min_{e\in E}t_e\to\infty$ such
+that
+\[
+ f_k(I)<f_k(E)\qquad(\varnothing\ne I\subsetneq E). \tag{3.7}
+\]
+Equivalently, for every $m\ge2$ there are arbitrarily far out such sets of
+size between $m$ and $2m-2$.
+\end{theorem}
+
+\begin{remark}\label{rem:cut-arithmetic}
+For a split $E=I\sqcup J$ the inequality $f_k(I)<f_k(E)$ is equivalent to
+$r_I>\ell_J$.  For distinct bases $P_I$ and $P_J$ are coprime integers $>1$;
+after clearing denominators the cut test reduces to a comparison of integer
+powers, and equality is impossible.  For Theorem~\ref{thm:unordered}, (3.7)
+is the exact finite algebraic test; we use it in Section~\ref{sec:k1}.
+\end{remark}
+
+\section{Exact weights and unconditional bounds}\label{sec:weights}
+
+Define, for $z>1$,
+\[
+ \phi(z)=\frac{\log(1+1/z)}{\log z},\qquad
+ T(z)=z\log z,\qquad f(u)=u\log\!\left(1+\frac1u\right). \tag{4.1}
+\]
+The function $\phi$ is a strictly decreasing bijection from $]1,\infty[$
+onto $]0,\infty[$; for every event $e=(p,a)$ let $z_e>1$ be the unique
+solution of $\phi(z_e)=F(p,a)$, equivalently
+\[
+ z_e\log z_e=S_e\log p_e\,\frac{f(z_e)}{f(S_e)}. \tag{4.2}
+\]
+For a fresh event $a=1$, $z_e=p_e$; for $a\ge2$, $S_e>z_e$ (indeed
+$F(p,a)>\phi(S_e)$ and $\phi$ is decreasing) and $z_e\sim p_e^a/a$.
+
+\begin{lemma}[Exact weight identity]\label{lem:weight-identity}
+For every event $e$ one has
+\[
+ W_e=T(z_e)\,\frac{f(S_e)}{f(z_e)},\qquad
+ 0<W_e-T(z_e)<\log z_e. \tag{4.3}
+\]
+\end{lemma}
+\begin{proof}
+Since $z_e<S_e$ and $f$ is increasing, $f(z_e)<f(S_e)$, and (4.2) gives
+$W_e=T(z_e)f(S_e)/f(z_e)>T(z_e)$.  Use
+$1-\frac1{2u}<f(u)<1$ for $u\ge2$; then
+$W_e-T(z_e)<T(z_e)\frac{1-f(z_e)}{f(z_e)}
+<\frac{T(z_e)}{2z_e-1}<\log z_e$.
+\end{proof}
+
+\begin{remark}[Resolution warning]\label{rem:resolution}
+The approximation $z_{e}\sim q^a/a$ is not valid at $\sqrt z$ resolution.
+For fixed $a$ and $q\to\infty$,
+\[
+ z_{q,a}=\frac{q^a}{a}\left(1+\frac{\log a}{a\log q}
+ +o\!\left(\frac1{\log q}\right)\right),
+\]
+whose absolute error may greatly exceed $\sqrt{z_{q,a}}$; for $q=2$ and
+$a\to\infty$, $z_{2,a}/(2^a/a)\to2$.  Any argument at short-interval
+resolution must therefore retain the weights $W_e$ in Lemma~\ref{lem:weight-identity}.
+\end{remark}
+
+\begin{theorem}[Short intervals for the exact weights]\label{thm:short-weights}
+Let $0<\delta<1$ be fixed, let $T$ be large, put $L=\log T$, and let
+$0\le H\le T^{1-\delta}$.  The number of pairs $(q,a)$ of integers $q\ge2$,
+$a\ge2$, with $W(q,a)\in[T,T+H]$, is
+\[
+ \ll_\delta\sqrt{\log T}+\frac{H}{\sqrt{T\log T}}. \tag{4.4}
+\]
+In particular, if $Z$ is large, every interval of length $O(\sqrt Z)$ inside
+$[Z/2,2Z]$ contains $O(\sqrt{\log Z})$ higher transition coordinates
+$z_{q,a}$ with $a\ge2$, with the implied constant depending on the length
+factor.
+\end{theorem}
+
+The proof is a determinant/interpolation argument, sketched in
+Section~\ref{sec:proof-sketch} and detailed in Appendix~\ref{app:determinant}.
+The factor $\sqrt{\log T}$ is obtained by using the integer exponent twice
+(the triangular binomial determinant and the sample separation); the
+preliminary version in \cite{note} had $\sqrt{\log T\log\log T}$.
+
+\begin{corollary}[Pointwise and frequency bounds]\label{cor:Jbounds}
+For every fixed $k\in\N^*$ and $j\to\infty$,
+\[
+ J_j(k)\ll_k\sqrt{\log\log b_j}. \tag{4.5}
+\]
+For every fixed $k$ and every fixed sufficiently large integer $m$,
+\[
+ \#\{j\le N:J_j(k)\ge m\}\ll_{k,m}N^{2^{-\lfloor m/2\rfloor}}. \tag{4.6}
+\]
+\end{corollary}
+\begin{proof}[Proof sketch]
+For a face ending at $b_{j+1}$ let $T=T_j$ be its last $t$-coordinate and
+$L=\log T$.  By Theorem~\ref{thm:exact-obstruction} and the localisation
+estimate (7) of \cite{note}, the face has $O_k(L)$ higher events and all its
+higher weights $W_e$ lie in an interval of length $O_k(L\log L)$ at height
+$T$.  Theorem~\ref{thm:short-weights} gives at most
+$O_k(\sqrt L)$ higher events in the face; the number of fresh primes is
+$O_k(\log L/\log\log L)$.  Since every fresh prime $p$ with
+$p\le cT/\log T$ has appeared before the face and $\log b_j\asymp T/\log T$,
+one has $L\asymp\log\log b_j$, proving (4.5).  The frequency bound uses
+the determinant counting lemma for a fixed tuple of higher exponents and the
+charging argument of \cite{note}, Section~11.3; details are given there.
+\end{proof}
+
+The density-one statement and the moment bounds in Theorem~\ref{thm:main-bound}
+follow from (4.5) and a standard sieve count of bounded-gap prime pairs
+as in \cite{note}, Section~8.  We shall also use the following almost-all
+statement.
+
+\begin{theorem}[Almost every fixed-exponent event stands alone,
+\cite{note}]\label{thm:almost-all}
+Fix $a\ge2$ and $k\ge1$.  Among primes $q\in[Q,2Q)$, at most
+$O_{a,k}(Q/(\log Q)^2)$ have the event $(q,a)$ absorbed by a face containing
+another event.
+\end{theorem}
+
+The proof combines the uniform-distribution lemma for the inverse curve
+$f(q)$ with a Selberg upper-bound sieve; see \cite{note}, Sections~17--18.
+
+\subsection{Proof sketch of Theorem~\ref{thm:short-weights}}\label{sec:proof-sketch}
+\begin{proof}[Proof sketch]
+For fixed $a$ the bases at height $T$ satisfy $q\asymp_a(T/L)^{1/a}$ and
+successive weights differ by $\gg_a T^{1-1/a}L^{1/a}$, which gives
+(4.4) for bounded $a$ (the bound $a\le2/\delta+2$ contributes
+$O_\delta(1)+O_\delta(H/\sqrt{T\log T})$).  For larger $a$, successive
+weights differ by at least $T/q$, and since $q^a\le2T/\log2$ there is at most
+one base per exponent once this exceeds $H$.  Put $A_0=\sqrt L$; on dyadic
+ranges $A\le a<2A$ with $A\ge A_0$, write $B=L/A$ and $x=a/A$,
+$u=(\log q)/B$.  For bounded $B$ there are $O(1)$ bases.  For $B\ge B_0$,
+solving $W=T$ gives the analytic curve
+\[
+ \psi(u)=\frac{L-\log(Bu)+\log(1-e^{-Bu}+Bu\,e^{-L})}{Lu}; \tag{4.7}
+\]
+every sample $(q,a)$ satisfies $|x-\psi(u)|\le e^{-\delta L/2}$ and
+$q=e^{Bu}$.  Put $m=\lfloor\gamma B\rfloor$,
+$n=\lceil\log(2+A/B)\rceil$, $d=mn$.  The monomials
+$\psi(u)^ie^{jBu}$ ($0\le i<m$, $0\le j<n$) give, by the triangular
+integer-basis determinant and the Taylor expansion, a nonzero $d\times d$
+determinant of modulus at least $\exp(-C'm^2n\log(2+A/m))\ge\exp(-C''d^2)$
+while its Taylor bound is $\exp(-c\,b d^2)$; for $b$ large this is a
+contradiction.  Hence all $d\times d$ minors vanish, giving a nonzero
+polynomial $P(x,y)$ of degrees $<m$ in $x$ and $<n$ in $y$ vanishing at all
+samples.  Normalising its coefficients, the different complex logarithms of a
+single base give a lower bound $\max_{|u-u_0|\le R/4}|P(\psi(u),e^{Bu})|
+\ge e^{-C_4d}$; interpolating at many small nodes contradicts it.  Thus
+each dyadic range contributes $O(B\log(2+A/B))$, and summing over
+$A=2^iA_0$ gives $O(\sqrt L)$.  The coordinate conversion uses
+$t(z)=z\log z+O(\log z)$ and $t'(z)\sim\log z$.  Full details are in
+Appendix~\ref{app:determinant}.
+\end{proof}
+
+\section{The level $k=1$: localisation and reduction}\label{sec:k1}
+
+In this section we work at $k=1$ and write $f(E)=f_1(E)$.  A finite set $E$
+of events with distinct prime bases is \emph{strict} if (3.7) holds.  We
+recall the reductions proved in the targeted attack \cite{taskB}; they are
+valid for all sufficiently late sets and serve as the precise obstruction to
+Conjecture~\ref{conj:bounded} at $k=1$.
+
+\begin{lemma}[Localisation of strict sets]\label{lem:localization}
+Let $E$ be a strict $m$-set with distinct prime bases and $m\in\{3,4\}$.  Put
+$W_{\max}=\max_E W_e$, $W_{\min}=\min_E W_e$, $d_{\max}=\max_E d_e$.  Then
+\[
+ W_{\max}-W_{\min}<D_E-d_{e_*}< (m-1)\log W_{\max},
+ \tag{5.1}
+\]
+where $e_*\in E$ attains $d_{\max}$.  Moreover, if
+$z_{\min}=\min_E z_e$ and $z_{\max}=\max_E z_e$, then
+\[
+ 0\le W_e-T(z_e)<\log z_e,\qquad
+ z_{\max}-z_{\min}<m+2+o(1)\qquad(z_{\min}\to\infty). \tag{5.2}
+\]
+In particular, for $m=3,4$ and $z_{\min}$ sufficiently large,
+$z_{\max}-z_{\min}<7$.
+\end{lemma}
+\begin{proof}
+For any $e\in E$ and $I=E\setminus\{e\}$, strictness
+$f(I)<f(E)$ is
+\[
+ \frac{R_E/R_e-1}{D_E-d_e}<\frac{R_E-1}{D_E},
+\]
+which after clearing denominators is
+\[
+ \frac{D_E}{D_E-d_e}<\frac{R_E(1-R_e^{-1})}{R_E-1}.
+\]
+Since $1-R_e^{-1}=1/(S_e+1)<1/S_e=d_e/W_e$ and
+$R_E/(R_E-1)\le1/U+1$ with $U=\sum u_e\ge D_E/(W_{\max}+d_{\max})$,
+one gets $W_e<W_{\max}+d_{\max}+D_E$, hence (5.1).  The first part of (5.2)
+is Lemma~\ref{lem:weight-identity}; the second follows from
+\[
+ T(z_{\max})-T(z_{\min})
+ <W_{\max}-W_{\min}+\log z_{\min}
+\]
+and $T'(z)\ge\log z_{\min}+1$, giving
+$z_{\max}-z_{\min}<m+2+o(1)$.
+\end{proof}
+
+For strict sets of size $3$ or $4$ the following second-order window is
+proved in \cite{taskB}.  Put $U=U_E$, $x_e=u_e/d_e=1/t_e$,
+$\bar x=(\sum_eu_ex_e)/U$ and $\delta_e=x_e/\bar x-1$ (so
+$\sum_eu_e\delta_e=0$).
+
+\begin{lemma}[Second-order window]\label{lem:second-order}
+Let $E$ be strict, $|E|\le4$, and $U\le10^{-3}$.  For every $e\in E$,
+\[
+ \left|\delta_e-\frac{(U-u_e)\bigl((U-u_e)^2-u_e^2\bigr)}{24U}\right|
+ \le \frac{U-u_e}{2}+U^2. \tag{5.3}
+\]
+Conversely, for $|E|=3$ (respectively $|E|=4$ with the three pair-pair cuts
+of Remark~\ref{rem:cut-arithmetic}), if the left side is at most
+$(U-u_e)/2-U^2$ for every $e$, then $E$ is strict.
+\end{lemma}
+
+\begin{proposition}[No two fresh primes]\label{prop:no-two-fresh}
+There is an absolute $T_0$ such that no strict set $E$ of size $3$ or $4$
+with $\min_E t_e\ge T_0$ contains two events with exponent $1$.  Consequently
+every late strict triple has type $(1,a,b)$ or $(a,b,c)$ with
+$2\le a<b$ or $2\le a<b<c$, and every late strict quadruple has type
+$(1,a,b,c)$ or $(a,b,c,d)$ with distinct higher exponents.
+\end{proposition}
+\begin{proof}[Proof sketch]
+The second-order window (5.3) and the exact LP identity of \cite{taskB} give,
+for two fresh primes $p<q$ and any remaining events, an upper bound
+$\delta_p-\delta_q\le (1+o(1))+O(1/\log p)$, while
+$W(q,1)-W(p,1)\ge(q-p)(\log p+1)$ gives
+$\delta_p-\delta_q\ge(q-p)(1+o(1))$.  For $q-p\ge2$ this is impossible once
+$p$ is large; the finitely many smaller cases are covered by the certified
+search of \cite{taskB}.  Distinctness of the higher exponents follows from the
+spacing $W(q+1,a)-W(q,a)\gg_a W^{1-1/a}$, which exceeds the $O(\log W)$
+window.
+\end{proof}
+
+\begin{theorem}[Reduction of the level $k=1$]\label{thm:k1-reduction}
+Assume the following bounded-cluster statement:
+\begin{hypothesis}[HP(7)]\label{hyp:HP7}
+There is $Z_0$ such that whenever $q\ne r$ are primes, $a,b\ge2$, and
+$z_{q,a},z_{r,b}\ge Z_0$, one has
+\[
+ |z_{q,a}-z_{r,b}|>7. \tag{5.4}
+\]
+\end{hypothesis}
+Then every sufficiently late strict triple and every sufficiently late strict
+quadruple fails, so $J_j(1)\le2$ eventually and $\limsup_jJ_j(1)<\infty$.
+\end{theorem}
+\begin{proof}
+By Proposition~\ref{prop:no-two-fresh} a late strict triple or quadruple
+contains two higher events $e,f$ with distinct prime bases.  By
+Lemma~\ref{lem:localization} all coordinates in the set have diameter $<7$,
+so $|z_e-z_f|<7$, contradicting Hypothesis~\ref{hyp:HP7}.  Thus T3 and T4
+hold eventually.  If $\limsup_jJ_j(1)=+\infty$, Theorem~\ref{thm:exact-obstruction}
+with $m=3$ gives arbitrarily far out strict blocks of size $3$ or $4$,
+contradicting the preceding sentence.  Hence $J_j(1)\le2$ eventually.
+\end{proof}
+
+A weaker hypothesis is enough: one may restrict (5.4) to pairs of higher
+events that occur together in a bounded cluster compatible with the
+second-order window; we refer to \cite{taskB} for the exact statement
+R(7).  A still more explicit sufficient Diophantine form is the following
+uniform bounded-window assertion.
+
+\begin{hypothesis}[Uniform higher near-collision, HNC]\label{hyp:HNC}
+The set of quadruples $(p,q,a,b)$ with $p,q$ primes, $2\le a<b$ and
+\[
+ |W(p,a)-W(q,b)|\le3\log\max\{W(p,a),W(q,b)\} \tag{5.5}
+\]
+is finite.
+\end{hypothesis}
+Under the classification of Proposition~\ref{prop:no-two-fresh}, a late
+strict triple or quadruple contains two higher events with distinct exponents
+whose weights differ by $<3\log W_{\max}$; hence HNC implies T3 and T4 by the
+same argument.  For fixed exponent pairs this is the shrinking-target
+statement: for the real solution $q^*_{a,b}(r)$ of
+$S_a(q)\log q=S_b(r)\log r$, it is equivalent to
+\[
+ \bigl\|q^*_{a,b}(r)\bigr\|>Cr^{-b(a-1)/a}
+ \qquad\text{eventually for all primes }r, \tag{5.6}
+\]
+with a constant $C>0$ depending on $(a,b)$; the exponent is
+$\theta_{a,b}=b(a-1)/a>1$.  The per-pair version of (5.5) is not by itself
+uniform in the exponents; the finite-statement HNC is the clean sufficient
+form.
+
+\begin{remark}
+The methods of \cite{note} and \cite{taskB} show that HNC is not accessible
+from abc (which on exact weights reduces to a tautology), from
+Baker--Matveev (whose bound $\exp(-O((\log W)^2))$ is far smaller than
+$\log W$), from Stewart--Pillai results on unweighted perfect powers, or from
+van der Corput discrepancy (which gives only $R^{1-\delta}$ errors, not
+absolute exclusion).  This is the precise Diophantine obstruction left by
+the present state of the problem.
+\end{remark}
+
+\section{The bounded-jump conjecture and the growing-$k$ theorem}\label{sec:conjecture}
+
+We now state the central conjecture in the notation of the introduction.
+
+\begin{conjecture}[Bounded fixed-level jumps at $\alpha=1$]\label{conj:bounded2}
+For every fixed $k\in\N^*$ there is $C_k<\infty$ such that
+\[
+ \omega\!\left(\frac{b_{j+1}}{b_j}\right)\le C_k
+\]
+for all sufficiently large $j$; equivalently
+$\limsup_jJ_j(k,1)<+\infty$.
+\end{conjecture}
+
+Before discussing the evidence, we record the unconditional growing-$k$
+result which shows that $C_k$ cannot be chosen uniformly in $k$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:growing-k}]
+For $m\ge2$ let $H_m=K_mK_m!$ be the clean-window width of Paper I,
+Section~1 and Lemma~5, containing $r\ge m$ primes
+$p_1<\cdots<p_r$ arbitrarily far out.  Paper I, Lemma~6 gives consecutive CA
+states
+\[
+ N_i=N_0p_1\cdots p_i\qquad(0\le i\le r).
+\]
+For two consecutive fresh primes $p<q=p+g$ with $g\le H_m$, the chord-slope
+ratio of the transformed states at $\alpha=1$ is
+\[
+ \frac{s_q(Np)}{s_p(N)}
+ =(1+1/p)^k\frac{(1+1/q)^k-1}{(1+1/p)^k-1}\frac{\log p}{\log q}
+ =1+\frac{k-g-g/\log p+O_k(1/p)}{p}+O\!\left(\frac1{p^2}\right).
+\]
+For $k\ge H_m+1$ and $p$ large this is $>1$ uniformly for every gap
+$g\le H_m$.  Hence all successive slopes of the block $N_0<\cdots<N_r$ are
+strictly increasing, every intermediate state $N_1,\dots,N_{r-1}$ lies
+strictly below the chord of its neighbours and is not a contact, and
+Theorem~\ref{thm:Q1Q2} (unique maximisers and divisibility) applies to the
+contact bracketing the block.  If $b_j\le N_0$ is the last contact before the
+block and $b_{j+1}$ the next contact, then $b_j\mid N_0\mid N_r\mid b_{j+1}$
+and all $r$ fresh primes divide $b_{j+1}/b_j$.  Thus
+$J_j(k)\ge r\ge m$ arbitrarily far out.
+\end{proof}
+
+If Conjecture~\ref{conj:bounded2} holds, then
+\[
+ \limsup_{j\to\infty}J_j(k,\alpha)
+ =\begin{cases}
+ +\infty,&0<\alpha<1\quad\text{(Paper I)},\\
+ <+\infty,&\alpha=1\quad\text{(conjecture)},
+ \end{cases}
+\]
+for every fixed $k\in\N^*$, and Theorem~\ref{thm:growing-k} shows that the
+conjectural bound $C_k$ must tend to $+\infty$ as $k\to\infty$.  This is the
+phase transition at $\alpha=1$: any positive concavity of $(\log n)^\alpha$
+produces unbounded jumps via Paper I's clean Maynard blocks, while at
+$\alpha=1$ the curvature gain vanishes and the exact finite criteria reduce
+unbounded jumps to rare simultaneous near-collisions of higher transition
+coordinates.  The conjecture asserts that these collisions remain bounded
+in multiplicity at every fixed level.
+
+\section{Certified numerical evidence}\label{sec:numerics}
+
+The numerical evidence is finite and does not replace a proof; we record it
+because it substantially supports Conjecture~\ref{conj:bounded2} at $k=1$.
+
+\begin{enumerate}[label=(\roman*)]
+\item Exhaustive enumeration of all events with $z_e\le10^9$ (50\,852\,490
+ events) leaves 536 candidate triples and 314 candidate quadruples allowed by
+ the localisation window; all fail the strict-subset test (3.7).  Hence there
+ are zero strict triples and zero strict quadruples in this range.  The
+ smallest relative violations are $4.26\cdot10^{-10}$ (triple) and
+ $1.70\cdot10^{-9}$ (quadruple).
+\item Using the complete list of all $7\,948\,785$ higher events with
+ $z\le10^{16}$, recomputing the exact weights and testing all candidate
+ triples and quadruples gives zero strict sets; the only candidate triple
+ $\{(3,3),(2,5),(5,2)\}$ fails the test.  The minimum gap between two
+ higher coordinates is $168.357742969869\ldots$ above $z=10^6$, and
+ $509.3158\ldots$ above $z=10^8$.
+\item A corrected higher-pair scan through $W\le10^{27}$ finds exactly ten
+ distinct-exponent higher pairs within $3\log W$, all with
+ $W\le7.88\cdot10^6$.  Consequently T3 and T4 hold for all events with
+ $W_{\max}\le10^{27}$: there is no strict triple or quadruple with all
+ weights at most $10^{27}$.
+\item The heuristics for fixed exponent pairs are consistent: the expected
+ number of close higher pairs per $\dd X$ is
+ $X^{1/a+1/b-2}(\log X)^{O(1)}$, which is integrable for all $2\le a<b$ (the
+ slowest $(2,3)$ gives $X^{-7/6}$); the expected counts for the critical
+ triples are finite and the tails above $10^{16}$ are negligible.
+\end{enumerate}
+
+These data are consistent with Conjecture~\ref{conj:bounded2} and in
+particular with $J_j(1)\le2$ eventually.  They are not a proof of the
+infinite statement: the exceptional set allowed by
+Theorem~\ref{thm:main-bound} could in principle contain an infinite sparse
+sequence.
+
+\begin{thebibliography}{9}
+\bibitem{PaperI} L.~Milhiet, \emph{Unbounded prime-factor jumps in fixed-level
+colossally abundant contact sets}, hexagon:2612.07269v1, 2026.
+\url{https://hexagonmath.org/2612.07269v1}.
+
+\bibitem{AlaogluErdos} L.~Alaoglu and P.~Erd\H{o}s, \emph{On highly composite
+and similar numbers}, Trans. Amer. Math. Soc. \textbf{56} (1944), 448--469.
+
+\bibitem{Maynard} J.~Maynard, \emph{Dense clusters of primes in subsets},
+Compos. Math. \textbf{152} (2016), 1517--1554.
+
+\bibitem{Musin} O.~R.~Musin, \emph{Higher-order colossally abundant numbers},
+arXiv:2609.33794, 2026.
+
+\bibitem{Polymath} D.~H.~J.~Polymath, \emph{Variants of the Selberg sieve,
+and bounded intervals containing many primes}, Res. Math. Sci. \textbf{1}
+(2014), Art.~12.
+
+\bibitem{note} L.~Milhiet, \emph{How large can a contact jump be at
+$\alpha=1$?}, research note (working draft), 2026.
+
+\bibitem{taskB} L.~Milhiet, \emph{Referee verification and fixed-level attack
+report}, companion document to the preceding note, 2026.
+\end{thebibliography}
+
+\appendix
+
+\section{Proof of the exact-weight short-interval bound}\label{app:determinant}
+
+This appendix records the determinant proof of Theorem~\ref{thm:short-weights}
+for completeness.  We follow the argument verified in \cite{note}, Section~6
+and Section~13.
+
+\subsection*{Range decomposition}
+For a fixed exponent $a$, writing $W(q,a)=S_a(q)\log q$, the mean value
+theorem gives successive differences
+\[
+ W(q+1,a)-W(q,a)\gg_a T^{1-1/a}L^{1/a}
+ \qquad\bigl(q\asymp_a(T/L)^{1/a}\bigr).
+\]
+For $a\le2/\delta+2$ there are finitely many such $a$; each contributes
+$O_\delta(1)+O_\delta(H/(T^{1-1/a}L^{1/a}))$, and the largest term is
+$H/(T^{1/2}L^{1/2})=H/\sqrt{T\log T}$ (at $a=2$).  For
+$a>2/\delta+2$, expanding $(q+1)^i-q^i$ termwise gives
+$W(q+1,a)-W(q,a)\ge T/q$; since $q^a\le2T/\log2$, this exceeds $H$ for
+large $T$, so there is at most one base for each such exponent.  The range
+$2/\delta+2<a<\sqrt L$ contributes $O_\delta(\sqrt L)$.  For the dyadic
+ranges $A\le a<2A$ with $A\ge\sqrt L$, put $B=L/A$; for $B<B_0$ there are
+$O(1)$ bases.  It remains to show that each range with $B\ge B_0$ contributes
+$O(B\log(2+A/B))$; summing over $A=2^i\sqrt L$ gives
+$O(\sqrt L\log(2+L))=O(\sqrt L\log L)$, and the stronger
+$\sqrt L$ bound uses the binomial determinant described below.
+
+\subsection*{The analytic curve and the sample error}
+Put $x=a/A$, $u=(\log q)/B$.  Since
+\[
+ W(q,a)=\frac{(e^{aBu}-1)Bu}{1-e^{-Bu}},
+\]
+solving $W=T=e^L$ for $x$ gives
+\[
+ \psi(u)=\frac{L-\log(Bu)+\log(1-e^{-Bu}+Bu\,e^{-L})}{Lu}.
+\]
+For $W\in[T,T+H]$ with $0\le H\le T^{1-\delta}$ one obtains
+\[
+ |x-\psi(u)|\le C_\delta\frac{H}{T L}\le e^{-\delta L/2},
+ \qquad q=e^{Bu}. \tag{A.1}
+\]
+On a fixed complex neighbourhood of $[1/3,2]$ in $\Re u>1/4$ the principal
+logarithms are analytic for $B_0$ large, and
+$\psi(u)=1/u+O(\log L/L)$, $\psi'(u)=-1/u^2+O(\log L/L)$.  Hence on small
+disks $|u-u_0|\le R$ with real centre in $[1/3,2]$,
+\[
+ c|u-v|\le|\psi(u)-\psi(v)|\le C|u-v|,\qquad |\psi(u)|\le C. \tag{A.2}
+\]
+Distinct samples in such a disk have distinct exponents: if two samples had
+the same integer exponent $a$, then (A.1) would give
+$|u-u'|\le Ce^{-\delta L/2}$, whereas distinct integer bases $q,q'$ with
+$q\le e^{2B}$ give $|u-u'|\ge1/(Be^{2B})$, and
+$2B\le2\sqrt{L/\log L}=o(L)$.  Thus distinct samples have distinct $a$'s,
+hence $|x-x'|\ge1/A$, and (A.2) gives $|u-u'|\ge c/(2A)$.
+
+\subsection*{Determinant lower and upper bounds}
+Take $0<h<R/8$ fixed, put
+\[
+ m=\lfloor\gamma B\rfloor,\qquad
+ n=\lceil\log(2+A/B)\rceil,\qquad d=mn.
+\]
+Consider the $d$ monomials $x^iq^j$ with $0\le i<m$, $0\le j<n$, restricted
+to the samples in $|u-u_0|\le h$.  If a determinant of order $d$ is nonzero,
+then after multiplying columns $(i,j)$ by $A^i$ it is an integer; hence its
+absolute value is at least
+\[
+ \exp\!\left(-C_2n m^2\log(2+A/m)\right)\ge\exp(-C_2'd^2), \tag{A.3}
+\]
+where the improvement over $A^{-nm(m-1)/2}$ uses the triangular change of
+basis $(a/A)^i$ in terms of $\binom{a}{i}$ with diagonal $i!/A^i$, and
+$i!\ge(i/e)^i$.  On the other hand, expanding $\psi(u)^ie^{jBu}$ in powers
+of $(u-u_0)/R$ and using (A.2), a Taylor bound gives for any fixed $b=\log(R/h)$
+\[
+ |\det|\le(d+1)^d d!\,3^d\exp\!\left(C_1d^2-\frac{b}{2}d(d-1)\right). \tag{A.4}
+\]
+Choosing $b$ larger than $2C_1+2C_2'$ makes (A.4) smaller than (A.3) for
+large $d$, a contradiction.  Hence all $d\times d$ minors vanish; if there
+are at least $d$ samples in the disk, there exists a nonzero polynomial
+\[
+ P(x,y)=\sum_{j=0}^{n-1}P_j(x)y^j,\qquad \deg P_j<m, \tag{A.5}
+\]
+vanishing at all the pairs $(a/A,q)$, normalised so that its largest monomial
+coefficient has modulus $1$.
+
+\subsection*{Complex-logarithm recovery and interpolation contradiction}
+Let $G(u)=P(\psi(u),e^{Bu})$.  The preceding bounds give
+\[
+ \max_{|u-u_0|\le R}|G(u)|\le e^{C_3d},\qquad
+ |G(u_i)|\le e^{-\delta L/3} \tag{A.6}
+\]
+at all samples $u_i$.  On the other hand, for every $\theta$ the $m$
+arguments
+\[
+ u_l=u_0+\frac{i(\theta+2\pi l)}{B}\qquad(0\le l<m)
+\]
+satisfy $|u_l-u_0|\le R/8$ and $e^{Bu_l}=e^{Bu_0}e^{i\theta}$; by (A.2)
+the nodes $x_l=\psi(u_l)$ are separated by $\gg1/B$.  Lagrange interpolation
+of $P(x,e^{Bu_0}e^{i\theta})$ in $x$ bounds its coefficients by $M e^{C_5m}$,
+where $M=\max_{|u-u_0|\le R/4}|G(u)|$.  Since this holds for every $\theta$
+on the circle $|y|=e^{Bu_0}>1$, Cauchy's coefficient bound in $y$ and the
+normalisation of $P$ give
+\[
+ \max_{|u-u_0|\le R/4}|G(u)|\ge e^{-C_4d}. \tag{A.7}
+\]
+If there were $s=\lceil Kd\rceil$ samples in the small disk, interpolation of
+$G$ at these $s$ points would give, for $|u-u_0|\le R/4$,
+\[
+ |G(u)|\le s e^{-\delta L/3}(C_6A)^{s-1}\le e^{-\delta L/4},
+\]
+using the separation $\gg1/A$ and $d\log A=o(L)$.  The contour remainder on
+$|v-u_0|=R$ is bounded by
+\[
+ \frac43e^{C_3d}\left(\frac{R/4+h}{R-h}\right)^s
+ \le \frac43e^{C_3d}\left(\frac37\right)^s,
+\]
+which for a sufficiently large absolute $K$ contradicts (A.7).  Hence there
+are $O(d)$ samples per disk; finitely many disks cover $[1/3,2]$, giving
+$O(B\log(2+A/B))$ samples per dyadic range, and summing yields $O(\sqrt L)$.
+Finally the coordinate conversion is the same as in
+Lemma~\ref{lem:weight-identity} and the derivative $t'(z)\sim\log z$.
+This completes the proof of Theorem~\ref{thm:short-weights}.
+
+\section{Verification status and remarks}\label{app:verification}
+
+The results of Sections~\ref{sec:contact-structure}--\ref{sec:k1} have a
+mixed status which is recorded explicitly.
+\begin{itemize}
+\item The proofs of Theorem~\ref{thm:Q1Q2}, Lemma~\ref{lem:cut},
+ Theorem~\ref{thm:exact-obstruction}, Lemma~\ref{lem:weight-identity} and
+ Lemma~\ref{lem:localization} are elementary and self-contained.
+\item The determinant argument of Appendix~\ref{app:determinant} and the
+ fixed-tuple counting lemma behind (4.6) were obtained in the research
+ note \cite{note} and subjected to an automated line-by-line audit
+ \cite{taskB}; the audit found one logical gap in the normalisation step of
+ the auxiliary linear-independence argument (Section~11 of \cite{note}), which
+ is repaired by applying the branch-point induction directly to the normalised
+ functions $e^{-v/a}y_a(ve^v)$.  The corrected argument is the one recorded
+ in Appendix~\ref{app:determinant}.  These proof checks are not a substitute
+ for independent peer review.
+\item The numerical statements of Section~\ref{sec:numerics} are finite
+certificates obtained with exact rational arithmetic and high-precision
+bracketting; they do not prove any infinite assertion.
+\item The second-order window of Lemma~\ref{lem:second-order} and the
+ structural reduction of Proposition~\ref{prop:no-two-fresh} are proved in
+ \cite{taskB}; the present note only records the statements and reductions.
+\end{itemize}
+
+\paragraph{AI assistance and provenance.}
+Generative AI tools produced parts of the mathematical strategy, derivations
+and manuscript text of this companion note; the author selected the research
+direction and directed the investigation.  The note has not undergone
+independent mathematical peer review.  The open conjecture in
+Section~\ref{sec:conjecture} is explicitly conjectural; the unconditional
+statements are separated from it throughout.
+
+\end{document}

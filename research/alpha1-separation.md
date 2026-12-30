@@ -1,0 +1,1089 @@
+# Anchored and weighted separation at $\alpha=1$
+
+## Active mathematical research document — through Checkpoint 85
+
+**Purpose.** This is the authoritative living mathematical research document, initialized by a dependency-ordered compaction of Louis Milhiet's working note *Anchored and weighted separation at $\alpha=1$* through Checkpoint 84 (source §§1–86). Checkpoint 85 is appended in local §7. Continue by appending new checkpoints here. Inherited results are authoritative as working statements and scope records, with source references and selected proof sketches, not complete proofs. Append complete new mathematical arguments in full. The full source note is not included in this pack; historical records are outside the active research environment. Earlier theorem, equation and section numbers are retained as provenance labels; preserve their meaning. The LaTeX source of Paper I.5 is included as [paper1_5_alpha1.tex](paper1_5_alpha1.tex).
+
+**Status.** The unconditional fixed-level bounded-jump conjecture, anchored separation, and the Weighted Separation Conjecture (WSC) remain open. No genuine prime-event counterexample is known. All asymptotic arguments in the source are working mathematics pending independent review unless a narrower external theorem or scoped formal core is explicitly identified. Finite computations are consistency checks, not asymptotic evidence. All theorem and equation numbers below are the **source's** numbers unless marked otherwise.
+
+**Evidence labels.** *Written* means a proof is displayed in the source; *conditional* means the hypothesis is a hypothetical failure configuration, not an established prime family; *member-reported* means a swarm report rather than a coordinator-independent proof; *barrier* means a model or budget calculation limiting a method, not a counterexample to WSC. Except where uniformity is displayed, implied constants may depend on the fixed labels and structural parameters; no uniformity in growing labels is implied. The companion [failed-approach ledger](alpha1-separation-failed-approaches.md) records closed routes and corrections.
+
+
+### Bottom line (read first)
+
+- **Checkpoint 85.** §7.1 gives a two-way recurrence criterion for diffuse failure with prescribed offsets in the sublinear comparable case. §7.2 proves a common-translate estimate in every compact critical band. §7.3 gives arithmetic bounds uniform in support size. See §7.4 for the handoff. The following bullets record the incoming Checkpoint 84 state.
+
+- The unconditional fixed-level bounded-jump conjecture, anchored separation and WSC remain open; no genuine prime counterexample is known.
+- The shortest currently identified unconditional route is a prime-specific estimate for independent occupancy: either the two counts in (329), or finite independent local counts plus the summable-tail condition (296) for $D_0$ and exclusion of the light cardinality obstruction (305).
+- The newest arithmetic (§4.5) sharpens coefficient and prime-power budgets but stops at coefficient height, actual-prime supply and growing-dimensional occupancy.
+- §5.5 lists the exact remaining gaps; §5.7 lists the prioritized targets.
+
+### Conventions and symbol table
+
+**Numbering for new checkpoints.** Append Checkpoint 86 as local §8, then increment local section numbers for subsequent checkpoints. Continue the shared numbered-result sequence (theorems, lemmas, propositions and corollaries) at 135 and numbered equations at (353), incrementing without reuse. Mark new results and equations by their checkpoint heading; use `src §` for historical source sections and ordinary § for local sections. Retain all inherited labels unchanged.
+
+**Reserved global assertions.** Six propositions are written in sans-serif and are never local variables:
+$\mathsf F$ = WSC fails / a witness exists;
+$\mathsf G$ = a witness satisfying (31);
+$\mathsf H$ = a witness with $\operatorname{diam}W\le Rw_*$ for fixed $R$;
+$\mathsf P$ = the common-prime sequence conclusion of Theorem 19;
+$\mathsf A$ = the one-height estimate (56);
+$\mathsf B$ = exclusion of $\mathsf P$.
+The dependency arrows are $\mathsf H\Rightarrow\mathsf G\Rightarrow\mathsf F$, $\mathsf F\land\neg\mathsf G\Rightarrow\mathsf P$; under $\mathsf B$, failure is equivalent to $\mathsf G$; the missing implication is $\mathsf A\land\mathsf B\Rightarrow\neg\mathsf G$.
+
+**Disambiguated source overloads used below.**
+- A contact block or jump is $\mathcal F$; its span and log-mass are $s_{\mathcal F}=\operatorname{diam}W(\mathcal F)$ and $D_{\mathcal F}=\sum_{e\in\mathcal F}w_e$. (The failure assertion is $\mathsf F$; a saddle rate is $F_{\mathrm s}$.)
+- $D_E=\sum_{e\in E}w_e$; the comparable counting function is $D(t)$; the geometric correction is $D(q,b)=1-q^{-b}$, also $D_i=1-1/N_i$ in §4.5; $D_m^{\mathrm{rad}}=m/\operatorname{rad}(m)$.
+- $L=\log p$ and $L_i=\log q_i$ are base logarithms; $L(R),L_2,L_{2,0}$ are normalized-mass limsups.
+- $H$ is a rational logarithmic height (or a local scale parameter in (316)); $M(R),M_2,M_{2,0}$ are local-count limsups; the remainder $M=|\rho|\log q$ of §4.1 is written $\mu$.
+- $P_\perp(R)$ is the antichain limsup. A set of primes is $\mathcal P$; the largest prime divisor of $m$ is $p_{\max}(m)$; in threshold formulas $\varpi=\log X$ (and in Lemma 124/Corollary 127 $\varpi=H+\log X$).
+- $\Gamma_i=\log(\ell_i/(1-q_i^{-1}))$ in (306); $\gamma_r$ is the threshold exponent (251)/(259).
+- $N_e=p^a$, $N_i=q_i^{ia}$, while $N(T;I)$ in §2.4 is a count.
+
+Letters other than the six sans-serif assertions are local to their subsection. In particular: $A$ is the band parameter in §3.3/§4.2, the anchored sum $A=S(p,a)$ in §4.1, and the matrix $\mathcal A$ in Corollary 127; $B$ is a local cutoff, count or matrix; $F$ is a finite label set or a local function (the saddle rate is $F_{\mathrm s}$); $G$ is the threshold in (312); $H$ is a height or scale; $P$ is a real polynomial in §2.2.
+
+---
+
+## 1. Objects, conjectures, and limit conventions
+
+### 1.1 Prime events and exact weights
+
+All logarithms are natural. For real $x>1$ and integer $n\ge1$,
+$$
+S(x,n)=\sum_{j=1}^n x^j,\qquad W(x,n)=S(x,n)\log x .
+$$
+A **prime event** is $e=(p,a)$ with $p$ prime and $a\ge1$ integral. Write
+$$
+w_e=\log p,\qquad S_e=S(p,a),\qquad W_e=W(p,a),\qquad N_e=p^a .
+$$
+Call $e$ **fresh** if $a=1$ and **higher** if $a\ge2$. Unless otherwise stated, $a,R$ and all other structural parameters are fixed before any height limit; $p$ or the center height tends to infinity afterward.
+
+The standard one-height window is
+$$
+\mathcal W_X=\{e:\ |W_e-e^X|\le X^3\},
+$$
+usually restricted to higher prime events. At a hit, with $\ell=\log q$ and $b$ the exponent,
+$$
+b\ell=X-\log\ell-C(q,b)+O(X^3e^{-X}),\qquad
+C(q,b)=\log(1-q^{-b})-\log(1-q^{-1}), \tag{252}
+$$
+where $\log2\le\ell\le X/2+O(1)$ and $0\le C(q,b)\le\log2$. Integer spacing gives, at sufficiently large $X$, at most one event for each exponent and at most one for each prime in such a window. Thus all bases and exponents may move with $X$; no common-anchor assumption is implicit.
+
+For a center $e=(p,a)$, $T=W_e=e^X$, and a neighbor $i=(q_i,b_i)$ with $W_i=T+\eta_i$, the exact coordinate used in src §82 is
+$$
+X=b_i\ell_i+\Gamma_i+\log(1-q_i^{-b_i})-\log(1+\eta_i/T),\qquad
+\Gamma_i=\log\frac{\ell_i}{1-q_i^{-1}}. \tag{306}
+$$
+In the window the last two terms are $O(X^3e^{-X})$, but $\Gamma_i$ cannot be discarded: for light bases $\ell_i=o(w_e)$ there is no general $|\eta_i|=O_R(\ell_i)$. For fixed-radius counting, retain the original $|\eta_i|\le Rw_e$ hypothesis; the looser $X^3$ window is only an eventual comparison, not a replacement for that counting scale. This is a recurring precision obstruction.
+
+Useful exact factorizations are
+$$
+N=q^b,\qquad D(q,b)=1-\frac1N,\qquad
+S(q,b)=\frac{q(N-1)}{q-1},\qquad
+W(q,b)=(N-1)\frac{q}{q-1}\log q . \tag{265}
+$$
+The correction $D(q,b)$ is distinct from the counting function $D(t)$ below.
+
+### 1.2 WSC, anchored separation, and CA jumps
+
+For a finite set $E$ of prime events with distinct bases put
+$$
+D_E=\sum_{e\in E}w_e,\qquad \operatorname{diam}W(E)=\max_EW_e-\min_EW_e .
+$$
+**WSC** asserts that $\operatorname{diam}W(E)/D_E\to\infty$ jointly as the number of distinct prime bases and $\min_EW_e$ tend to infinity. A **witness** to failure $\mathsf F$ is a sequence of such sets with $|E|\to\infty$, $\min_EW_e\to\infty$, and $\operatorname{diam}W(E)\le C D_E$ for one fixed finite $C$. Localized witnesses have distinct bases and at most one event per exponent.
+
+**Anchored separation** asks, for fixed $a,R$, for a bound depending only on $a,R$ on the number of prime $q$ and exponents $b$ satisfying
+$$
+|S(q,b)\log q-S(p,a)\log p|\le R\log p . \tag{1}
+$$
+It is one part of WSC; no unconditional bound is claimed.
+
+For the colossally abundant (CA) contact problem, let $Q(k)$ mean $\limsup_jJ_j(k,1)=+\infty$ at a fixed positive integer level $k$. The bounded-jump conjecture is the assertion that this limsup is finite for every fixed $k$. The source's Theorem 23 (src §26) proves the transfer
+$$
+\exists\,k\ge1\ \text{with }Q(k)\quad\Longleftrightarrow\quad F .
+$$
+More precisely, a late jump at level $k$ gives a consecutive block $\mathcal F$ of distinct prime events with $\operatorname{diam}W(\mathcal F)<k\sum_{e\in\mathcal F}w_e$; conversely, a witness with span at most $CD_E$ gives $Q(k)$ for every integer $k\ge2C+1$, and if $\max_Ew_e=o(D_E)$, every integer $k>C$ suffices. The two directions have different level constants; thinning need not preserve a prescribed level.
+
+For an event define
+$$
+d_e=w_e,\qquad u_e=\log(1+1/S_e),\qquad t_e=\frac{d_e}{u_e},
+$$
+and for a finite $I$,
+$$
+D_I=\sum_{i\in I}d_i,\quad U_I=\sum_{i\in I}u_i,\quad A_I=e^{kU_I},\quad
+\ell_I=\frac{kD_I}{A_I-1},\quad r_I=\frac{kD_I}{1-A_I^{-1}} .
+$$
+These are the exact contact-cut coordinates; $W_e<t_e<W_e+d_e/2$ at late heights. For nonempty $I$ write $f_k(I)=(A_I-1)/D_I$, so that $\ell_I=k/f_k(I)$.
+
+### 1.3 Normalized remainders and local counting functions
+
+For $p>q$ in a window with $T=\min W$ and $X=\log T$, define
+$$
+\mathcal R(p,q)=X\left\|\frac{S(q,b)}{S(p,a)}\right\|,\qquad
+\|z\|=\min_{n\in\mathbb Z}|z-n| .
+$$
+Condition (31) on a family is $\min_{p>q}\mathcal R(p,q)\to\infty$, with the minimum over all pairs in the extracted family. It controls cardinality, not automatically total logarithmic mass.
+
+For positive rational $r=u/v$ in lowest terms, its logarithmic height is
+$$
+h(r)=\log\max(|u|,|v|).
+$$
+For geometric sums write
+$$
+h_{ij}=\log\frac{\max(S_i,S_j)}{\gcd(S_i,S_j)} ,
+$$
+the logarithmic height of $S_j/S_i$. Small $h_{ij}$ means a very large common divisor, not a small real ratio.
+
+Fix $R$ before taking height limsups. For a center $e$,
+$$
+B_R(e)=\{f:\ w_f\le w_e,\ |W_f-W_e|\le Rw_e\},
+$$
+$$
+M(R)=\limsup_{W_e\to\infty}|B_R(e)|,\qquad
+L(R)=\limsup_{W_e\to\infty}\sum_{f\in B_R(e)}\frac{w_f}{w_e},
+$$
+$$
+P_\perp(R)=\limsup_{W_e\to\infty}\max_I\sum_{f\in I}\frac{w_f}{w_e},
+$$
+where $I\subset B_R(e)$ consists of higher events whose exponents form a divisibility antichain; $I$ may omit $e$. The subscript $2$ in $M_2,L_2$ restricts to higher events. Fresh neighbors cost $O(1+R/\log(2+R))$ in fixed-radius count and normalized mass. All limsups are over every center above an increasing height cutoff.
+
+Define the comparable higher count
+$$
+D(t)=\limsup_{W_e\to\infty}
+\#\{f\in B_t(e):a_f\ge2,\ w_e/2<w_f\le w_e\}. \tag{294}
+$$
+At high fixed radii the corresponding exponents lie between $a_e$ and $(2+o(1))a_e$. For the independent version, put an edge between two higher events in the current window if either orientation of their sum ratio is within $e^{-X/2}$ of a positive rational of height at most $X^{1/4}$ (the constant $C=1$ case). **Independence** means no edge inside the subset. Recompute this graph after every recentering. Let $D_0(t)$ be the maximum independent comparable count, and define $L_{2,0}(R),M_{2,0}(R)$ by maximizing normalized mass and count over independent higher subsets, again taking the height limsup first.
+
+---
+
+## 2. Dependency spine: reductions, not solutions
+
+### 2.1 Failure normalization and the two branches
+
+The following are written reductions in src §§9–14 and src §79; they do not exhibit a prime witness.
+
+* **Ramsey extraction (Lemma 11).** From windows whose cardinalities tend to infinity one can extract subfamilies, still of unbounded cardinality, satisfying (31). No assertion about their total logarithmic weight is implicit.
+* **Dominant largest logarithm (Theorem 12).** If arbitrarily large prime-event sets have $\operatorname{diam}W\le C\max\log p$ for fixed $C$, then such sets also exist satisfying (31), possibly with another fixed $C$. This includes fixed-exponent anchored failure, but the new anchors may have growing exponents.
+* **Fixed cutoff equivalence (Theorem 13).** For each fixed finite $\beta>0$, WSC fails iff there are sets of distinct prime events with cardinality and minimum weight $T\to\infty$ and a fixed finite $C_\beta$ such that
+$$
+\operatorname{diam}W\le C_\beta\sum_p\log p,\qquad
+\min_{p>q}(\log T)\left\|\frac{S(q,b)}{S(p,a)}\right\|>\beta 
+\tag{34}
+$$
+for **all** pairs. The reverse implication may change the span constant. The constant $C_\beta$ may depend on $\beta$; one cannot diagonalize $\beta\to\infty$ to obtain (31).
+* **Level-specific return (Theorem 10).** If one anchor in each window has unboundedly many smaller prime bases with $\mathcal R(p,q)\le \beta$ for fixed $\beta$, then there is a fixed integer $d$, $|d-1|\le \beta$, and unboundedly large sets of distinct primes $q$ with positive exponents $v$ such that
+$$
+(S(q,v)+d)\log q=L+o(1),\qquad L=\log p\to\infty . \tag{28}
+$$
+This implies $Q(|2d-1|)$; in particular $\beta<1$ implies $Q(1)$. It is an implication from a premise, not existence of the configuration.
+
+Let $\mathsf G$ denote a witness satisfying (31), $\mathsf H$ a witness with $\operatorname{diam}W\le Rw_*$ for fixed $R$ and $w_*=\max_Ew_e$, and $\mathsf P$ the common-prime sequence in Theorem 19 below. The dependency arrows are
+$$
+\mathsf H\Longrightarrow\mathsf G\Longrightarrow\mathsf F,\qquad \mathsf F\land\neg\mathsf G\Longrightarrow\mathsf P,
+$$
+so $\mathsf F\Rightarrow\mathsf G\lor\mathsf P$. If $\mathsf B$ denotes exclusion of $\mathsf P$, then under $\mathsf B$ failure is equivalent to $\mathsf G$. The one-height estimate $\mathsf A$ in (56) below improves a jump rate, but the required implication $\mathsf A\land\mathsf B\Rightarrow\neg\mathsf G$ is **not proved**. A count comparison alone cannot supply it.
+
+### 2.2 Conditional common-anchor structure
+
+**Theorem 19 (src §20; conditional).** Suppose WSC fails but no WSC failure sequence anywhere satisfies (31). Then there exist one sequence of prime anchors $(p,a)$, an infinite $\mathcal M\subset\mathbb N$ containing $1$, and real marks $s_d$ for $d\in\mathcal M$ such that:
+
+1. $a\to\infty$ and $\log p/\log a\to\infty$;
+2. for every fixed $d\in\mathcal M$, eventually along that same sequence there is a prime $q_d$ with exponent $da$, $q_1=p$, and
+   $$
+   \frac{W(q_d,da)-W(p,a)}{\log p}\longrightarrow s_d; \tag{53}
+   $$
+3. for every finite $R$, only finitely many $d$ have $|s_d|\le R$, yet for every $d\in\mathcal M$,
+   $$
+   \sum_{\substack{u\ge2\\du\in\mathcal M}}\frac1u=\infty; \tag{54}
+   $$
+4. for fixed $d\ge2$, define $Z_d,Y_d>1$ by
+   $$Z_d^{da}\log Z_d=p^a\log p,\qquad S(Y_d,da)\log Y_d=W(p,a).$$
+   Then, pointwise for each fixed $d$ along the same anchor sequence,
+   $$
+   \lfloor Z_d\rfloor=q_d\ \text{eventually},\qquad da\{Z_d\}\to1,\qquad
+   \frac{daS(p,a)}{Y_d}(q_d-Y_d)\to s_d . \tag{55}
+   $$
+
+There is no uniform error for growing $d$, and Theorem 19 does not prove that such a sequence exists. Under the same exceptional premise, Theorem 48 (src §46) strengthens the selection: for every finite $F\subset\mathcal M$ containing $1$ and every $\eta>0$,
+$$
+\sum_{\substack{u\ge2,\ uF\subset\mathcal M\\
+\max_{f\in F}|u(s_{uf}-s_u)-s_f|<\eta}}\frac1u=\infty . \tag{140}
+$$
+This supplies repeated marked grids and, by further selection, incomparable paths; (54) alone does not supply diamonds.
+
+**Reverse returns and eventual divisors (Theorem 86/Corollary 87, src §71; conditional on the same diffuse premise).** The selection can be extended to a rational label set $\mathcal R_0\subset\mathbb Q_{>0}$ containing $1$, with locally finite marks. For every finite $F\subset\mathcal R_0$ containing $1$ and every $\eta>0$, define
+$$
+\begin{aligned}
+U^+&=\{u\ge2:uF\subset\mathcal R_0,\ \max_{f\in F}|u(s_{uf}-s_u)-s_f|<\eta\},\\
+U^-&=\{u\ge2:F/u\subset\mathcal R_0,\ \max_{f\in F}|(s_{f/u}-s_{1/u})/u-s_f|<\eta\}.
+\end{aligned} \tag{247}
+$$
+Then $\sum_{u\in U^+}1/u=\infty$ and $\#U^-=\infty$. Simultaneously one can require $V^-=\{u\ge2:1/u\in\mathcal R_0\}$ to satisfy
+$$
+\sum_{u\in V^-}u^{-\varepsilon}<\infty\qquad(\varepsilon>0), \tag{248}
+$$
+and to meet each set in any prescribed countable list of finite-reciprocal-sum sets only finitely often. Corollary 87 then gives, for arbitrarily large fixed $k$, $k$ distinct fixed primes whose product divides all sufficiently late anchor exponents. No rate for the least common denominator relative to the anchor height follows.
+
+For Branch B, put $S_i=S(q_i,ia)$, $N_i=q_i^{ia}$, $L=\log p$, $X=\log W(p,a)\sim aL$, and
+$$
+R_i=\frac{iS_1}{S_i},\qquad V_i=\frac{q_i^i}{p},\qquad
+t=\frac1{a\log p},\qquad z=\frac1a . \tag{149}
+$$
+For $u>1$ and finite $1\in F\subset\mathbb N$ with $uF$ in the label set, the reanchored tuple used in the polynomial tests is
+$$
+\mathcal T(u,F)=\left(
+\frac1{ua\log q_u},\ \frac1{ua},\
+\left(\frac{fS_u}{S_{uf}},\ \frac{q_{uf}^{\,f}}{q_u}\right)_{f\in F\setminus\{1\}}
+\right). \tag{150}
+$$
+Theorem 62 (src §53) says that, on one subsequence of any sequence with the growth and common-target conditions of Theorem 19 (without needing its diffuse origin), there is $J\subseteq\mathcal M\setminus\{1\}$ with $|J|\le1$ such that:
+
+* for every finite $I\subseteq\mathcal M\setminus(\{1\}\cup J)$ and every nonzero real polynomial $P$, eventually
+  $$\left|P\bigl(z,(R_i,V_i)_{i\in I}\bigr)\right|\ge X^{-N};$$
+* for every $d\in\mathcal M$, $d>1$, every finite $F$ containing $1$ with $dF\subseteq\mathcal M\setminus J$, and every nonzero real polynomial $Q$, eventually
+  $$|Q(\mathcal T(d,F))|\ge X^{-N'}.$$
+
+The exponents and onset depend on the pattern and polynomial and need not be uniform; all fixed real coefficients are allowed on the same subsequence. After deleting at most one label,
+$$
+\sum_{\substack{u\ge2\\du\in J}}\frac1u\le\frac12,\qquad
+\sum_{\substack{u\ge2\\du\in\mathcal M\setminus J}}\frac1u=\infty . \tag{177}
+$$
+Thus the complementary reciprocal mass remains divergent. Fixed-polynomial exclusions do not bound it.
+
+### 2.3 Local criteria and their exact hypotheses
+
+**Theorem 100 (src §79.3).** $\mathsf H$ is equivalent to $M(R)=\infty$ for some fixed $R$. If $M(R)<\infty$ at every fixed radius, then
+$$
+\mathsf F\iff\limsup_{R\to\infty}\frac{L(R)}R>0,\qquad
+\mathsf G\iff\limsup_{R\to\infty}\frac{P_\perp(R)}R>0 . \tag{284}
+$$
+Both limsups may be replaced by liminfs. In the forward directions the relevant quantity is at least $R/C$ at every fixed radius for the original witness constant $C$. A member audit reports the compact reformulation
+$$
+\mathrm{WSC}\iff\bigl(M(R)<\infty\ \forall R\bigr)\ \text{and}\ L(R)=o(R), \tag{288}
+$$
+with the analogue for $\neg\mathsf G$ using $P_\perp$; this is a source audit, not an independent external certification.
+
+**Theorem 101 (src §79.3; written) and its higher-only strengthening (src §80.2; member-reported).** Under failure $\mathsf F$ with constant $C$ and finite $M(R)$ at every fixed $R$, for all sufficiently large $R$,
+$$
+P_\perp(R)\,[1+\log\log(e+M(R)/R)]\gg_C R . \tag{285}
+$$
+The reported higher-only form replaces $M(R)$ by $M_2(R)$ in (290). Consequently, a cofinal sequence $R_j\to\infty$ with
+$$
+P_\perp(R_j)\,[1+\log\log(e+M_2(R_j)/R_j)]=o(R_j) \tag{293}
+$$
+is sufficient for WSC, with infinite local multiplicity handled separately. Abstract prefix trees show that the double-logarithmic loss is order-sharp for arbitrary exponent posets; this is not a prime-weight realization. Lemma 105 (src §81.2) gives the alternative abstract comparison $\Lambda\ll(1+\sigma)\Pi$, where $\sigma$ is the maximum reciprocal mass of generators of cover ratios; it may replace the double-logarithmic factor in (293), but supplies no prime-specific bound.
+
+**Theorem 104 (src §81.1).** Assume $M(R)<\infty$ for each fixed $R$. For each $R>0$,
+$$
+L_2(R)\le\sum_{j\ge0}2^{-j}D(2^{j+2}R). \tag{295}
+$$
+Under that finite-local-count assumption, either equivalent condition
+$$
+\sum_{j\ge0}2^{-j}D(2^j)<\infty
+\quad\Longleftrightarrow\quad
+\int_1^\infty\frac{D(t)}{t^2}\,dt<\infty \tag{296}
+$$
+suffices for WSC. Thus $D(t)\ll t^{1-\delta}$, or even $D(t)\ll t/(\log t)^{1+\delta}$ for some fixed $\delta>0$, suffices. Failure forces, for every $\varepsilon>0$,
+$$
+\limsup_{t\to\infty}\frac{D(t)\log t\,(\log\log t)^{1+\varepsilon}}t=\infty .
+$$
+This does not force positive upper density, and sublinearity alone is insufficient. The finite-local-count hypothesis cannot be dropped from the recentering proof.
+
+**Corollary 109 (src §81.5).** The unrestricted quantities $D,L_2,M_2$ lie between their independent versions and six times those versions. In particular,
+$$
+\mathrm{WSC}\iff
+\Bigl(M_{2,0}(R)<\infty\ \forall\text{ fixed }R\Bigr)
+\quad\text{and}\quad
+\liminf_{R\to\infty}\frac{L_{2,0}(R)}R=0 . \tag{304}
+$$
+Under (296) with $D_0$ in place of $D$, the only remaining obstruction is (305): there exist fixed $R$, centers tending to infinite height, and independent higher subsets $I$ in the balls with
+$$
+|I|\to\infty,\qquad \max_{f\in I}\frac{w_f}{w_e}\to0 . \tag{305}
+$$
+One may simultaneously require $\sum_{f\in I}w_f/w_e\to0$, $\min_{f\in I}q_f\to\infty$, and $\min_{f\in I}a_f/a_e\to\infty$. A mass bound tending to zero cannot exclude this cardinality obstruction. Jointly sufficient alternatives are: (i) for each fixed $R$, some $\eta_R>0$ and $B_R<\infty$ bound, in every sufficiently high ball, the number of independent higher neighbors of weight $\le\eta_Rw_e$; and (ii) (296) for $D_0$. No rate in $R$ is required for (i), but a rate is required for (ii).
+
+### 2.4 The separate one-height benchmark
+
+Let $N(T;I)$ count higher prime events with $W(q,a)\in[T,T+X^3]$, $X=\log T$, and exponents in $I$. The outstanding pointwise target (56) is
+$$
+N(T;[c\sqrt X,C\sqrt X])=o_{c,C}(\sqrt X)
+\qquad\text{for every fixed }0<c<C<\infty . \tag{56}
+$$
+Given the dyadic tail estimate in src §21, this is equivalent to an $o(\sqrt X)$ bound for the full higher window count. It implies $J_j(k,1)=o_k(\sqrt{\log\log b_j})$ for each fixed $k$, but it does **not** imply bounded fixed-level limsup, WSC, or exclusion of sparse $\mathsf G$ witnesses. A bound in one exponent band also does not control arbitrary sequences satisfying (31). A weaker sufficient form (source §79.5): for each fixed $h\ge1$, bound the number of simultaneous hits at $a,a+h$ in the band by $o(A)$ uniformly in $X$; even bounding only the adjacent successful starts for each fixed gap by $o(A)$ suffices.
+
+---
+
+## 3. Indispensable arithmetic and analytic mechanisms
+
+### 3.1 Signed geometric coordinates
+
+On a common-anchor sequence, write $\ell_i=\log q_i$, $t_i=ia\ell_i$, $W_i=S_i\ell_i$, and $C_i=\log S_i-t_i$. For fixed labels $i<j$, put
+$$
+r_j=\frac{S_j}{S_i},\qquad \lambda_j=\frac ji,\qquad
+\alpha_j=\frac{\lambda_j}{r_j}-1,\qquad H=t_i .
+$$
+The exact signed expansion underlying the height arguments is
+$$
+E_j:=\log r_j-H\alpha_j
+=C_j-C_i+H(1+\alpha_j)(W_j/W_i-1)
+=\frac{1+o(1)}{q_j}>0 . \tag{145}
+$$
+In particular $H\alpha_j\to\log(j/i)$ and $|\lambda_j-r_j|\asymp X^{-1}$. Dropping the geometric terms destroys the nonvanishing and sign arguments.
+
+For $N_i=q_i^{ia}$ and $V=q_j^j/q_i^i$, the shifted-power identity is
+$$
+C=\frac{N_j-1}{N_i-1}
+=\frac{S_j}{S_i}\frac{1-1/q_j}{1-1/q_i},\qquad
+\log C-a\log V
+=\log(1-1/N_j)-\log(1-1/N_i)
+\sim\frac{1-i/j}{N_i}>0 . \tag{195}
+$$
+At full weight precision, with $\theta=i\ell_i$ and $x_j=(j/i)/r_j-1$,
+$$
+\log V_j-\theta x_j
+=j\Bigl(\ell_j-\frac{\ell_i}{r_j}\Bigr)
+=\frac{j(W_j-W_i)}{S_j}=O(L^2e^{-X}). \tag{227}
+$$
+The exact edge cancellation, in the shifted-ratio notation of src §80 (where $C_i$ is reused for this ratio rather than the logarithmic correction above), is
+$$
+R_iC_i=G_i,\qquad
+C_i=\frac{N_i-1}{N_1-1},\qquad
+G_i=i\frac{1-1/q_i}{1-1/p}, \tag{292}
+$$
+where $R_i=iS_1/S_i$. Thus the product has height $O_i(L)$, not two independent height-$X$ contributions. This identity reduces both arithmetic cost and analytic saving; it is not a new independent small logarithmic form.
+
+For cubes with fixed distinct labels $d_I=d\prod_{i\in I}u_i$, put $x=\log(aW_1)$, let $H(y)+\log H(y)=y$, $H_b=H(x+\log b)$, and let $\Delta_k$ be the alternating sum over the cube, with $m$ the top label. Theorem 58 (src §51) gives
+$$
+\Delta_k\log N=\Delta_kH-\frac{1+o(1)}{q_m},\qquad
+\Delta_k\log S=\Delta_kH+\frac{1+o(1)}{Xq_m}, \tag{163}
+$$
+and, for fixed $k\ge2$,
+$$
+\Delta_kH=\frac{(-1)^k(k-1)!}{X^k}
+\Bigl(\prod_{i=1}^k\log u_i\Bigr)(1+o(1)). \tag{164}
+$$
+For nested face products $B_j$, Theorem 59 gives nonvanishing for all nonzero integer coefficient vectors of sup norm at most $cX$, and
+$$
+\operatorname{rank}\langle B_0,\ldots,B_k\rangle>\frac{k+1}{2}. \tag{167}
+$$
+This is a lower rank bound, not an upper bound contradicting (54).
+
+### 3.2 Independence, logarithmic forms, and determinant budgets
+
+**Exact correction independence (Lemma 92, src §75).** For distinct primes $q_j$ and arbitrary positive exponents $b_j$, the numbers $D_j=1-q_j^{-b_j}$ are multiplicatively independent; their valuations at the $q_i$ already have full rank. Multiplying valuation row $i$ by $\log q_i$ gives strict column diagonal dominance: the diagonal has size $\log N_j$, while off-diagonal entries in that column sum to at most $\log(N_j-1)<\log N_j$.
+
+**Two-logarithm input (146).** For positive rationals $x,y$ and integers $b,c$ with $\max(|b|,|c|)\le B$, $B\ge1$, if $\Lambda=b\log x+c\log y\ne0$, the source uses Matveev's bound in the form
+$$
+\log|\Lambda|\ge-C(1+h(x))(1+h(y))\log(2B), \tag{146}
+$$
+with an absolute $C$. It is effective only when the resulting height/coefficient budget is smaller than the available precision.
+
+**Simultaneous unequal-height input (298).** The source cites Gaudron, *Minorations simultanées de formes linéaires de logarithmes de nombres algébriques*, Theorem 2.1, for $n$ positive rationals $\alpha_i$ with $\mathbb Q$-independent real logarithms $u_i$ and $t$ independent homogeneous rational forms $\Lambda_j$, whose coefficients are $\beta_{ji}$. For $E\ge e$, take
+$$
+U_i\ge\max(h(\alpha_i),E|u_i|),\qquad
+V\ge\max(1,\max h(\beta_{ji})),\qquad
+b=1+\left\lfloor\frac{\log(e+1/\log E+\sum_iU_i)}{\log E}\right\rfloor .
+$$
+Then
+$$
+-\log\max_j|\Lambda_j|
+\le(4n)^{91n^2}b^{1/t}
+(V+b\log E+\log\log E)
+\prod_{i=1}^n(1+U_i/\log E)^{1/t}. \tag{298}
+$$
+The constants and the fact that $n,t$ are fixed before the height limit matter. Generic reduced heights of order $X-O(\log X)$ defeat the usual analytic saving of order $\log X$; increasing $n$ without uniform constants is not justified.
+
+**Translation rank and exponential interpolation (Lemmas 69–70, src §59).** Let $\mathcal G=\mathbb C\times\mathbb C^\times$, and let $A\subset\mathcal G$ have positive real second coordinates and both coordinate projections injective. For $I,J\ge2$, $D=IJ$, if $|A|>2D$, the matrix on $AA$ with columns $x^iy^j$, $0\le i<I,0\le j<J$, has rank $D$. For a family of rational points $(x,y)$ with $y>0$ having that rank, and $\theta>0$, $N\ge1$, Lemma 70 then excludes, along a sequence with $g=\log(I/N)\to\infty$ and $\max|\theta x|=O(N)$, the simultaneous conditions
+$$
+Ih(x)+Jh(y)\le\delta Dg,\qquad
+I\log^+(I/\theta)\le\delta Dg,\qquad
+|\log y-\theta x|\le e^{-Dg}
+$$
+at every point, with $\delta=10^{-3}$. Both projection checks and the complementary-minor expansion are essential; approximate dependence of logarithms alone is insufficient.
+
+**Fixed-polynomial differential exclusion (Theorems 54–62, src §§49–53).** Ax's differential theorem and real-analytic curve selection exclude two disjoint translated patterns from both having arbitrarily precise fixed polynomial relations. The polynomials, degrees, coefficients, and label sets are fixed before the limit. The exact variable-power identity (162) and relations of degree or coefficient size growing with the anchor are outside this argument. Theorem 62's one-exceptional-label result is a quantifier improvement, not a bound on the complementary sum (177).
+
+### 3.3 Exact inverse-root precision
+
+Let $y_a(Y)>1$ solve $S(y,a)\log y=Y$. In the compact band $A\le a<2A$, $\lambda A^2\le X\le\Lambda A^2$, let $U_a>1$ solve the pure power equation $U_a^a\log U_a=e^X$, so $U_a=\exp(W_0(ae^X)/a)$ with $W_0$ the principal Lambert function. At a genuine integer hit $p$, put $z=\log p$ and $D=a+1/z$. Proposition 41 (src §39) proves
+$$
+\boxed{\quad p=\lfloor U_a\rfloor,\qquad
+D\{U_a\}=1+\frac{1+(D+z^{-2})/D^2}{2p}
++O_{\lambda,\Lambda}(p^{-2}) .\quad} \tag{118}
+$$
+Here $\{\cdot\}$ is fractional part. The original log-weight tolerance is only $O(X^3e^{-X})$; the displayed normalized residual retains the first two lower powers of the geometric sum. The unproved one-height question is whether the number of labels satisfying this test, even after dropping primality, is $o(A)$ uniformly in $X$. An affirmative answer for prime floors alone would imply (56).
+
+For the density method put $D_b=b+1/\log U_b$ and define (combining source (122) and (137))
+$$
+Y_b=U_b-\frac1{b+1/\log U_b},\quad
+C_b=\frac{1+D_b^{-1}-(D_b\log U_b)^{-2}}{2D_bU_b},\quad
+Z_b=Y_b-C_b .
+$$
+Every genuine hit satisfies $|Z_b-p|=O(1/(bp^2))$, which is the precision used in src §§42–44. This correction is specific to the exact geometric weight; a smooth perturbation of the weight can invalidate it.
+
+### 3.4 External inputs used by the source
+
+These are inputs to the working arguments, not independently re-proved here:
+
+* Matveev's explicit logarithmic-form bound (146), and Gaudron's simultaneous unequal-height bound (298), [arXiv:1004.3652](https://arxiv.org/pdf/1004.3652v3).
+* Ax's differential Schanuel theorem for the fixed-polynomial exclusions, *On Schanuel's conjectures*, Annals of Mathematics 93 (1971).
+* Baker–Harman–Pintz short-interval primes for the deliberate shifted-prime models in src §§19 and 36; the required consequence is a prime in $[z-O(z^{0.525}),z]$ for large $z$.
+* Kelley–Meka's strong three-progression bound for Theorem 114, [arXiv:2302.05537](https://arxiv.org/pdf/2302.05537v6).
+* Maynard's bounded prime gaps for the fresh-clique warning in src §84.2, and Brun–Titchmarsh/PNT/Chebyshev sieve inputs for localization and fresh-mass estimates.
+* The updated Paper I.5 for the CA definitions, Theorem 3.3/Remark 3.4, Theorem 4.3, Hypothesis 5.9 and Proposition 5.11. Theorem 23 and Theorems 117–118 reduce the needed contact tests directly from those definitions; they do not decide whether the conjectured bounds hold.
+
+---
+
+## 4. Strong restrictions in the working note (with their scope)
+
+### 4.1 Fixed-anchor and moving-cluster arithmetic
+
+For a fixed anchor put $A=S(p,a)$, $C=S(q,b)$, $L=\log p$, and decompose $C=Au+\rho$ with $|\rho|\le A/2$. Set $\delta=u\log q-L$, $v=b-au$, $\mu=|\rho|\log q$, and $Z=L/\log L$.
+
+| Source | Precise statement | What it does not do |
+|---|---|---|
+| **Thm 1, src §2, (2)** | For nonself events with $q\ge3$, uniformly as $p\to\infty$, $\displaystyle \mu\ge(1-o(1))\frac Aa\frac{(\log L)^2}{L^2}$. For $a=1$, every fixed $K>0,\theta<1$ eventually excludes $\mu\le Kp^\theta\log p$. | It does not count surviving prime bases. At $q=2$ the fractional-part argument changes; src §4 gives at most one such event and identifies the Fermat-prime shift in the $a=1$ case. |
+| **Thm 2, src §3, (7)–(9)** | Fix $n\ge1,K>0$. At one sufficiently large anchor, at most $n$ nonself events with $q\ge3$ satisfy $\mu\le KA Z^{-1-1/n}$. Each has $\rho>0$, $1\le v\le n$, $u=1+q+\cdots+q^v$, and each $v$ contributes at most one $(q,b)$. If $K<1/(an^{1+1/n})$, the bound is $n-1$. Counting all prime bases gives at most $n+1$, and at most $n$ if $a\ge2$ or $R\le1$. | This describes necessary low layers, not their prime realization or the unrestricted high layers. |
+| **Thm 3, src §5, (10)** | Fix $a,R,\varepsilon>0$. There is $c(a,\varepsilon)>0$ such that at every sufficiently large anchor, for nonself prime $q$ with $q-1\nmid a$, simultaneously for all positive $n,d$ with $d\le c\sqrt{L/\Lambda}$, $\Lambda=\log(eL)$, $\displaystyle |dC-nA|\log q>Ap^{-\varepsilon}$. For $a=1$ the only exceptional prime base is $2$; in general the excluded list is finite and contributes at most one event per base. | Dirichlet approximation does not put every event in this denominator/accuracy class. |
+| **Thms 4–6, src §§6–8, (13)–(19)** | For a **fresh** anchor $a=1$, let $m=\operatorname{ord}_p(q)$, $r=\varphi(m)$, $p_{\max}$ the largest prime divisor of $m$, $F=\Phi_m(q)/q^r$, $G=(1-1/q)F$, $h=\Phi_m(q)/p$. For large $p$ depending only on $R$: $b\ne r$, and $b>r\Rightarrow h\in\{1,p_{\max}\},h<bq^{r-b}$. There is no sequence with $b\ge r$ and $rq^{1-D_m^{\mathrm{rad}}}\to0$, where $D_m^{\mathrm{rad}}=m/\operatorname{rad}(m)$; $b<r$ for prime-power or twice-prime-power $m$. Moreover $b\notin\{r,r+1,r+2\}$ for every integer $q\ge2$, and there is no sequence $b=r+w$, $w\ge1$, $h\le\sqrt q$, $\log q/\sqrt{w+1}\to\infty$. | A fresh anchor cannot be presumed. The sign argument stops at the next layer (the $t=30$ series has a negative coefficient), and these are exclusions, not a multiplicity bound. |
+| **Thm 7, src §9, (20)–(22)** | In moving windows $[T,T+(\log T)^3]$ with distinct prime bases and exponents $\ge2$ (one exponent-$1$ anchor allowed), write $p\to q$ for $p>q$ when $\mu\le KA/(aL)$ for fixed $K$. Uniformly for large $q$, $v=b-au\ge1$, $u=1+q+\cdots+q^v$, and $\displaystyle L-u\log q=\frac{1+O_K(1/u)}{au(q-1)}>0$. Hence $\displaystyle W(q,v)=L-\log q-\frac{1+O_K(1/u)}{au(q-1)}$. A fixed anchor has $O_K(\sqrt{\log L})$ such successors using Paper I.5 Thm 4.3. | Unbounded successors give a one-step lower-height WSC failure, but the new family need not satisfy (20), so iteration is unjustified. |
+| **Thm 8/Cor 9, src §10** | After discarding primes below a sufficiently large $Q(K)$, uniformly at high $T$: there are no arrows $p\to q,q\to s,p\to s$, and two distinct anchors have at most one common successor. Consequently $m$ retained events have $O(m^{3/2})$ arrows and an arrow-independent subset of size $\gg\sqrt m$. | This reduces Hypothesis 5.9 to subfamilies satisfying $\min_{u\in\mathbb Z}|S(q,b)-uS(p,a)|\log q>KS(p,a)/(a\log p)$ for every ordered pair; it does not prove that hypothesis. |
+
+### 4.2 One-height approximation, relations, and frequency
+
+Let $A=\sqrt X$ and use the compact band $\lambda A^2\le X\le\Lambda A^2$ unless stated otherwise. Write $\theta_{a,h}(X)=y_{a+h}(e^X)/y_a(e^X)$ for exact inverse roots.
+
+* **Early convergents (Thm 29, src §32, (82)–(84)).** For fixed $h,\sigma>0$, let $M(X,L)$ count starts $A\le a<a+h<2A$ for which some rational $u/v$ satisfies $1\le v\le e^L$ and $|\theta_{a,h}-u/v|\le e^{-\sigma A}$. Uniformly in $X$, for $1\le L=o(A)$,
+  $$M(X,L)\ll\sqrt{A(L+\log A)}=o(A),$$
+  and for each fixed $0<\varepsilon<1$, when $A^\varepsilon\le L=o(A)$,
+  $$M(X,L)\ll L\log(2A/L).$$
+  No primality is needed. Corollary 30 applies the same bounds to a preceding continued-fraction convergent of a genuine prime ratio, but the preceding denominator can be comparable to the final prime denominator; (56) remains open.
+* **Intermediate precision and Euclidean length (Thm 31/Cor 32, src §33, (90)–(92)).** For each fixed $n\ge3$ there are $B_n>2,\eta_n>0$ such that for $(\log A)^2\le L\le\eta_nA$, the number of labels with $v\le e^L$ and $|\theta_{a,h}-u/v|\le e^{-B_nL}$ is
+  $$O_n\!\left(A^{2/n}\left(\frac{L}{\log(A/L)}\right)^{1-2/n}\right).$$
+  Except for $O_\varepsilon(A^\varepsilon)$ starts, a genuine prime pair needs at least $c_\varepsilon\log A$ Euclidean steps to reach denominator $\exp(A^{\varepsilon/2})$. Long continued fractions alone impose no contradiction.
+* **Growing shifts and small preceding denominators (Prop 102, src §79.6).** Fix the band and $\sigma>0$. For $1\le h=o(A)$ and $1\le L=o(A)$, put
+  $$b=L+h+\log A,\qquad n=\lceil\log(A/b)\rceil,\qquad
+  m=\lceil L+n(h+\log A)\rceil .$$
+  The number of labels $A\le a<a+h<2A$ admitting integers $u,v$ with $1\le v\le e^L$ and $|\theta_{a,h}-u/v|\le e^{-\sigma A}$ is $O_{\lambda,\Lambda,\sigma}(mn^2)$, uniformly in these ranges. This is $o(A)$, and for fixed $h$ and $L\le\log^2A$ it is $O(\log^4A)$. The final prime denominators remain outside this test.
+* **Moving short relations (Thm 35/Cor 36, src §35, and Thm 42/Cor 43, src §41).** Fix $r\ge2$, shifts $0=h_1<\cdots<h_r$, $\sigma>0$, $0<\varepsilon<1/r$, $1\le L=o(A)$, and $D_0=\lceil L+\log A\rceil$. The number of starts admitting a nonzero integer vector with $\|m\|_\infty\le e^L$ and
+  $$\left|\sum_jm_j\frac{y_{a+h_j}}{y_a}\right|\le e^{-\sigma A}$$
+  is $O(A(D_0/A)^{1/r-\varepsilon})=o(A)$ at every single height. Theorem 42 extends the same count bound to $V_a=S_a$ or $V_a=\log p_a$, with shifts allowed to depend on $A$ and with the relation
+$$\left|\sum_jm_jV_{a+h_j}\right|\le e^{-\sigma A}V_a . \tag{119}$$
+For genuine prime hits, an exact relation among three primes with coefficients at most $e^{\sqrt A}$ occurs at only $O_\varepsilon(A^{5/6+\varepsilon})$ starts. Over all pairs in the band, the number with $\max(S_a,S_b)/\gcd(S_a,S_b)\le e^{\sqrt A}$ is $O_\varepsilon(A^{7/4+\varepsilon})$. None of these results forces a positive proportion of pairs into the excluded relation class.
+* **Multiple-center frequency (Thm 39/Cor 40, src §38, (112)–(117)).** Fix $0<c<C,\delta>0$. Consider centers $Y\in[T,2T]$, each with at least $\delta A$ distinct labels in $[cA,CA]$ and integer bases satisfying $|W(q,a)-Y|\le X^3$, with no event used at two centers. Then the number of centers is $\ll_{c,C,\delta}X^B$ for some finite $B=B(c,C,\delta)$. Consequently, for fixed $k,\delta$,
+  $$\#\{3\le j\le N:J_j(k,1)\ge\delta\sqrt{\log j}\}
+  \ll_{k,\delta}(\log N)^{B_{k,\delta}},$$
+  and similarly with $\delta\sqrt{\log\log b_j}$. This improves the earlier $\exp(O(X^{1/4}))$ center bound, but allows arbitrarily sparse exceptional indices, has no uniformity as $\delta\downarrow0$, and does not imply (56) or bounded limsup. Theorem 24 (src §27) separately considers centers $Y\in[T,2T]$ and inverse hits: an integer $p\ge2$ and exponent $a\ge2$ count when
+$$|p-y_a(Y)|\le\frac{C\log Y\,\log\log Y}{aY}(2Y)^{1/a} \tag{67}$$
+for fixed $C$. If $m(T)\to\infty$, $m\le\sqrt X$, each center has at least $m$ hits, and no event is reused, the number of centers is at most
+$$\exp\!\left(O_C\!\left(\max\{\sqrt{X/m},X/m^2\}\right)\right). \tag{68}$$
+Nonreuse is automatic for centers separated by more than $2X^3$, and the proof also applies directly to $|W(p,a)-Y|\le X^3$. For fixed $k$ and $m(N)\to\infty$ with $m\le\sqrt{\log N}$, the corresponding jump count is $\#\{j\le N:J_j(k,1)\ge m\}\le\exp(O_k(\max\{\sqrt{(\log N)/m},(\log N)/m^2\}))$ (70). These arguments compare different heights and give no one-height contradiction.
+* **Fixed fractional density deficits (Thms 45–46 and Prop 47, src §§43–45).** For integer bases $p\ge2$ and hits $|W(p,b)-e^X|\le X^3$, there is $\delta_1>0$ such that the number of hit labels in $[1.35A,2.05A]$ is at most $(1-\delta_1)0.70A$ for all large $X$. Proposition 47 improves the stated interval to $[1.35278A,2.04766A]$, with bound $(1-\delta_2)0.69488A$ for some $\delta_2>0$. For the specific polynomial family
+  $$Q(x)=(1-x)^{\lfloor uA\rfloor}(1-2x)^{\lfloor vA\rfloor}(1-5x+5x^2)^{\lfloor wA\rfloor},$$
+  the necessary condition $F_{\mathrm s}(1)<0$ in that proof implies $c+u+v+2w>2.04759$ (138), where $c$ is the left-band parameter and $F_{\mathrm s}$ is the saddle rate in (134)–(135). This is a certificate about that polynomial test, not about actual prime events. The interval overhangs the pilot band, and a fixed fractional deficit still permits positive density; obtaining $o(A)$ requires excluding every fixed positive density.
+* **Finite-height progression tails (Thm 66/Cor 67, src §§57–58).** Define the finite list
+  $$\mathcal H(T,a)=\{m\in\mathbb N:\exists q\in\mathbb Z,q\ge2,\ |W(q,ma)-T|\le X^3\},\quad X=\log T,\ \lambda=X/a . \tag{178}
+  $$
+  For $\lambda\to\infty$, uniformly for $\sqrt\lambda\le M\le\lambda$ and fixed $0<\varepsilon<1$, Theorem 66 gives
+  $$\#(\mathcal H(T,a)\cap[M,2M])
+  \ll_\varepsilon\frac\lambda M\left(\frac{M^2}\lambda\right)^\varepsilon,$$
+  and $\sum_{m\in\mathcal H,m\ge F\sqrt\lambda}1/m\ll_\varepsilon F^{-2+2\varepsilon}$ for $1\le F\le\sqrt\lambda$. The stronger Corollary 67, with $B=\lambda/M$ and $R=M/B$, gives
+  $$\#(\mathcal H\cap[M,2M])\ll B\log(2+R),\qquad
+  \sum_{m\in\mathcal H,m\ge F\sqrt\lambda}\frac1m\ll\frac{\log(2+F)}{F^2}. \tag{193}
+  $$
+  Use (193), which supersedes (186)–(187) in order. For fixed $d$ with $X/(ad)\to\infty$, the successor tail above $F\sqrt{X/(ad)}$ is correspondingly bounded. Every fixed finite part of the limiting $\mathcal M$ eventually lies below the moving cutoff, so these tails do not prove convergence of (54). The printed infinite-$\mathcal M$ tail in src §54 is invalid; src §55's finite list (178) is the correct object.
+
+### 4.3 Near-ratio graphs: strong component bounds, but no isolated-vertex bound
+
+All graphs in this subsection use higher prime events in $|W-e^X|\le X^3$; bases and exponents may move with $X$.
+
+* **General finite-height cutoff (Thm 88/Cor 90, src §72 and src §74).** For fixed integer $r\ge2$, put
+  $$\gamma_r=\frac{r(r-1)}{(r+1)(3r-1)},\qquad
+  \sigma_r=\frac{2r^2}{(r+1)(3r-1)}. \tag{251}
+  $$
+  Join two events if either orientation of their geometric-sum ratio is within $e^{-X/2}$ of a positive rational of height at most $CX^{\gamma_r}$, for fixed $C>0$. For all sufficiently large $X$, every connected component has at most $2r$ vertices. At one center, the set $\mathcal U_e$ of integers $u\ge2$ having a successor of exponent $ua$ in this class satisfies
+  $$\#\mathcal U_e\le2r-1,\qquad
+  \sum_{u\in\mathcal U_e}\frac1u\le\sum_{u=2}^{2r}\frac1u . \tag{262}
+  $$
+  Taking $r=6$, so $\gamma_6=30/119>1/4$, gives at most $11$ successors and reciprocal sum at most $58301/27720$ at height cutoff $X^{1/4}$ (263). The graph may have arbitrarily many components and isolated vertices.
+* **Ordered-base input (Lemma 106, src §81.3, (299)–(300)).** Let $\varpi=\log X$. For fixed $m\ge3$ prime events ordered by $\ell_1>\cdots>\ell_m$, suppose $\ell_m\ge\sqrt X\,\varpi^2$ and, for $j>1$, $y_j$ approximates $S_j/S_1$ within $e^{-2X/5}$ with $h(y_j)\le H=CX^{1/4}$ for fixed $C>0$. Then
+  $$\ell_m\ll_{m,C}H^{2+1/(m-2)}\varpi^{-1-1/(m-2)}. \tag{299}$$
+  The proof uses the signed error $\epsilon_j=\log y_j-\theta x_j=(1+o(1))e^{-\ell_j}$ (300), valuation-minor independence, and (298).
+* **Sharper fixed cutoff (Thm 107, src §81.3, (299)–(303)).** At accuracy $e^{-X/2}$ and height cutoff $CX^{1/4}$, every near-ratio component has at most **six** vertices; using exact ratios of that height, every component has at most **five**. At a single center the bounds are
+  $$\begin{array}{c|c|c}
+  &\#\text{ successors}&\sum1/u\\ \hline
+  \text{near}&\le5&\le29/20\\
+  \text{exact}&\le4&\le77/60
+  \end{array} \tag{301}
+  $$
+  on one list with moving labels. The proof orders log bases, uses the signed correction (300), valuation minors, and Gaudron's bound (298). Section 85.7 records a local check of the near-case sign step; independent verification of the full theorem is still listed as open.
+* **Growing dimension (Thm 108, src §81.4).** Put $\varpi=\log X$, $Q=\varpi^{2/3}(\log\varpi)^{1/3}$, $k=\lfloor\tfrac15(\varpi/\log\varpi)^{1/3}\rfloor$, and $H=X^{1/3}e^{-3Q}$. In the near-ratio graph with height cutoff $H$ and accuracy $e^{-X/2}$, every component has at most $2k$ vertices for large $X$. The possible reciprocal contribution at one vertex is $O(\log k)$, and retaining one heaviest vertex per component retains only a fraction $1/(2k)$ of the weight. Thus this growing-dimensional bound cannot be converted into a witness with one bounded span constant.
+* **Avoidance is compatible with failure (Cor 91, src §74, (264)).** Under the original exceptional diffuse premise, for each fixed $0<\gamma<1/3$ one can choose sets retaining a positive fraction of logarithmic mass and still giving a WSC failure such that, for every ordered pair of distinct surviving events $e,f$ and every integer $1\le n\le\exp(X^\gamma)$,
+  $$\left\|n\frac{S_f}{S_e}\right\|>e^{-X/2},\qquad
+  \left\|n\frac{\log p_e}{\log p_f}\right\|>\tfrac12e^{-X/2}. \tag{264}
+  $$
+  Here $X$ is the log of the minimum weight before selection, and the common-anchor selection may be carried out on these sets. Therefore bounding only the well-approximable class cannot rule out the residual failure.
+
+### 4.4 Common-anchor height, rank, and product restrictions
+
+These results concern the conditional sequence of Theorem 19 unless a one-height hypothesis is stated. Fixed label sets are chosen before the limit; $L=\log p$, $X\sim aL$, and $\log X=o(L)$.
+
+* **Pair and triple height bounds (Thm 50, src §47, (142)–(148); Thm 71, src §60, (200)).** For every fixed finite label set $D$, eventually
+  $$h_{ij}\gg_D\max\{\log X,\ X/L^2\},$$
+  and for every fixed $i<j<k$,
+  $$h_{ij}h_{ik}(h_{ij}+h_{ik})\gg_D L . \tag{143}
+  $$
+  Hence, for some $c_D>0$, pairs with $\max(S_i,S_j)/\gcd(S_i,S_j)\le\exp(c_D\max\{L^{1/3},X/L^2\})$ form a matching; the threshold is at least $X^{1/7}$. Independently, for each fixed $i<j$,
+  $$L+h_{ij}\gg_{i,j}\sqrt{X\log X}, \tag{200}
+  $$
+  with the same bound for $h((N_j-1)/(N_i-1))$. These are lower bounds on reduced heights, not upper bounds forcing a gcd.
+* **Moving rational approximations (Thm 72, src §61, (205)–(206)).** Fix $i<j_1<\cdots<j_r$, $r\ge2$. For positive rationals $y_j$, allowed to vary with the anchor, satisfying $|y_j-S_j/S_i|=o(1/(Xq_j))$ (the proof also allows the uniform tolerance $1/(Xq_j\log X)$),
+  $$\max_jh(y_j)\gg
+  L^{(r-1)/(2r)}(\log L)^{(r+1)/(2r)} . \tag{206}
+  $$
+  This excludes simultaneous very accurate low-height approximants; it supplies no general upper bound small enough to contradict (54).
+* **Full rank under a denominator budget (Thm 75/Cor 76, src §63, (214)–(217)).** With $x_j=(j/i)/y_j-1$, let $Q$ be the lcm of their reduced denominators. If $\log Q\le(1-\delta)\log q_k$ for fixed $0<\delta<1$, there is $\eta>0$ such that every nonzero $m\in\mathbb Z^r$ with $\|m\|_\infty\le e^{\eta L}$ satisfies
+  $$\left|\log\prod_jy_j^{m_j}\right|\ge\frac1{2q_k}. \tag{215}
+  $$
+  If the individual heights are $O(X)$, the $y_j$ therefore have full multiplicative rank $r$. A sufficient condition is $\sum_jh(y_j)\le(1-2\delta)\log q_k$ for fixed $0<\delta<1/2$. Corollary 76's bounded-rank reciprocal bound requires an additional recurring rank-defect hypothesis; it is not deduced from (54).
+* **Primitive and shifted generators (Thms 79–80, src §§66–67).** Put $r_j=S_j/S_i$, $V_j=q_j^j/q_i^i$, $C_j=(N_j-1)/(N_i-1)$, and $H=\max_jh(r_j)$. If $H=o(L)$ (or $H\le cL$ for a sufficiently small fixed $c$), then eventually all $2r$ rationals $V_j,C_j$ are multiplicatively independent. The proof uses the exact congruence $\gcd(q_b-1,q_\ell-1)\mid a(\ell n-bm)$ and valuation cancellation; replacing exact sums by approximations without integer error control invalidates it. On any subsequence with $H=o(L)$, Theorem 80 also gives
+  $$LH\gg X^{(2r-1)/(2r)}(\log X)^{(2r+1)/(2r)}. \tag{226}
+  $$
+* **Combined thresholds below $1/3$ (Thm 81/Cor 82, src §68, (231)–(236)).** Let $\varpi=\log X$ and define
+  $$F_2=X^{3/16}\varpi^{5/16},\quad
+  F_r=X^{\frac{(2r-1)(r-1)}{2r(3r-1)}}\varpi^{\frac{4r^2+r-1}{2r(3r-1)}}\ (r\ge3),\quad
+  G_r=X^{\frac{r-1}{3r-1}}\varpi^{\frac{2r}{3r-1}} .$$
+  For every fixed $i<j_1<\cdots<j_r$, $r\ge2$,
+  $$\max_jh(S_j/S_i)\gg F_r,\qquad
+  \max_jh((N_j-1)/(N_i-1))\gg G_r . \tag{232}
+  $$
+  Consequently, for each fixed $\gamma<1/3$, the eventual exact-height class $h_{d,du}\le X^\gamma$ has at most $r-1$ fixed successors for a suitable fixed $r$, with reciprocal sum at most $\sum_{u=2}^r1/u$; the shifted-power class has the analogous $G_r$ bound. At $\gamma=1/4$, $r=5$ gives at most four and mass at most $77/60$. The endpoint $1/3$ and generic heights comparable to $X$ are not covered.
+* **Common-denominator combinations (Thm 83, src §69, (237)–(242)).** Fix distinct labels and $1\le r\le m$, $c>0$. Let $B=(b_{sj})$ be any integer matrix of row rank $r$, allowed to vary with the anchor, and $B_s=\max_j|b_{sj}|\ge1$. If a positive integer $Q$ and integers $k_s$ satisfy
+  $$\left|\sum_jb_{sj}\frac{S_i}{S_j}-\frac{k_s}{Q}\right|\le e^{-cX}\qquad(1\le s\le r),$$
+  then, with $H=1+\log^+(Q/L)$,
+  $$ (LH)^{r+1}\prod_{s=1}^rB_s\gg X^r . \tag{238}
+  $$
+  The same statement holds with $S_i/S_j$ replaced by $\log q_j/\log q_i$. No small-height assumption is needed, but the estimate does not supply the near-relations (237).
+* **Height versus accuracy (Thms 84 and 89, src §§70 and 73).** Fix $r\ge2$ and $0<Z\le X$. Suppose positive rationals $y_j$ satisfy both
+  $$|y_j-S_j/S_i|\le e^{-Z},\qquad
+  |y_j-S_j/S_i|\le\frac1{Xq_j\log X}, \tag{243}
+  $$
+  and put $H=\max_jh(y_j)$. Theorem 84 gives
+  $$H\gg Z^{r(r-1)/((r+1)(3r-1))}(\log L)^{(r+1)/(3r-1)}. \tag{244}
+  $$
+  Theorem 89 strengthens this to
+  $$H\gg Z^{\gamma_r}(\log L)^{\beta_r},\qquad
+  \beta_r=\frac{r+1}{3r-1}+\frac{(r-1)(r+2)}{(3r-1)(r+1)}>\frac{2r}{3r-1}, \tag{259}
+  $$
+  using an additional independent shifted generator. For fixed $d$, $0<c\le1$, and $\gamma<1/3$, choose $r$ with $\gamma\le\gamma_r$; then at most $r-1$ fixed successors admit, at every sufficiently late anchor, some $y$ with $h(y)\le X^\gamma$ and $|S_{du}/S_d-y|\le e^{-cX}$. At $r=7$ and $\gamma=1/4$, this gives at most six and reciprocal mass at most $223/140$ (Cor 85). Theorem 107 gives the later moving-label component and successor bounds at accuracy $e^{-X/2}$ and cutoff $CX^{1/4}$; its hypotheses are not identical to Corollary 85.
+* **Cyclotomic mass outside finitely many primes (Thm 95/Cor 96, src §76).** On a common-anchor sequence chosen with the return and eventual-divisor properties of Theorem 86 (src §71), for fixed finite $F$ and fixed $s$, eventually, simultaneously for $i\in F$ and every set $\mathcal P$ of at most $s$ primes (possibly depending on the anchor),
+  $$\log(N_i-1)_{\mathcal P^c}\ge c_sX,\qquad \log(S_i)_{\mathcal P^c}\ge c_sX . \tag{268}
+  $$
+  Here $n_{\mathcal P^c}$ is the product of the prime powers in $n$ whose primes lie outside $\mathcal P$. More precisely, if a fixed eventual $d\mid a$ has $\tau(d)>s$, where $\tau$ is the divisor count, the constant can be $(c(d,s)-o(1))X$, where $c(d,s)$ is the sum of the $\tau(d)-s$ smallest values $\varphi(t)/d$, $t\mid d$. If all pair heights on a $k$-element fixed list satisfy $h_{ij}\ge(1-\rho)X$ with $0<\rho<c(d,s)/(k-1)$, then the $N_i-1$ and the $S_i$, separately, are multiplicatively independent modulo any $s$ primes. A rank defect requires some row of the pairwise log-gcd matrix to have sum at least $(c(d,s)-o(1))X$. High pair heights and full rank remain compatible with the unresolved case.
+* **Moving product identities on fixed patterns (Thm 98/Cor 99, src §78).** For any fixed pattern covered by Lemma 97 (including every three distinct labels, geometric label families, and the specified diamonds), there are $\delta,B>0$ such that for integer vectors $m,n,k$ of sup norm at most $X^\delta$,
+  $$\mathcal P=\prod_i(N_i-1)^{m_i}q_i^{n_i}(1-1/q_i)^{k_i},\qquad \lambda_i=iam_i+n_i .$$
+  If $\lambda\ne0$ or $k\ne0$, then $|\log\mathcal P|>e^{-X/2}$. If $\lambda=k=0$ and $m\ne0$, then
+  $$\log\mathcal P=-e^{-X}\Bigl(\sum_im_i\ell_i+o(X^{-B})\Bigr),\qquad
+  e^{-X}X^{-B}\le|\log\mathcal P|\le e^{-X}X^B . \tag{276}
+  $$
+  Thus no nontrivial exact product relation exists in that coefficient box. The families $\{q_i,q_i-1,S_i\}$ (or $N_i-1$ in place of $S_i$) have no such relation either. The constants depend on the fixed pattern; growing label sets and large rank are untouched.
+
+### 4.5 Latest pair exclusions and prime-power correction arithmetic (Checkpoints 83–84)
+
+These are the newest results in the source. They use actual integer powers and allow reduced heights of geometric-sum ratios to be of order $X$; they still do not settle (305) or (296).
+
+**Common-shift identity and unit exclusions (Thms 112–113, src §85.1–85.2).** For distinct primes $p,q$ in the same window, write $L=\log p$, $M=\log q$, $W_p=S(p,a)L$, $W_q=S(q,b)M$, and for nonnegative shifts $d,e$ put $u=a+d$, $v=b+e$,
+$$
+C(p,a,d)=up^d(1-1/p),\qquad f(z)=z+\log z .
+$$
+With
+$$
+E=\log(W_p/W_q)-\log\frac{1-p^{-a}}{1-q^{-b}},\qquad |E|\ll X^3e^{-X},
+$$
+the exact identity is
+$$
+f(uL)-f(vM)=E+\log\frac{C(p,a,d)}{C(q,b,e)}. \tag{307}
+$$
+If the two $C$ values are equal, then $0<|uL-vM|\le|E|$, by unique factorization and $f'(z)>1$.
+
+* **Theorem 112.** No sufficiently high pair has the four relations
+  $$u=Qq^{e-1},\qquad v=wp^{d-1},\qquad p-1=gw,\qquad q-1=gQ \tag{309}
+  $$
+  with positive integers $d,e,w,Q$ and common $g>0$. In the residual range $d,e\ge2$, equality $C(p,a,d)=C(q,b,e)$ alone suffices. This closes the positive-unit branch **as displayed in src §84.2**; that earlier residual must not be listed as still open. The conclusion concerns an individual pair, which would already be a low-height edge, not a set avoiding all edges.
+* **Theorem 113.** In the same window, for all sufficiently large $X$, there are no integers $d,e\ge0$ with
+  $$p^d(p^a-1)=q^e(q^b-1). \tag{310}
+  $$
+  After cancelling $\gcd(p^a-1,q^b-1)$, the two remaining cofactors cannot both be supported on the two base primes. No sublinear or small-shift assumption is needed. The proof combines rational isolation, exact $C$-equality, congruences at $q$, and (146).
+
+**Common factorization budget (Thm 120/Cor 121, src §86.1).** Fix $n$ distinct prime bases $q_i$ and positive exponents $b_i$ in the window. Put $L_i=\log q_i$, $N_i=q_i^{b_i}$, and $D_i=1-1/N_i$; then $\log N_i=X+O(\log X)$ and $0<-\log D_i\ll Xe^{-X}$. “Span” means the rational linear span of integer prime-valuation vectors, so taking a power before membership is allowed. For fixed $s$, if positive rationals $g_1,\ldots,g_s$ of heights $H_j\le CX$, allowed to depend on the events, have all $D_i$ in their span, then uniformly
+$$
+\prod_{j=1}^s(1+H_j)\gg_{n,s,C}\frac{X^n}{(\log X)^{n+1}}. \tag{330}
+$$
+The proof uses all $n$ independent small forms simultaneously, not merely one form. If the $N_i-1$ lie in the span of the $n$ base primes, $r$ additional rationals of heights at most $CX$, and one rational of height $H_i\le CX$ for each $i$, then
+$$
+\prod_i(1+H_i)\gg_{n,r,C}
+\frac{\prod_i b_i}{X^r(\log X)^{n+1}}. \tag{331}
+$$
+Consequently, if $\max L_i\le C_0X^\alpha$ for fixed $0<\alpha<1$, the rank of the $N_i-1$ modulo all base primes is at least $\lceil(1-\alpha)n\rceil$ eventually; for the $S_i$, including the $q_i-1$ as generators gives $\lceil(1-2\alpha)n\rceil$ when positive. In a band $L_i\ll X^\alpha$, if fixed $r,\beta\ge0$ satisfy $\alpha+\beta<1$ and all events use the same $r$ additional generators, their own bases, and individual residuals of heights $O(X^\beta)$, then there are at most $\lfloor r/(1-\alpha-\beta)\rfloor$ such events eventually. Unrelated external prime factors are not bounded by this argument.
+
+**Coupling two powers at each prime (Thm 122/Cor 123, src §86.2).** Let $h_i\ge1$ be integral, $Q_i=q_i^{h_i}$, $D_i'=1-1/(Q_iN_i)$, and $U=\max_i\log Q_i\le X$. For $h_i=1$, $D_i'/D_i=(S_i+1)/S_i$, the actual CA increment. For fixed $n$, suppose $\min Q_i\ge X^{C_n}$ with $C_n=10(n+1)^2$. If $2n-d$ is the multiplicative rank of the $2n$ rationals $D_i,D_i'$ and $d>0$, then
+$$
+X^d\ll_n(U+\log X)^d\log X\prod_i(1+L_i). \tag{332}
+$$
+For fixed $0<\alpha<1$ and $U=O(X^\alpha)$, eventually
+$$
+d\le\min\left(n-1,\left\lfloor\frac{n\alpha}{1-\alpha}\right\rfloor\right). \tag{333}
+$$
+The adjacent choice $h_i=1$ works when $\min_iL_i/\log X\to\infty$; for smaller bases one may take $h_i=\lceil C_n\log X/L_i\rceil$, giving $U\le\max L_i+C_n\log X$ if the required upper bound is respected. If $r$ is the rank of $N_i-1,Q_iN_i-1$ modulo all $q_i$, then
+$$
+r\ge\lceil2n-d-n\alpha\rceil . \tag{336}
+$$
+For $h_i=1$, the analogous statement for $S_i,S_i+1$ modulo base primes and their predecessors has $2n\alpha$ in place of $n\alpha$. If $L_i=X^{o(1)}$ and $\min_iL_i/\log X\to\infty$, then for each fixed $n$ all $2n$ numbers $S_i,S_i+1$ are multiplicatively independent modulo the base primes and their predecessors. This gives no upper bound on unrelated external factors.
+
+**Three-exponent divisibility obstruction (Lemma 124/Thm 125, src §86.3–86.4).** Order three hits of distinct exponents by $L_1>L_2>L_3$; distinctness of higher exponents is automatic in the window. Suppose positive rationals $r_i$, $i=2,3$, have height at most $H$ and
+$$
+|L_i/L_1-r_i|\le e^{-E},\qquad \varpi=H+\log X .
+$$
+Lemma 124 rules out any sequence with
+$$
+\frac{\min(E,L_3)}{(1+H)^2\varpi}\longrightarrow\infty . \tag{337}
+$$
+Theorem 125 removes the size restriction on the smallest base and proves the uniform bound
+$$
+E\ll(1+H)^5(H+\log X)^4 . \tag{341}
+$$
+Thus polynomial-height approximants ($H=O(\log X)$) are impossible with error $\exp(-\omega((\log X)^9))$ in arbitrary bands, or $\exp(-\omega((\log X)^3))$ when $L_3$ also dominates $(\log X)^3$; here $\omega(f)/f\to\infty$. These precisions are much weaker than $e^{-X/2}$. Changing ratios of logarithms to ratios of sums costs $O(X^4e^{-X})$ in the appropriate orientation. Neither Dirichlet approximation nor (313) supplies the required approximations.
+
+The indispensable integer step is (340). If $r_2=z^{-i}$, $r_3=z^{-(i+h)}$ with $z=u/v>1$ reduced and $i,h\ge1$, the elimination gives positive integers
+$$
+D=b_2v^i-b_1u^i,\qquad D'=b_3v^h-b_2u^h,
+$$
+satisfying
+$$
+iv^iD'=hu^hD,\qquad\text{hence}\qquad v^i\mid hD . \tag{340}
+$$
+The resulting lower bound contradicts the smallness of the linear forms. Testing only the first ratio loses the crucial factor $v^i$; no multiplicative grid, density of labels, or equal exponent steps is assumed.
+
+**Forced approximations and rank (Thm 126, src §86.5).** In Theorem 122, if $n\ge3$ and the exponents are distinct, then
+$$
+d\le n-2 . \tag{344}
+$$
+This holds for the stated arbitrary shifts. At the critical scale $L_i\asymp\sqrt X$ with natural adjacent powers, the rank of the $2n$ corrections is therefore at least $n+2$, and the rank of $N_i-1,q_iN_i-1$ modulo the base primes is at least $\lceil n/2+2\rceil$. The argument truncates coefficient scales, preserves rank, and applies Theorem 125 to any three coordinates. It rules out rank $n+1$ for the two-power list, not rank $2n$; full rank remains compatible with unbounded cardinality. For the $2n$ geometric sums $S_i,S_i+1$, src §86.5 records the corresponding rank lower bound obtained by this method as two. The same nullspace argument restricts a one-dimensional projection on any three distinct-exponent coordinates.
+
+**A quantitative test without exact dependence (Cor 127, src §86.6).** Fix $n\ge3$ hits of distinct exponents. Let $\mathcal A$ be any $(n-1)\times n$ integer matrix of rank $n-1$ with entries of modulus at most $e^H$, where
+$$
+(1+H)^5(H+\log X)^4=o(X).
+$$
+Write $J=1+H$ and $\varpi=H+\log X$. For each $i$ independently choose $z_i=1/S_i$ or $z_i=\log(1+1/S_i)$. Then
+$$
+\boxed{\quad\|\mathcal A z\|_\infty\ge
+\exp\bigl(-X-O_n(J^5\varpi^4)\bigr).\quad} \tag{345}
+$$
+If $\min_iL_i/(J^2\varpi)\to\infty$, the error in the exponent improves to $O_n(J^2\varpi)$. For example, with $n=3$ and $H=C\log X$, two independent polynomial-size combinations of the actual CA log increments cannot both be smaller than $\exp(-X-C'(\log X)^9)$ for sufficiently large $C'$ depending on $C$; when the log bases exceed every fixed power of $\log X$, power $3$ replaces $9$. A single relation may be much smaller. No small pairwise reduced heights of the raw sums are required.
+
+## 5. Precise sufficient conditions and the remaining proof burden
+
+### 5.1 A sufficient test at one center (Corollary 119, src §85.7)
+
+Use all higher events and allow any prime center. Here $x_i=(W_i-W_e)/w_e$, and $K=K(t)$ is the parameter in (312) below. Let $Z(t)$ count the triples (313) below, and let $Z_{\rm close}(t)$ count triples with the same residues and color and $\operatorname{diam}\{x_i\}\le1/K$, for which either:
+
+* all three log weights are comparable to the anchor as in (294) and differ by at most $w_e/K^2$; or
+* all three are at most $w_e/K^2$.
+
+Take the height limsup first, at each fixed $t$. Then the following two inputs suffice for WSC, with arbitrary fixed choices of the permitted moduli and coloring rules, chosen before the triple count is tested:
+$$
+\begin{split}
+&Z_{\rm close}(t)<\infty\quad\text{for all sufficiently large dyadic }t,\\
+&Z(t)\le t^2\exp(-\sqrt{\log t})\quad\text{for all sufficiently large dyadic }t .
+\end{split} \tag{329}
+$$
+In the second line it suffices instead to exclude one shape as in Theorem 115. When counting in independent subsets in both lines, the result follows using the six-vertex comparison of Corollary 109. The first input bounds $D(1)$ and then every fixed comparable count; the second gives (296). For the fresh term the fixed-primorial argument of (327) gives normalized mass $O(\varepsilon R)+O_\varepsilon(1)$ after the height limsup; send $R\to\infty$ first and $\varepsilon\downarrow0$ last. This is a sufficient condition, not a proved upper bound for actual primes.
+
+### 5.2 Comparable-scale triples and missing shapes (Thms 114–115, src §§85.3–85.4)
+
+For higher events with $w_e/2<w_i\le w_e$, put $x_i=(W_i-W_e)/w_e$. For large $t$, set
+$$
+s=\log t,\qquad K=\lfloor\exp(s^{1/25})\rfloor,\qquad
+G=t\exp(-s^{2/3}), \tag{312}
+$$
+and fix any integer modulus $1\le m=m(t)\le K$. A triple of distinct events in increasing $x$ order is counted in (313) if
+$$
+\begin{gathered}
+(q_i,b_i,S_i)\equiv(q_j,b_j,S_j)\pmod m\quad\text{for all }i,j,\\
+|w_i-w_j|\le w_e/K^2\quad\text{for all }i,j,\\
+|x_1-2x_2+x_3|\le2/K,\qquad
+\min(x_2-x_1,x_3-x_2)\ge G .
+\end{gathered}
+$$
+One may further require a common color under any coloring with at most $K$ colors, allowed to vary with $t$ and the center; the modulus and coloring are chosen before testing for the triples. Write $D_*=D$ for the unrestricted comparable count and $D_*=D_0$ for the independent one. Let $Z_*(t)$ be the height limsup of the triple count in the corresponding unrestricted or independent setting.
+
+**Theorem 114.** Suppose $D(1)<\infty$. For all sufficiently large $t$,
+$$
+D_*(t)\ge t/K\quad\Longrightarrow\quad
+Z_*(t)\ge t^2\exp[-O((\log t)^{12/25})]. \tag{314}
+$$
+The triples may all be taken within one common residue, color, and log-weight class at arbitrarily high witnessing centers. Consequently, any bound $Z_*(t)=O(t^{2-\delta})$ with fixed $\delta>0$ implies (296) for $D_*$; even $Z_*(t)\le t^2\exp(-\sqrt{\log t})$ eventually suffices. An augmented count including close triples dispenses with the separate $D(1)<\infty$ hypothesis in the unrestricted case; the independent case uses Corollary 109.
+
+The arithmetic content is exact. If $r=S_i\bmod m$, $c_i=(S_i-r)/m$, and $\Delta^2z=z_1-2z_2+z_3$, then
+$$
+\left|\log\frac{q_1^{c_1}q_3^{c_3}}{q_2^{2c_2}}\right|
+=|\Delta^2(c_iw_i)|
+\le\frac{2w_e}{mK}+\frac{2w_e}{K^2}
+\le\frac{4w_e}{mK}. \tag{315}
+$$
+Both adjacent differences of $c_iw_i$ are at least $(G-1)w_e/m$, and the form is nonzero for distinct high primes. But the largest displayed integer coefficient still has logarithmic height $X-O(\log X+\log m)$ before common cancellation. A two- or three-logarithm lower bound at that height gives no contradiction. The lower bound concerns triples within **one** ball at a time; it does not relate $t$ to $X$ or count exceptional centers across a height interval.
+
+**Theorem 115.** Assume $D(1)<\infty$. Fix a finite pattern $0=z_1<\cdots<z_h=1$, a small tolerance $\eta>0$, any fixed finite coloring (allowed to vary by window), and any fixed $A>0$. Consider independent comparable sets or unrestricted ones. Suppose there are no arbitrarily large fixed radii $t$ with arbitrarily high witnessing windows containing same-color distinct events satisfying
+$$
+|x_{i_j}-(y+Hz_j)|\le\eta H,\qquad H\ge A,\qquad
+\max_jw_{i_j}-\min_jw_{i_j}\le\eta w_e , \tag{316}
+$$
+with $y,H$ free. Then $D_*(t)\ll t^{1-\delta}$ for some $\delta>0$, with constants independent of the height. The proof is a finite subdivision argument with $\delta=1-\log_B(B-1)$ for a sufficiently large fixed $B$. Thus failure of (296) under the one-radius condition forces every finite shape, to arbitrary fixed accuracy, on arbitrarily large normalized scales and with arbitrarily close relative base logarithms. Excluding even one gap ratio, such as a neighborhood of the midpoint for triples, would suffice. Theorem 114 instead tolerates many almost exact progressions and counts them at much finer absolute normalized accuracy.
+
+### 5.3 What light failure forces (Proposition 116, src §85.5)
+
+If (305) occurs, there is a fixed real $\lambda$ and a sequence of sets of $n$ satellites in the **original fixed-radius balls** such that
+$$
+\max_i|x_i-\lambda|=o(1),\qquad
+\sum_iw_i=o(w_e),\qquad \min_iq_i\to\infty . \tag{317}
+$$
+One may prescribe moduli $m_n$ and finite numbers of colors $N_n$ in advance; at stage $n$ all satellites can have one color and common residues of $(q_i,b_i,S_i)$ modulo $m_n$. Independence is retained; an unrestricted version uses no graph.
+
+After passing to a subsequence and ordering by decreasing $w_i$, one of the following holds uniformly on the selected lists:
+
+1. all $w_i/w_1\to1$ and, provided $D(1)<\infty$, every distinct pair has $|W_i-W_j|/\max(w_i,w_j)\to\infty$;
+2. all successive $w_{i+1}/w_i\to0$, and there is one $\xi\in[-\infty,+\infty]$ with $(W_j-W_i)/w_i\to\xi$ uniformly for $i<j$. For finite $\xi$,
+   $$\max_{i<n}\left|\frac{W_n-W_i}{w_i}-\xi\right|\to0 . \tag{318}
+   $$
+
+For a common residue $r$, writing $c_i=(S_i-r)/m_n$ gives
+$$
+\max_i|m_nc_iw_i-W_e-\lambda w_e|=o(w_e). \tag{319}
+$$
+A moving offset $\lambda_n\in[-R,R]$ and any prescribed positive error $\epsilon_n\downarrow0$ can be used instead. The light target therefore cannot be reduced to the comparable test by treating a moving $w_e/w_1$ as fixed.
+
+There is also a level-specific consequence: every fixed integer $k$ with
+$$
+|2\lambda-1|<k \tag{320}
+$$
+has unbounded jumps along these windows. Equality is undecided. In particular, any accumulation with $0<\lambda<1$ already forces level one, without a fresh-core or exterior-contact hypothesis.
+
+### 5.4 Exact finite CA reduction, and what it does not bound (Thms 117–118, src §85.6)
+
+Sort a finite event list by increasing $W_i$; distinct events have distinct $W_i$. With $A_I=e^{kU_I}$ and $f_k(I)=(A_I-1)/D_I$ as in §1.2:
+
+* **Prefix test (Theorem 117).** For every finite list $E$ and positive integer $k$,
+  $$\max_{\emptyset\ne I\subseteq E}f_k(I)
+  =\max_{1\le j\le|E|}f_k(E_j), \tag{321}
+  $$
+  where $E_j$ is the first $j$ events in $W$ order. Every maximizing subset is a prefix. Hence the $2^n-2$ strict tests $f_k(I)<f_k(E)$ for nonempty proper $I$ are equivalent to the $n-1$ tests
+  $$r_{E_j}>\ell_{E\setminus E_j}\qquad(1\le j<n). \tag{322}
+  $$
+  This does not assert that $W$ and $t$ have the same order.
+* **Local reconstruction (Theorem 118).** Fix $k$. For every sufficiently late event of weight $Y$, form
+  $$\mathcal L_Y=\{i:|W_i-Y|\le(\log Y)^2\}. \tag{324}
+  $$
+  In $W$ order, take the upper concave hull of the prefix points $(D_I,A_I)$, including $(0,1)$. The hull segment whose block contains the event of weight $Y$ gives exactly the full global jump containing it. At every sufficiently late gap in the $W$ order, a boundary is present iff
+  $$\max_I r_I\le\min_J\ell_J, \tag{325}
+  $$
+  where $I$ runs over nonempty suffixes ending at the left event within its own window and $J$ over nonempty prefixes starting at the right event within its own window. There is no equality in the late test. A nonconsecutive selection of distinct bases sufficiently far out satisfying (322) must be contained in one jump.
+
+The proof uses the late-face estimate $s_{\mathcal F},D_{\mathcal F}\ll_kX\log X$ (327), where $X=\log\min_{\mathcal F}W$, so the whole jump lies in (324) for each member. It reduces the number of subset tests from exponential to linear and avoids certifying infinitely many exterior inequalities. It does **not** bound the number of prime events on one hull segment.
+
+Along jumps of cardinality $J\to\infty$ at one fixed level, higher exponents occur once, and all but $o(J)$ events simultaneously satisfy
+$$
+q_i>J,\qquad \frac{J}{\log J}\le b_i\le\frac{X+O(1)}{\log J}. \tag{328}
+$$
+If the fresh count diverges, the fresh count is $o(J)$; on a bounded-fresh-count subsequence the same count conclusion is automatic. This is a cardinality statement only. In particular, one fresh anchor with light higher satellites can have $D_{\rm high}=o(D_{\rm fresh})$ and bounded span over total mass; src §85.7 explicitly leaves that prime configuration unresolved.
+
+### 5.5 The exact gap left by Checkpoint 84
+
+The newest arithmetic does not yet convert the combinatorial sufficient conditions into prime estimates:
+
+1. **Coefficient-height mismatch.** In (315), the coefficients after division by $m$ have logarithmic size $X-O_t(\log X)$ before common cancellation. Corollary 127 requires $(1+H)^5(H+\log X)^4=o(X)$, or a separately justified sharper range. A progression in the marks supplies one combination of the $S_iL_i$; it does not supply two small-coefficient combinations of the $L_i$ or the $1/S_i$. Even several progressions do not give that conversion by row subtraction.
+2. **No proved supply rate.** At fixed radius, the number of available points has no proven lower growth rate in $X$. Replacing a coefficient of height order $X$ by one of height order $\log X$ needs a new arithmetic argument.
+3. **Fixed dimension before height.** Theorems 120–127 apply with each $n$ fixed before the height limit. None permits substituting a growing list into a fixed-dimensional estimate. Full multiplicative rank is compatible with unbounded independent cardinality and unrelated external prime factors.
+4. **Light versus comparable scales.** Near coincidences at an anchor can come from events widely separated on their own scales. The first line of (329) has no growth-rate requirement in the radius, but the required close-triple count is unproved.
+5. **Component bounds are not occupancy bounds.** Theorems 88, 107 and 108 bound components in special near-ratio graphs. Corollary 91 shows that a full exceptional failure can avoid those edges. Removing finitely many successors from the divergent sum (54) leaves it divergent, and a height-dependent class cannot simply be subtracted from the limiting list.
+6. **Member-reported signposts are not inputs proved here.** Section 83 reports a zero–infinity scale law: finiteness at one positive radius implies finiteness at every positive radius and a linear bound, while infinity at one radius propagates to every radius. Linear-density regularity holds with constant $4$ (constant $24$ for the independent count, conditionally). Positive $\limsup D_0(t)/t\Rightarrow$ WSC failure, hence WSC $\Rightarrow D_0(t)=o(t)$. It also reports a singleton-layer criterion (SC) and conditional diagonal/truncation reductions. Its CA endpoint identity for $p<q$, $\delta=q-p$, $A_k(z)=(1+1/z)^k-1$ is
+  $$\log\frac{s_q}{s_p}=k\log(1+1/p)+\log\frac{A_k(q)}{A_k(p)}+\log\frac{\log p}{\log q},$$
+  with corrected terms $\delta^2/(2p^2\log p)$ and $\delta^2/(2p^2(\log p)^2)$; local slopes do not give global supporting lines. Section 84 reports level-one $r=2$ exclusion in its stated normal form, the $k=2$ offsets $(0,2,\ldots,2r-2)$ leaving only $r=1$ or the twin $(0,2)$ equality case, and the whole-face budget $\mathcal M+\log V\le(1-\varepsilon)X$, $\mathcal M=\max(U\log p_1,V\log p_q)$. The actual-prime diagonal schedule, SC, twin and $k\ge3$ supply, mixed/higher support, moving $T_0,Q_j$ control, even crossings, and a global contact-group-gap bound remain open.
+
+### 5.6 Fresh-scale correction and the necessity of higher-mass occupancy
+
+For a fresh center $(p,1)$, fixed $b\ge2$, and a distinct-prime hit with $B=S(q,b)$, $L=\log p$, $M=\log q\le L$, and $|pL-BM|\le RL$, put $H=B/q^b$, let $T$ be the common weight and $X=\log T$ (so $M\sim X/b$ and $L\sim X$). The corrected expansion in src §84.6 is
+$$
+L+\log L=bM+\log H+\log M+O_R(p^{-1}),
+$$
+and therefore
+$$
+\boxed{bM=L+\log b+o(1)},\qquad
+\boxed{\frac{K}{p/X}\longrightarrow-b\log b},\quad K=B-bp .
+$$
+Thus $K=O_{R,b}(p/X)=O_{R,b}(p/L)$ and $|K|<p$ eventually. The older displays $bM=L+O(\log L)$ and $K=O_{R,b}(p\log L)$ are weaker, and the earlier B26 quarantine was wrong. Since $\log|K|=X-2\log X+O(1)$ is still full height, this recovers only the already closed fresh divisible alternative; it gives no occupancy or WSC consequence.
+
+A separate working proof shows that distinct fresh prime events with $|E|\to\infty$ and $\min_EW_e\to\infty$ have $\operatorname{diam}W(E)/D_E\to\infty$, using Brun–Titchmarsh/PNT and $f(x)=x\log x$. The mixed selections covered by src §84.6 with $D_{\rm high}=o(D_{\rm fresh})$ inherit divergence. Hence large fresh-dominated finite hull blocks cannot scale into a fixed-$C$ WSC witness; genuine higher-mass occupancy is necessary for a counterexample. This argument needs the fresh-count divergence hypothesis: src §85.7 preserves the unresolved case of a single fresh anchor with higher satellites.
+
+### 5.7 Prioritized unconditional targets
+
+1. **Independent occupancy:** prove (329), or (304), or (296) for $D_0$ plus exclusion of (305); seek cofinal $M_{2,0}(R_m)=o(R_m)$, the fixed-$R$ Light count, or actual-prime occupancy/edge supersaturation for large unbounded-ratio independent selections.
+2. **Comparable frequency:** bound $Z(t)$ or $Z_{\rm close}(t)$ within one ball as in (329), or exclude one fixed shape as in Theorem 115. Frequency across centers is not a substitute.
+3. **One-height rounding:** prove (56), or the fixed-gap/adjacent-start $o(A)$ formulation in src §79.5, using (118). This alone does not close WSC because sparse $\mathsf G$ witnesses remain possible.
+4. **Complementary reciprocal mass:** after Theorem 62, force a divergent share of (177) into an excluded class or bound the remaining sum, using simultaneous integrality of $S_i,N_i=q_i^{ia}$, prime valuations and variable powers.
+5. **Fixed-level CA occupancy:** bound one contact block or prove a fixed-$k$ global gap bound for $J=N+\eta$ with global transformed maximization. Level-one $r=1$, twin $(0,2)$ equality, $k\ge3$ patterns, mixed/higher support and actual prime supply remain open. Named primorial/factorial/lcm exclusions are not general bounds.
+6. **Counterexample direction:** use actual primes and genuine higher-mass occupancy. Fresh-dominated divergence rules out the easy fresh-only construction; real-base, algebraic-integer-sum, perturbed-weight, finite-census and abstract-poset models are not counterexamples.
+
+For CA bookkeeping, $J=N+\eta=\nu_{\rm ord}+2\eta$ with $\nu_{\rm ord}=N-\eta$, so bounded $J$ is equivalent to bounded $\nu_{\rm ord}+\eta$. Intermediate states are not event parameters.
+
+---
+
+## 6. Source-location index (provenance only)
+
+**Local continuation.** Checkpoint 85 is in §7, results 128–134, equations (346)–(352). The table and bottom line below record the incoming state.
+
+The full source note is not included in this pack; the following are provenance labels for the statements above, not links or proof text.
+
+| Logical topic | Source location |
+|---|---|
+| Basic event notation, fixed-anchor remainders, moving reductions, WSC transfer | src §§1–14; Theorems 1–14; equations (1)–(41); CA transfer Theorem 23 in src §26 |
+| Real-base and perturbed-weight barriers | Proposition 16 in src §17; Proposition 18 in src §19; Proposition 37 in src §36; src §54; src §79.4; Proposition 103 in src §79.10 |
+| One-height determinants, continued fractions, short relations, frequency and density bounds | src §§21–45; Theorems 20–47; equations (56)–(139); exact displacement Proposition 41/(118) in src §39 |
+| Finite progression lists and common-anchor arithmetic | src §§46–78; Theorems 48–99; equations (140)–(282); finite-list correction Proposition 64/(178) in src §55 and Corollary 67/(193) in src §58 |
+| Local counting criteria and near-ratio graphs | src §§79–81; Theorems 100–109; equations (283)–(305); independent reduction Corollary 109 in src §81.5 |
+| Arithmetic descent and swarm synthesis | src §82 (Lemmas 110–111, coordinate (306)); src §§83–84 (working member reports and corrections) |
+| Latest unit, triple, contact and prime-power results | src §85, Theorems 112–119 and equations (307)–(329); src §86, Theorems 120–127 and equations (330)–(345) |
+| Failed methods and superseded claims | Companion ledger; src §§24–25, 54–55, 80, 83.6, 84.2, 84.6, 85.1–85.2 and 85.7 |
+
+**Bottom line.** The shortest currently identified unconditional route is a prime-specific estimate for independent occupancy: either the two counts in (329), or finite independent local counts plus the comparable summable-tail condition and exclusion of the light cardinality obstruction (305). The latest divisibility and simultaneous-logarithm results sharpen the arithmetic tools but stop precisely at coefficient height, actual-prime supply, and growing-dimensional occupancy. No unconditional proof or genuine prime counterexample is claimed here.
+
+---
+
+## 7. Checkpoint 85 — Two-way recurrence and common translates
+
+**Goal ledger — NOT YET.** No proof of WSC, bounded jumps or anchored separation, and no prime counterexample. Theorems 128 and 130 are the main advances. The first gives a test at a single root with independently prescribed positive or negative offsets. The second rules out a class of dense critical-band hits in every compact band. The two results have different quantifiers.
+
+### 7.1 Incoming counts and outgoing mass at prescribed offsets
+
+**Theorem 128 (written, coordinator-checked, conditional structure and converse).** Suppose $M(R)<\infty$ at every fixed radius. If $\mathsf F$ holds, there are higher-only witnesses $E_n$ of span at most $C D_n$, $D_n=D_{E_n}$, with $w_{\max}/D_n\to0$. Use any prescribed sequence $R_j\to\infty$. The following properties can be imposed on one sequence of roots in those lists.
+
+Take the interval $J_1=[-1,1]$, reusable for multiple tests. **If $D(t)=o(t)$, one may instead prescribe any countable list of bounded open intervals $J_s$ of positive length**, including intervals strictly to either side of zero. For each fixed interval and each fixed finite coloring, the roots have both many heavier neighbors and substantial lighter mass of the same color. More precisely, for a test at $R=R_j$ draw the arrows
+$$
+ e\longrightarrow f\quad\text{if}\quad
+ H^{-1}\le w_f/w_e\le 1,\qquad
+ (W_f-W_e)/(R w_e)\in J_s . \tag{346}
+$$
+Here $H$ is finite, chosen before height for each test and scale. In the $D=o(t)$ case also require $w_f/w_e\le 1/B_j$ for some $B_j\to\infty$. For an incoming arrow use the sender's normalization throughout.
+
+List the interval and coloring tests by $k$, allowing any finite number $h_k$ of colors fixed before height, with assignments varying by list. Colors may include the success bits of earlier stages. At stage $j$ test an initial segment $k\le b(j)\le j$ with $b(j)\to\infty$ sufficiently slowly. There are constants $c_k>0$ and a set of indices of upper natural density at least $3/4$ such that at every fixed index in this set, eventually on the root sequence, every active test satisfies
+$$
+ \sum_{e\to f\ \mathrm{matched}} w_f\ge c_k R_j w_e,\qquad
+ \#\{g\to e\ \mathrm{matched}\}\ge c_k R_j . \tag{347}
+$$
+Here $e$ is the root and matched means the same color as $e$. If the radii are free, take $b(j)=j$ and prescribe $B_j\to\infty$ in advance in the separated version. Conversely, even the first inequality for one fixed bounded interval and fixed $c_k>0$ at unbounded radii, with arbitrarily high realizations at each radius, implies $\mathsf F$.
+
+**Proof.** Finite $M$ forces $w_{\max}/D_n\to0$ by centering at the heaviest event on any contrary subsequence. Fresh mass is negligible by §5.6 if the fresh count diverges, and by diffuseness on bounded-count subsequences. Delete it and enlarge $C\ge1$. In the converse, the outgoing list plus its center has at least $c_k R_j$ events and span at most $2(1+\sup_{J_s}|x|)R_jw_e$. Take a height diagonal.
+
+For the forward assertion write $J_s$ with midpoint $m$ and half-length $p>0$. Put $U=1+|m|+p$. At fixed $R$, the total weight below $w_e/H$ in $B_{UR}(e)$ is at most $(M(UR)+1)w_e/H$ eventually. Choose $H$ so this costs at most $c_k Rw_e/2$. For the separated version, at any fixed $B$ the mass with $w_e/B<w_f\le w_e$ in that ball divided by $w_e$ is eventually at most
+$$
+ \sum_{i=0}^{\lceil\log_2 B\rceil}2^{-i}\bigl(D(2^{i+2}UR)+1\bigr)=o_{B,U}(R).
+$$
+Indeed, recenter each dyadic weight class at its heaviest member. For each finite set of tests take $B$ large enough that $U/B<p/2$ for all of them, then take $R$ large enough for the cost to be at most $c_k R/2$ in each. This gives the asserted slow diagonal for prescribed radii. All omissions together cost at most $c_k R w_e$.
+
+Here is the packing step that allows intervals away from zero. Within one color let $A$ be any subset and $F\subseteq A$ consist of vertices with outgoing mass into $A$ at most $dRw_e$. Give each $e\in F$ an auxiliary interval
+$$
+ I_e=W_e+Rw_e[m-p/2,m+p/2].
+$$
+Select the heaviest remaining vertex and delete it and all remaining vertices whose auxiliary intervals intersect its own. For a deleted $f$ with $v=w_f/w_e\le1/B$, intersection implies
+$$
+ \left|\frac{W_f-W_e}{Rw_e}-m\right|\le p/2+(|m|+p/2)v<p .
+$$
+Thus the deletion is charged to an arrow or to the omission budget. In the unrestricted centered case intersection directly implies $|W_f-W_e|\le Rw_e$, including equal weights. Selected intervals are disjoint, of length $pRw_e$, in a span at most $CD_n+2URw_{\max}$. Consequently
+$$
+ \frac{D_F}{D_n}\le (d+c_k)(C+o(1))/p . \tag{348}
+$$
+The outgoing bad set in that color costs at most $2c_k(C+o(1))/p$. For the incoming bad set $A$, the sum over its members of outgoing mass into $A$ equals the sum of each recipient weight times its incoming count from $A$, hence is at most $c_k R D_A$. At least half the mass of $A$ has outgoing mass into $A$ at most $2c_k R w_e$. Apply (348) to this half. Both bad sets together cost at most $8c_k(C+o(1))/p$. Choose $c_k$ with $\sum_k 8Ch_k c_k/p_k<1/8$, where $p_k$ is the corresponding half-length.
+
+Choose a root with probabilities $w_e/D_n$. Each fixed stage succeeds with limiting lower probability at least $7/8$. Pass to a subsequence on which all finite success-string probabilities converge. Realize these consistent probabilities by recursively splitting $[0,1)$ into half-open intervals of the prescribed lengths. The mean of every initial bit average is at least $7/8$, so the set with average at least $3/4$ has measure at least $1/2$. Some point lies in infinitely many such sets. Its prefixes all have positive probability and are realized by a diagonal of actual roots. This proves (347). Including earlier success bits in later colors allows finite iteration from larger to suitably earlier successful stages. No disjointness of branches is implied. Replacing $c_k$ by $c_k\epsilon_j$ with $\epsilon_j>0$, $\sum_j\epsilon_j\le1$, and adjusting cutoffs gives success at every fixed stage by a union bound, with that loss. $\square$
+
+**Consequence for the remaining proof burden.** After finite $M$ and $D(t)=o(t)$, it suffices to exclude simultaneous (347) for even one choice of finitely many nonempty intervals and a cofinal sequence of radii, for every positive lower constant. For example take $(-2,-1)$ and $(1,2)$. This replaces a summable decay estimate by sublinearity and a separate test on both sides at widely different weights. Neither sublinearity nor this exclusion has been proved. If $\limsup D(t)/t>0$, the comparable lists alone give a witness by the weight lower bound $w_e/2$. Under $D=o(t)$ every moving band $[u_n,2u_n]$ has negligible witness mass. Split it into two classes of ratio strictly less than two and use the centered greedy packing with at most $D(R)+1$ members per deletion, then send $R$ to infinity. A slow diagonal removes any countable family of specified bands, each eventually, before rerunning the proof. In particular (56) cannot by itself control this alternative.
+
+**Proposition 129 (written, coordinator-checked, conditional).** Under $\mathsf F\land\neg\mathsf G$ put $P_R=1+P_\perp(R)=o(R)$ by (284) and $\mathsf H\Rightarrow\mathsf G$. There is also a divisible version of (347), with thresholds $d_k=c_k R/P_R$ in place of $c_kR$, without the angular prescription. Take $R$ large so $d_k\ge1$ for each active test. Use arrows from heavier to lighter, loops allowed, requiring the sender's exponent to divide the recipient's and both to belong to some $B_R(g)$ in the family with both weights at least $w_g/H$. Thus the distance is at most $2RH$ times the smaller weight. Choose $H$ so the omitted bottom tail in each centered ball costs at most $c_k Rw_g$.
+
+**Proof.** In a fixed truncated ball each higher exponent occurs once, and weight order reverses exponent order by monotonicity and the factor of at least two for increasing an exponent. For a subset $A$ of one color let $F\subseteq A$ have outgoing mass into $A$ at most $d w_e$ per vertex, $d\ge1$. In the truncated $F$-ball about $e\in F$ sample each vertex with probability $1/(2d)$ independently, then discard the lighter endpoint of each sampled nonloop arrow. Every divisible pair was tested. Expected surviving mass is at least $(1/(2d)-d/(4d^2))$ times the ball mass. The survivors form an antichain of mass at most $P_Rw_e$ eventually. Thus a centered greedy deletion costs at most $(4dP_R+c_k R)w_e$. Packing gives $D_F/D_n\le(4dP_R/R+c_k)(C+o(1))$. Use $d=d_k$ for outgoing and $2d_k$ for the half-mass incoming argument. Taking $\sum_k 70 C h_k c_k<1/8$ permits the same success-string proof. At fixed $R,H$ the weight ratios equal inverse exponent ratios up to $o(1)$ uniformly, so the outgoing assertion gives reciprocal mass at least $d_k-o(1)$ including the loop. The scale inflation $2RH$ is essential to this proof. $\square$
+
+**Barrier to a uniform positive lower limit (written, coordinator-checked).** In an abstract array of marked weighted points (x,w) on the line, all w>0, test counts only in each designated finite array, with marks x replacing W. There are arrays of mass ≥1/2 and span ≤1, with maximum weight tending to zero, bounded M(R) for every fixed R and D(t)=o(t), with the following property. For an increasing sequence m_j of odd integers tending to infinity there are finite A_j→∞ such that for every n≥j and every point e of array n, there is some m_j/4≤t≤A_j such that
+$$\sum_{f:\ |x_f-x_e|\le t w_e,\ w_f\le3w_e} w_f\le (4/m_j)t w_e.$$
+In particular, no sequence of roots in this model has positive outgoing liminf. Even radii restricted to dyadic numbers suffice with a factor 2 loss, by rounding down. The proof uses no arithmetic, so this is not a prime counterexample.
+
+Start with one point of weight 1 at the midpoint of the unit interval. At step j, take m=m_j≥9 so large that ∑_j 4/m_j<1/2. Use K finite with 2m (1−1/m)^K ≤ 1/m. Partition [0,1] into m equal cells, stop at the middle one and subdivide each other cell into m equal parts, again stopping the respective middle part. Continue to depth K. The unstopped cells then have total length (1−1/m)^K and are called residual. Insert empty length md on both sides of each residual cell of length d, keeping cell order and lengths. Total interval length is at most 1+1/m.
+
+Assign tiers 1,...,K by stopping depth, with residual tier K+1. In each cell of tier ℓ and length d place many disjoint copies of the previous array in intervals of length s_ℓ, scaling both positions and weights by s_ℓ. Leave at least j s_ℓ empty space at either end of the cell and cover at least (1−1/m)d of the cell by the copy intervals. This is possible by taking s_ℓ≤d/[m(2j+2)] and fitting as many copies as allowed. Choose s_{K+1} first and proceed backwards, each s_ℓ so small that every weight in tier ℓ is less than one fourth the least weight of any later tier (finite and positive). Rescale the whole extended interval and all weights by the reciprocal of its length. This gives array j. The total mass multiplies by at least (1−1/m)/(1+1/m)≥1−2/m and at most one, so stays in [1/2,1]. Maximal weight decays to zero.
+
+Before the final rescaling, for every point in a stopped cell of length d, the interval of radius md/4 stays in its parent cell of length md, allowing any extensions by empty gaps. Indeed even a point at the edge of the middle cell lies at distance at least (m−1)d/2 from the parent boundary. Every other occupied cell in this interval belongs to a later tier and has weights >4w_e. For a residual cell the radius stays within the cell and adjacent empty space. In either case eligible mass is ≤d, and t=md/(4w_e) lies in [m/4,A_j] for finite A_j by finiteness of the construction and w_e≤d. All such tests persist in every copy at later steps since the radii remained inside the array. This proves the claimed adaptive sparsity.
+
+For fixed R use j>R. In every copy of array j the R w_e-neighborhood of a point in tier ℓ lies inside its cell, thanks to the j s_ℓ guard and w_e≤s_ℓ before normalization. It meets at most 2R+3 copy intervals of length s_ℓ. Thus its total count is bounded by (2R+3) times the size of array j−1 in all arrays n≥j. This proves finite M, even without the weight restriction.
+
+To see D(t)=o(t), fix j and take any set of points of weights between u/2 and u in an interval of length 2tu in array n≥j. At each point use the test radius r=t_e w_e≤A_j u just obtained. Select balls in decreasing radius, deleting all remaining centers inside each selected ball. Half-balls are disjoint, contained within an interval of length (2t+A_j)u. All deleted points count toward the test because their weights are at most twice the selected weight. Hence total mass ≤(4/m_j)(2t+A_j)u and count ≤(8/m_j)(2t+A_j). Send t→∞ first, then j→∞.
+
+
+### 7.2 Common translates of critical-band hits
+
+**Theorem 130 (written, coordinator-checked, independent second reading).** Let $A=\sqrt X$, $0<c<C$, let $r$ be sufficiently large but fixed, and let $h$ range over $r$ distinct integers, varying with $X$ and bounded in modulus by $\epsilon_r A$. The bound also holds for growing $r$ in the range justified below. One may take $\epsilon_r=\exp(-1000r)$. The number of integers $a\in[cA,CA]$ for which **every** $a+h$ has an integer base $q_{a+h}\ge2$ with $|W(q_{a+h},a+h)-e^X|\le X^3$ is
+$$
+O_{c,C}(A/\log r) . \tag{349}
+$$
+uniformly in these shifts, at large $X$ depending only on $c,C,r$. In fact $e^{(1-\eta)X}$ for any fixed $\eta>0$ is allowed in place of $X^3$. First fix $r$ before height, then use the uniform argument at the end. No primality is needed.
+
+#### Analytic expansion
+
+Set $t=\log(a/A)$, $I=[\log c,\log C]$, $L(t)=e^{-t}$, $l=1/C$, $u=1/c$. Work in $|t|\le R=100\pi r$. Put $a=Ae^t$, $b=a+h$, $\tau=t+\log(1+(h/A)e^{-t})$ (log near 1). Define $v$ by
+$$
+v+\log(1+v/X)=\tau-\log A,\qquad s_b=(X+v)/b,\quad V=\exp s_b,\quad U=\exp s_a
+$$
+(the subscript $a$ means $h=0$). Contraction in $|v|\le 2(\log A+R+2)$ yields an analytic solution for large $A$. Thus $V^b s_b=e^X$ with the designated logarithm, $s_a=A L(t)+O_r(\log A/A)$, and
+$$
+|s_b-s_a|\le 2\epsilon_r e^{2R} A+O_r(\log A/A)\le \sigma_r A,\qquad \sigma_r=e^{-300r}.
+$$
+For $|z|\le1/8$ define $w$ by
+$$
+w+\log(1+w/(b s_b))-\log(1-z e^{-w/b})+\log(1-s_b e^{-X-w})=0.
+$$
+This is again analytic, by uniform contraction in $|w|\le1$ (the other terms total $<1/2$ and their derivatives are $o_r(1)$ as $A$ grows). For real $t\in I$, evaluation at $z=1/V$ gives the exact inverse $V e^{w/b}$ of weight $e^X$, by $S(y,b)=(y^b-1)/(1-1/y)$. A hit differs by $O(e^{-\eta X/2})$, since the logarithmic derivative of the weight with respect to $\log y$ is at least one, and the inverse is $e^{O(A)}$. For each fixed $K$ we obtain on a hit
+$$
+q_{a+h}=\sum_{j=0}^K U^{1-j}F_{jh}(t)+O_{K,r}(e^{-K A(L(t)-\sigma_r)}),\qquad
+F_{jh}=(V/U)^{1-j}[z^j]e^{w/b}. \tag{350}
+$$
+Cauchy's estimate on $|z|=1/8$ proves the error. For $j=0$ use just $F_{0h}=V/U$ as $w(0)=O_r(e^{-X/2})$. The amplitudes are analytic on $|t|\le R$ and bounded by $O_K(1)e^{(K+1)\sigma_r A}$.
+
+#### An integer relation
+
+Choose $K_0 l>4$ with $K_0$ an integer, $H>10(K_0+1)(u+6)^2$, $B>3000H$, $K>K_0$ an integer with $(K+1)l>B+6$, and finally $r$ sufficiently large. Introduce
+$$
+D=\left\lceil\frac{HA}{r\log r}\right\rceil,\quad
+P_h(a)=\sum_{k<D} c_{hk}\binom ak,\qquad
+Q_j(t)=\sum_h P_h(Ae^t)F_{jh}(t).
+$$
+Coefficients are initially integers in $[0,\lfloor e^A\rfloor]$. Since $|\binom ak|\le(e(Ae^R+k)/k)^k$ for $k>0$, all $P_h$ and $Q_j$ for $0\le j\le K$ are bounded by $e^{2A}$ on $|t|\le R$. More precisely, for coefficient maximum at most one the bound is $\exp(101\pi H A/\log r)$, by the same estimate, for large $r$ then large $A$.
+
+Map the vectors to the first $m=\lceil4(u+5)A/\log r\rceil$ Taylor coefficients at zero of every $Q_j$, $0\le j\le K_0$. These real coefficients lie within $\pm e^{2A}$. Dividing them into intervals of length $e^{-(u+3)A}$ gives at most $\exp((u+6)A m(K_0+1))$ boxes, fewer than the number of vectors by choice of $H$. Take a nonzero difference in one box. On $I$ the contribution of the first $m$ terms of each resulting $Q_j$ is at most $e^{-(u+2)A}$ for large $r$, and the Taylor tail has the same bound by $2e^{2A}(\max(1,\sup_I |t|)/\sqrt r)^m$. On every common start the integer $\sum_h P_h(a)q_{a+h}$ now has modulus $<1$ by the expansion to $K_0$, and so vanishes. Divide the polynomials by the maximum absolute binomial coefficient in this vector, preserving identities and giving normalized maximum one. By the preceding sharper bound, with $\gamma=101\pi H/\log r$, on every common start the expansion to $K$ now gives
+$$
+\sum_{j=0}^K U^{-j} Q_j(t)
+=O_{K,r}(\exp((-(K+1)L(t)+K\sigma_r+\gamma)A)).
+$$
+
+#### Monodromy lower bound
+
+Claim $\sup_I|Q_0|>e^{-BA}$. Otherwise interpolate from $n_0=\lceil1000H A/\log r\rceil$ equally spaced points in $I$, using contour $|t|=R$. For $t\in I$ and $0\le m<r$, evaluation at $t+2\pi i m$ has Lagrange norm at most $(O_I(r))^{n_0}$ (factorial separation), and Cauchy remainder $\le 2e^{\gamma A}10^{-n_0}$. Thus $|Q_0(t+2\pi i m)|\le e^{-A/\log r}$ for large $r$ then $A$.
+
+These rotations preserve $a$. The matrix $F_{0h}(t+2\pi i m)/F_{0h}(t)$ has inverse norm $O_r(A^{r(r-1)})$ uniformly, including moving shifts. To see it, extend the ratios to $z=m/A$, $y=h/A$ in fixed small complex disks. Keep $b=A(e^t+y)$ unchanged and add $2\pi i A z$ to the right side defining $v$ at $y$, and likewise at zero. This defines an analytic kernel: both shifted equations have contraction solutions in $|v|=O(A)$, and changing the right side changes $v$ by $2\pi i A z+O(1/A)$. Hence the kernel converges locally uniformly to
+$$
+\exp\{2\pi i z((e^t+y)^{-1}-e^{-t})\}.
+$$
+Divide its evaluation determinant by the Vandermonde products of the nodes in $z$ and in $y$. This is precisely the determinant of iterated initial-segment divided differences by triangular row and column transformations. These differences are continuous even at repeated nodes by Cauchy's integral formula (divide the kernel by the corresponding products of linear factors before integration). Uniformly the $z$ nodes tend to zero, while $y$ nodes can tend to distinct or coincident points of $[-\epsilon_r,\epsilon_r]$. At zero $z$ nodes the row functions in the limit are $(2\pi i)^m((e^t+y)^{-1}-e^{-t})^m/m!$. Their determinant divided by the $y$ Vandermonde is
+$$
+\prod_{m=0}^{r-1}\frac{(2\pi i)^m}{m!}
+\prod_{i<j}\frac{-1}{(e^t+y_i)(e^t+y_j)},
+$$
+uniformly separated from zero for fixed $r$. The original Vandermondes are each at least $A^{-r(r-1)/2}$ in modulus by distinctness. This proves the claimed inverse bound.
+
+As $|F_{0h}(t)|\ge e^{-\sigma_r A}$, it follows that every $|P_h|\le e^{-A/(2\log r)}$ on $[cA,CA]$. Interpolation at $D$ evenly spaced points there bounds all values at $0,1,\ldots,D-1$ by this times $e^{O_{c,C}(D)}$ by factorial separation. Finite differences cost at most another $2^D$ for each binomial coefficient, contradicting maximum one. This proves the claim. It is important that $K$ used below may be much larger than $H$, while the pigeonhole step used only $K_0$.
+
+#### Counting the remaining samples
+
+Taylor-truncate each normalized $Q_j$ on $I$ at degree $n=\lceil4(B+8)A/\log r\rceil$ to real polynomials $T_j$, with error $\le e^{-(B+5)A}$ by Cauchy at $\sqrt r$. Consequently $\sup_I|T_0|>e^{-BA}/2$, and on common starts
+$$
+\left|\sum_{j=0}^K U^{-j} T_j(t)\right|\le e^{-(B+4)A}.
+$$
+At most $O(n)$ samples have $|T_0(t)|\le e^{-(B+1)A}$. Indeed $n+1$ of them, spaced at least $1/(CA)$ apart, allow Lagrange interpolation to all $I$ of norm $\le(O_{c,C}(A/n))^n<e^{A/2}$ for sufficiently large $r$, a contradiction. At any remaining common start the largest term has modulus at least $e^{-(B+1)A}$. Thus two nonzero terms are comparable within $2K$, and for some $i\ne j$,
+$$
+\big|\log|T_i(t)/T_j(t)|-(i-j)A e^{-t}\big|\le \log(2K)+1.
+$$
+Each such pair accounts for $O_{c,C,K}(n)$ samples. Here are all details. For a nonzero real polynomial $T$ of degree $d\le n$, the set $|T'/T|\ge\lambda=l A/4$ plus its real zeros is a union of $O(n+1)$ intervals and points (use $T'^2-\lambda^2 T^2$), of total length at most $4\pi d/\lambda$. For the length bound reflect all roots to the closed lower half-plane, retaining multiplicities, and set $F(z)=\sum_{k=1}^d 1/(z-z_k)$. Then $\Re F(x)=T'(x)/T(x)$ on the real axis away from zeros, and $\Im F\le0$ above it. The function $G=F/(1+iF/\lambda)$ is analytic on the closed upper half-plane with all real poles removable. Since $G(z)=d/z+O(z^{-2})$, integrating on an upper semicircle gives $\int_{\mathbb R}-\Im G(x)\,dx=\pi d$. Here $-\Im G\ge0$, and it is at least $|F|^2/(\lambda(1+|F|/\lambda)^2)\ge\lambda/4$ where $|F|\ge\lambda$. This proves the length bound.
+
+The exceptional intervals for $T_i,T_j$ contain $O(n)$ samples by spacing. On their complement the derivative of the expression inside the absolute value has constant sign and magnitude at least $lA/2$ on each component, so only $O_{c,C,K}(1)$ samples occur per component. Summing proves the claimed $O_{c,C}(A/\log r)$ count.
+
+#### Uniform growth addendum
+
+One may in fact allow all $r_0(c,C)\le r\le (\log A)^{1/3}$, with a threshold in $A$ independent of $r$. On $|t|\le100\pi r$, $e^{100\pi r}=A^{o(1)}$ uniformly, so $|b|=A^{1+o(1)}$, the contractions have the same bounds, $|s_a-A L(t)|\ll e^{100\pi r}(\log A+r)/A$, and the claimed $\sigma_r A$ margin still holds. The Taylor coefficient errors, binomial growth, rounding of degrees and contour estimates are uniform by the displayed inequalities ($D\to\infty$ uniformly). The remaining issue is the coalescing-node estimate with $r$ growing. On a fixed bidisk about $(0,0)$ sufficiently small depending only on the band, the kernel differs from its limit by $O_{c,C}(A^{-2})$, by the displayed $O(1/A)$ correction to $v$ divided by $b$ and its analogue at zero. Evaluate divided differences by Cauchy on the boundary of this bidisk, chosen so all nodes are within half the radii. For every entry the change from replacing the kernel by its limit is $O(e^{O_{c,C}(r)}A^{-2})$. The further change replacing all $z$ nodes by zero is $O(e^{O_{c,C}(r)}r^2/A)$ by telescoping the products of reciprocal linear factors. All entries themselves are bounded by $e^{O_{c,C}(r)}$. By the permutation formula the change in determinant is $\le e^{O_{c,C}(r^2)}A^{-1}$. The explicit limiting determinant has modulus $\ge e^{-O_{c,C}(r^2\log(2r))}=A^{-o(1)}$ in this range. Consequently the original matrix has inverse norm at most $\exp(O_{c,C}(r^2\log A))$, which is $\exp(o(A/\log r))$. This suffices without any substitution into an unquantified fixed-dimensional bound.
+
+**Corollary 131 (written, coordinator-checked).** Any $\lfloor(\log A)^{1/3}\rfloor$ distinct shifts of size at most $A^{1-\nu}$ for fixed $\nu>0$ have $O_{c,C}(A/\log\log A)$ common starts, uniformly in the choice of shifts. For every fixed $r$ large enough, restrict starts to those keeping the shifts in the band (losing at most $r$ endpoints). The union bound with shifts $0,1,\ldots,r-1$ gives a fixed relative deficit of hits in **every** compact band: all but $O(A/\log r)$ starts are missing at least one of the $r$ labels, and each miss covers at most $r$ starts. Running this on any fixed arithmetic progression with shifts $0,d,\ldots,(r-1)d$ and $r$ chosen after $d$ gives a strict deficit there as well.
+
+**Barrier to deducing (56) from (349) alone.** For the combinatorial barrier one can avoid invoking a concentration theorem. With independent Bernoulli labels of mean $\rho$, for fixed shifts of size $r$ any two indicators of common success are independent unless their starts differ by a difference of shifts. Hence their dependency graph has maximum degree $\le r^2$ and is greedily colorable with $r^2+1$ colors; indicators within a color class are independent. If the total count exceeds its expectation by $\delta A$, some class exceeds by $\delta A/(r^2+1)$. For centered Bernoulli $Z$, $\mathbb E e^{sZ}\le\exp(2s^2)$ for $0<s<1$ by Taylor's theorem. Multiplication and Markov's inequality at small fixed $s$ depending on $\delta,c,C,r$ give $e^{-\Omega_{\delta,c,C,r}(A)}$, beating the $O(A^r)$ choices. The estimate persists at $r\le(\log A)^{1/3}$ with tolerance $1/\log\log A$, by the same calculation with $s\asymp ((r^2+1)\log\log A)^{-1}$ and union over the allowed $r$. Thus positive-density random labels satisfy the entire translate estimate with high probability. No statement about actual primes is inferred from this.
+
+### 7.3 Arithmetic on lists of unrestricted size
+
+All estimates on one list of distinct prime events in the window, of arbitrary cardinality depending on X, with $L_i=\log q_i$, $W_i=S_i L_i$ and $N_i=q_i^{b_i}$. We have $\log N_i=X+O(\log X)$ and $1/N_i\ll X e^{-X}$ uniformly. The elementary observation used repeatedly is that for a nonunit positive rational $Y$,
+$$
+|\log Y|\ge e^{-h(Y)}
+$$
+by $|\log u-\log v|\ge |u-v|/\max(u,v)$ on its reduced numerator and denominator.
+
+**Proposition 132 (short products, written and coordinator-checked).**
+
+Let $g\ge1$ divide all $b_i$ on the support in question, $d_i=b_i/g$. For any nontrivial exact relation
+$$
+\prod_i(N_i-1)^{m_i}(q_i^g)^{n_i}=1,
+$$
+the projected vector $t_i=d_i m_i+n_i$ is nonzero and $K=\sum|m_i|>0$. Indeed $K=0$ is impossible by unique factorization. If $t=0$, then $\prod D_i^{m_i}=1$, $D_i=1-1/N_i$, impossible by the square valuation matrix on the $q_i$ after multiplying rows by $L_i$: each diagonal has modulus $\log N_i$, strictly larger than the total off-diagonal mass $\le\log(N_i-1)$ in its column. Consequently
+$$
+e^{-h(\prod q_i^{t_i})}\le\left|\log\prod q_i^{t_i}\right|=g^{-1}\left|\sum m_i\log D_i\right|\ll KXe^{-X}/g.
+$$
+The height on the left is exactly the larger of the positive and negative projected log masses. If $n=0$, then $K\ge (2-O(\log X/X))g$ for a nontrivial relation: assume $K\le2g$, and the displayed inequality forces one side's mass $\ge X-O(\log X)$. The other differs by $O(Xe^{-X})$. Their sum is bounded by $K(X+O(\log X))/g$.
+
+Independently no common exponent divisor is needed for either actual increments $z_i=\log(1+1/S_i)$ or $z_i=1/S_i$, chosen separately. Put $Y=\prod q_i^{m_i}$ for any nonzero vector, $K=\sum|m_i|$. Then uniformly
+$$
+e^X\sum m_i z_i=\log Y+O(K X^4e^{-X}). \tag{351}
+$$
+This follows by $e^X/S_i=L_i(1+O(X^3e^{-X}))$ and the elementary log series. In particular at $h(Y)\le X-\log K-5\log X$ the absolute value of the sum is at least $e^{-X-h(Y)}/2$. Every exact relation needs $\sum |m_i|L_i\ge 2X-O(\log X)$: otherwise assume this mass $\le2X$, so $K\le2X/\log2$, apply rational isolation as above and note that positive and negative masses differ by $O(K X^4e^{-X})$. These estimates apply to one row, any support size. They are much weaker in exponent than (345) when its multiple rows and size conditions apply.
+
+**Proposition 133 (multiplicative Sidon spacing, written and coordinator-checked).**
+
+Take distinct exponents on the list. When $\min q_i\ge X^3$, any two different unordered pairs allowing repeats satisfy
+$$
+\left|\log\frac{S_i S_j}{S_k S_l}\right|\gg \frac{(\log X)^2}{X^4}. \tag{352}
+$$
+If $b_i b_j\ne b_k b_l$ the lower bound is $\gg (\log X)^2/X^2$. Both inequalities continue to hold for $1/S_i$ or $\log(1+1/S_i)$ as the individual factors (these two may be mixed), and with threshold $\min q_i\ge X^4$ the same holds for $N_i,N_i-1$ (these can be mixed among themselves).
+
+Indeed set $x_i=\log b_i$, $B=\max b_i\le (1+o(1))X/(3\log X)$, and let $H(y)+\log H(y)=y$. Writing $T_i=\log N_i$ and $C_i=\log S_i-T_i=O(q_i^{-1})$ gives
+$$
+T_i=H(X+x_i-C_i+O(X^3e^{-X})).
+$$
+Uniformly for $0\le x\le\log X$ with bounded perturbation, $H'(X+x)=1-O(X^{-1})$ and $H''(X+x)=H/(1+H)^3=(1+o(1))/X^2$. Therefore $\log S_i=H(X+x_i)+O(1/(X q_i)+X^3e^{-X})$ and each factor's log, with sign reversed for the reciprocal or increment family, differs from $H(X+x_i)$ by $O(X^{-4})$ in its stated range. If the exponent products differ, the linear Taylor term about $X$ in the difference of the two sums dominates, of modulus $\ge (1-o(1))/B^2$. The quadratic remainders for a pair are nonnegative and total $\le(1+o(1))(\log X)^2/X^2$, less than half that lower bound. If products agree, both pairs have the same midpoint $c$ of the two $x$ values. Their nonnegative half-spreads $s>s'$ have difference at least $1/B$ by spacing of the larger coordinates. The function $F(s)=H(X+c+s)+H(X+c-s)$ has $F'(0)=0$ and $F''\ge (2-o(1))/X^2$ between zero and $s$. Thus the separation is at least $(1-o(1))(s^2-s'^2)/X^2\ge(1-o(1))/(B^2 X^2)$ before negligible $O(X^{-4})$ errors. This proves both estimates.
+
+
+**Proposition 134 (written, coordinator-checked relative to the inherited logarithm bounds).** Suppose $g$ divides every supported exponent. No nonzero integer vector gives
+$$
+ \prod_i(N_i-1)^{m_i}(q_i N_i-1)^{n_i} q_i^{k_i}=1,
+ \qquad K=\sum_i(|m_i|+|n_i|+|k_i|),
+$$
+along a sequence with $K=o(g/\sqrt{X\log X})$. If $g\le X^{1-\delta}$ for fixed $0<\delta<1$, the larger range $K=o(g\sqrt{\log X/X})$ works.
+
+**Proof.** Put $t_i=m_i+n_i$, $d_i=b_i/g$, $\beta=\prod q_i^{-(n_i+k_i)}$, $Z=\prod q_i^{d_i t_i}$. Taking out the leading powers gives $|\log\beta-g\log Z|\ll KXe^{-X}$, with both heights $O(KX/g)=o(X)$. If $t\ne0$ this form is nonzero by unique factorization since $2K<g$ eventually. In the first range (146) would give $X\ll(1+KX/g)^2\log X=o(X)$. In the second range, if the logs are dependent, both rationals are integer powers of the rational generated by the primitive valuation vector of $Z$. Its height is at most $h(Z)$, so a nonzero form has modulus at least $\exp(-o(X))$, impossible. Otherwise $g\log Z=X\sum t_i+O(K\log X)$ and $K\log X=o(X)$ force $\sum t_i=0$. Both log moduli are $O(K\log X)$. Apply (298) to these two independent rational logarithms and the one form, with $E=X^{\delta/2}$, both $U_i=C KX/g$ for a sufficiently large constant, and $V=O(\log X)$. These cover the heights and $E$ times the log moduli since $X/g\ge X^\delta$. The parameter $b$ of (298) is bounded in terms of $\delta$. Thus $X\ll_\delta (KX/g)^2/\log X=o(X)$. Only two logs were used regardless of list size.
+
+Hence $t=0$ and rational isolation forces $\beta=1$, giving $k_i=-n_i$. The remaining relation uses $(q_iN_i-1)/(q_i(N_i-1))=1+1/S_i$ with coefficients $n_i$. Their total absolute log mass is $O(KX/g)=o(X)$, impossible by Proposition 132 unless all vanish. $\square$
+
+### 7.4 Verification and handoff
+
+**Run.** One direct Codex round with three parallel contributors and one coordinator, same inherited model and reasoning settings. The initial allocation was about 12 minutes per direction with an additional review allowance. No per-member call cap or credit meter was visible. The user requested checkpoint delivery during synthesis. This was not an Open Math OS swarm. Local records are outside the four-file handoff.
+
+**Review log.** The mass contributor supplied centered recurrence, the divisible refinement and the lower-limit barrier. The coordinator checked the packing and weighted reversal, and extended packing to translated intervals in (346). The translated extension has had one reading. The rounding contributor supplied the analytic proof. The arithmetic contributor independently checked it, including coalescing nodes and growing dimension. The coordinator checked the inverse equation, both truncations, determinant normalization and logarithmic derivative estimate. The arithmetic contributor supplied the product and spacing arguments. The coordinator checked the isolation bounds, convexity and the budgets in (146) and (298) as stated in §3.2. The external originals and historical transfer were not re-audited. No numerical experiment, Lean build or external peer review is claimed. No inherited mathematical section required correction. The preliminary fixed-shift proof is superseded by Theorem 130.
+
+**Burden and next allocation.**
+
+1. For WSC the former comparable route needed (296) and exclusion of (305). The new alternative needs finite local counts, sublinearity and exclusion of the joint returns (347). First test the two opposite intervals in §7.1 with the same root. In parallel, (305) still needs an actual prime bound. No mass-only estimate excludes a single anchor with negligible satellite mass.
+2. For (56) a fixed fractional deficit was previously available in selected bands. Now every compact band has a deficit, and an unbounded number of common small translates has zero relative frequency by truncation to arbitrarily large fixed $r$. The missing step is controlling rows where different shifts fail at different starts. Eliminating $p$ missing entries by minors of size $\exp(O(A))$ per entry can cost $\exp(O(pA))$, beyond the current integer-isolation margin. Reopen this approach with a uniform elimination bound or a prime-specific restriction on the missing patterns.
+3. Propositions 132–134 permit moving supports without passing a fixed-dimensional estimate to a growing list. They do not force a short product relation or control tall coefficients. A next arithmetic test is to force such a relation on the divisible returns in Proposition 129, tracking $g$ against $X$. Do not assume a rate from eventual divisibility. Further work should prioritize these supply questions over sharpening the spacing constant.
+
+**Files and hashes.** The incoming primary file was backed up at `.scratch/alpha1-separation-CP84.md`. SHA-256 values below are for provenance. Only the four top-level handoff files belong in the ZIP. The outgoing primary digest is recorded separately to avoid self-reference.
+
+| File | SHA-256 |
+|---|---|
+| `.scratch/alpha1-separation-CP84.md` | `f008825c53ec162ce8954b3884e630366952f1d1199d0a0e6351dafc27323a77` |
+| `open-math-research-protocol.md` | `c28d46e4f76448ec02474b9a73dede4c1cb74682fe603285986485436908d611` |
+| `paper1_5_alpha1.tex` | `e04fbf7f42b2d525933d24b890f57642d1e36d25302cb3f4ed59771114dff6b4` |
+| `.scratch/mass/proof.md` | `96b4c7b03a72ba70f366267731835950c02c3a3fb688a8c1a88b4f95859e4c08` |
+| `.scratch/mass/divisors.md` | `731d459cd7e304dd17ca7e3a5f914506bad6a09ad5f376ef144c3bd25b5a53a3` |
+| `.scratch/mass/barrier.md` | `54b3b9b862de7bc9f79e9d46d17c1f7940b14c78a7d0b18a7b00fa00ceda051e` |
+| `.scratch/rounding/R2.md` | `94915eca03f476526944d64dd2b4feba7d523630afd067c2caa538120b35c784` |
+| `.scratch/arithmetic/A-C.md` | `0f2fe4765341f3c8e825083d382dc630e5e6e06287534e17605da9bf32e7c158` |
+| `.scratch/arithmetic/member.md` | `5fb62e10d2d1a93afc8905c01fbf478b719f1038d07729ab76de2824ff1987f6` |
