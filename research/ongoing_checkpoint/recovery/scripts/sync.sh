@@ -2,8 +2,15 @@
 # Run from repository root during an active checkpoint. Only named recovery records.
 set -eu
 d=research/ongoing_checkpoint/recovery
+base=$d
+label="Active checkpoint"
+if [[ -n ${CHECKPOINT:-} ]]; then
+  [[ $CHECKPOINT =~ ^[0-9]+$ ]] || exit 2
+  d="$base/CP$CHECKPOINT"
+  label="Checkpoint $CHECKPOINT"
+fi
 ref=refs/heads/alpha1-research
-state=$(git rev-parse --git-dir)/research-sync
+state=$(git rev-parse --git-dir)/research-sync${CHECKPOINT:+-$CHECKPOINT}
 if ! test -f "$d/current-state.md" || test -L "$d/current-state.md"; then
   echo "Create $d/current-state.md for this round before starting the watcher." >&2
   exit 1
@@ -15,7 +22,7 @@ sync_research () (
   test "$(git symbolic-ref HEAD)" = "$ref"
   test "$(git remote get-url --push origin)" = https://github.com/LouisMlt/ca-contact-jumps.git
   git diff --cached --quiet
-  set -- "$d/current-state.md" "$d/scripts/sync.sh"
+  set -- "$d/current-state.md" "$base/scripts/sync.sh"
   for f in "$d"/scratch/*.md "$d"/member-reports/*.md "$d"/scripts/*.py; do
     if test -f "$f" && ! test -L "$f"; then set -- "$@" "$f"; fi
   done
@@ -24,7 +31,7 @@ sync_research () (
   git merge-base --is-ancestor FETCH_HEAD HEAD || { echo "Divergence: stop and reconcile"; exit 1; }
   git add -- "$@"
   if ! git diff --cached --quiet; then
-    git commit --only -m "Preserve active checkpoint research and recovery records" -- "$@"
+    git commit --only -m "$label — save research and recovery records" -- "$@"
   fi
   sha=$(git rev-parse HEAD)
   git push origin "HEAD:$ref"
