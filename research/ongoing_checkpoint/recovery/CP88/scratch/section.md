@@ -158,3 +158,42 @@ $$
  \ll A(S)
 $$
 by (393). Cauchy and Markov give, outside root mass fraction $O(E(S)+\sqrt{A(S)})$ in height upper limit, at least $\Lambda S w_f$ mass with $w_i\le w_f$ in this interval. All constants are uniform for the fixed failure sequence.
+
+Suppose contrary to (392) that $F_*=o(\log(1/\delta))$. Replace $t_i$ by a run of $r_i=\lceil\log(4t_{i+1})/\log t_i\rceil$ copies, each of cost $A(t_i)$. Total cost is at most $3F_*$. Fix $\gamma>0$ with $6\gamma<\Lambda/2$. Each run costing more than $\gamma/2$ forms a block by itself, split greedily into consecutive chunks costing at most $\gamma$. In each remaining string of runs, group whole consecutive runs greedily up to cost $\gamma$ per block, one chunk per block. The number of chunks is $n=O(1+F_*)$ since individual costs are $o(1)$ and only the last chunk of each split run or remaining string can cost less than $\gamma/2$.
+
+In each chunk use physical radius $S w_f$ where $S$ is the first test of the chunk. Let $P$ be the product of its repeated tests. Remove weight ratios $w_f/w_i$ in $[1,P]$ in successive bands $[u,ut]$, starting with $u=1$ and replacing $u$ by $ut$ after each test. Always $t\le S u$, since at a change of test the previous full run has product at least $4t$. For a split run the test is constant. By (393) the loss is at most $6\gamma S w_f$. Thus outside the exceptional fraction just bounded, eligible children within the radius and with ratio $>P$ have mass at least $(\Lambda/2)S w_f$.
+
+Define success backwards from all terminal vertices. A sender at chunk $j$ succeeds if at least $(\Lambda/4)S_j w_f$ eligible mass succeeds at the next step. At a nonexceptional failure its ball contains at least this much next-failure mass. Select disjoint such balls in decreasing radius. The failed roots charged to a selected ball lie within twice its radius with weights at most the selected weight, so they cost $O(S_j w_f)$ by packing. Disjointness gives the recurrence for the height upper limits of failure probabilities
+$$
+ u_j\le C(E(S_j)+\sqrt{A(S_j)})+C u_{j+1},\qquad u_{n+1}=0. \tag{394}
+$$
+In particular $u_1\le C_1^n\delta=o(1)$, so there is a successful initial root.
+
+Follow one successful path until the last block. Within any block the multiplier is constant across chunks, so physical radii contract by at least the factor $T=\min_{i<k}t_i$. Over a whole block the weight decreases by at least four times the next first multiplier, so the first physical radius of the next block is at most $1/(4T)$ of the current first radius. Two geometric sums put every terminal point within $2R w_{\rm initial}$ for large $T$.
+
+Branch only in the last block of $q$ chunks, with common multiplier $S$. At each of its first $q-1$ steps select disjoint closed intervals of radii $2S w_i$ among successful eligible children, heaviest first. The mass charged to one selection is $O(S w_i)$ by packing within $4S w_i$, so selected children have total weight at least $c_0 w_f$ for some fixed $0<c_0<1$. The expanded intervals nest inside the corresponding expanded parent interval since $P\ge2$. At the last step keep **all** successful eligible children. Distinct parents have disjoint intervals, hence distinct children. Total terminal mass is at least $(\Lambda/4)S c_0^{q-1} w_{\rm start}$ with start at this last block. Each endpoint has weight at most $w_{\rm start}/(4H_*)$ by the final full run. Thus there are at least $\Lambda S c_0^{q-1}H_*$ distinct lighter higher neighbors of the initial root. As $\delta\ge1/\sqrt T$ and $q\le n=o(\log(1/\delta))$, the multiplier of $H_*$ tends to infinity. This contradicts $M_2(2R)$ at sufficiently late height and proves (392). $\square$
+
+**Corollary 159 (written, coordinator-checked).** Assume finite $M$ at fixed radii. Any of the following suffices for WSC.
+
+* Along cofinal dyadic $R$, $A(R)\to0$ and $A(R)\log_R\max(1,M_2(2R))=O(1)$.
+* For $T_j=R^{2^j}$ put
+$$
+ b_\epsilon(S)=\min_{\substack{2\le t\le S,\ t\ {\rm dyadic}\\ A(t)\le\epsilon}}
+ A(t)\frac{\log S}{\log t},\qquad \min\varnothing=+\infty .
+$$
+  Along cofinal $R$ with $\epsilon\to0$, $\sum_{j:\,T_j\le\max(R,M_2(2R))} b_\epsilon(T_j)=O(1)$.
+* There are dyadic $t_i\to\infty$ with $\sum_{i\ge1}A(t_i)(1+\log t_{i+1}/\log t_i)<\infty$.
+* Under hypothetical failure, suppose for some $a>0$ and dyadic $t_i\to\infty$ one can ensure
+$$
+ E(t_i)+\sqrt{A(t_i)}\ll i^{-a},\qquad
+ \sum_{i\le l} A(t_i)(1+\log t_{i+1}/\log t_i)=o(\log l).
+$$
+  This last test allows a divergent sum. It uses the density modulus, without a prescribed growth bound for $M_2(2R)$.
+
+**Proof.** The first uses one test. For the second let $J$ be the last included index, and choose the smallest minimizing test at each index. Compress consecutive equal choices to one test. If its last index is $m$, the next choice is at most $T_{m+1}$, using target $H_*=T_{J+1}$ at the end. Its contribution to $F_*$ is at most $3b_\epsilon(T_m)$. Conversely for any path with $A(t_i)\le\epsilon$ ending at $H_*\ge\max(R,M_2(2R))$, charge each $T_j<H_*$ in the sum to its first crossing $t_i\le T_j<t_{i+1}$. Their log sum per crossing is at most $2\log t_{i+1}$. Equality $T_j=H_*$ costs at most twice its predecessor by $b_\epsilon(S^2)\le2 b_\epsilon(S)$, or for $H_*=R$ use the first test reaching $R$ from below, with $t_0=R$ handled directly. Thus these costs agree within absolute factors after optimization with that target constraint.
+
+For the third take any sufficiently late starting index and a finite prefix of the remaining tests reaching beyond the finite count at twice the starting radius. Apply (392) as the starting index increases. For the last assertion use (394) on such prefixes. If $i_j$ is the index of the first test of chunk $j$, the grouping gives
+$$
+ j\ll 1+\sum_{i\le i_j}r_i A(t_i)=o(\log i_j)
+$$
+uniformly as the starting index tends to infinity. This includes a partially consumed large run, charged at its full cost. Hence $\sum_{j=1}^n C^j i_j^{-a}=o(1)$ by geometric domination, giving success. Also $q\le n=o(\log i_n)$ and $S=t_{i_n}\gg i_n^{2a}$ from $A(S)\ge1/S$. The final count contradiction still applies. $\square$
