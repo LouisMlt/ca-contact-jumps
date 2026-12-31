@@ -49,6 +49,13 @@ Companion to [the active mathematical research document](alpha1-separation.md). 
 - **Conditioning on rare events.** An earlier fixed truncation error in mean need not stay small on increasingly rare later successes. Use full-list score products and fixed-stage approximation as in Corollary 140. This gives no control over arbitrarily heavy senders outside the selected list.
 - **Missing translates.** Theorem 142 handles varying masks when missing fractional parts have the bounded-rank approximation (365). Positive hit density alone supplies no such approximation. Reopen with a rank bound on a positive proportion of dense rows or an argument covering unbounded rank.
 
+## Checkpoint 87 additions (local §9)
+
+- **Truncated weight ranges.** For any prescribed nondecreasing finite range $G(R)$ the construction in §9.9 has positive diffuse density and bounded local counts, yet the mass in (388) vanishes uniformly. The arrays depend on $G$. A proof needs actual prime input or a bound involving the count function of the same family, as in (381).
+- **Growing depth.** The backward induction in Theorem 148 is for each fixed depth. The exponential kernel after (381) controls one reversal. To force an infinite path one would need quantitative control of accumulated outgoing errors along admissible radii.
+- **Arithmetic structure.** Spacing (382), reciprocal rank (384) and short-height cycles (387) are compatible with many unrelated hits in a single window. Reopen with a supply theorem for a short integer span or for repeated primes across centers. The chord error at $1/3$ exceeds $1/4$. The triple exponent test uses the exact spread and does not extend by that argument to four summands.
+- **Changing missing coordinates.** Lemma 153 gives exact vanishing after fixing the hits even when the missing coordinates change. In dispersed masks the rows of high degree in the free variables have the elementary rank in §9.8. The next step is nonvanishing using the actual arithmetic of the coefficients or of the hit coordinates. The separate analytic germ approach also lacks a multiplicity or independent gradient bound within its height budget.
+
 ## 3. Acceptance rule
 
 Fix structural parameters and height limsups before outer radius limits; recompute independence graphs after recentering. Separate an unconditional WSC/bounded-jump proof or genuine prime counterexample from audits, necessary conditions, models, finite checks, Lean cores, and branch closure. Every claimed breakthrough must state its proof burden before and after.
