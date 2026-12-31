@@ -7,3 +7,7 @@ At each hit write L_i=log q_i, b_i exponent, Γ_i=log(L_i/(1−1/q_i)). Then b_i
 Investigated repeated-shift product relations. For D_{i,h}=1−q_i^{−b_i−h}, one exact product relation of small polynomial coefficients gives via the hit
  ∑ m_{ih} L_i q_i^{−h}/(1−1/q_i) = O(X^C e^{-X}),
 the leading form. Clearing denominators costs ∑h L_i and Matveev costs ∏ L_i times that height, within X when the supported q_i are sufficiently small. In larger regimes the rational correction need not be negligible, and no supply of exact product relations has been derived. The derivative/log coordinate f(b_i L_i)=X+log(b_i(1−1/q_i))+O(X³e^{-X}) alone cancels only for equal target rationals. Quantitative six-exponential grids lack a noncollapsing second coordinate because S_i L_i ≈ T is a common product.
+
+Hermite possibility investigated. The inverse exponent b(q)=log(1+T(1−1/q)/log q)/log q has
+ q b'(q)=(1/(q−1)−b)/L−1/L²+O(X/T)
+at a hit with L=log q. Replacing 1/L by S/T introduces a common T but also tall S≈e^X/L. Derivatives of integer-valued auxiliaries in q,b therefore lose e^X per basic jet, absent a stationary combination. Taking N=q^b as auxiliary coordinate gives qN'/N=1/(q−1)−1/L+O(X/T) but clearing its row height still costs X. No jet estimate claimed.
