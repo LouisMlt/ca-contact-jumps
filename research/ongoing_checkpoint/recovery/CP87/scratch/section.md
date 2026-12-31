@@ -119,3 +119,30 @@ $$
  \bar x-a\ge cv/2,\qquad b-\bar x\ge cv/2\quad(b<\infty).
 $$
 These are genuine one-sided tests since finitely many limiting positions are strictly inside the gap and their total limiting mass is positive. Pass to all ranks in that gap by exhaustion. Replace them by density $1/c$ on the centered interval of length $cv$ about their barycenter. This preserves first moment and mass, stays in the closed gap, and creates no overlap of positive length. Together with $\sigma$ we obtain a probability of density at most $1/c$ on the half-line. Its mean is at least $c/2$, by integrating the survival bound $(1-x/c)_+$. Thus the original limiting score is at least $c$. Varying $c$ proves (373). $\square$
+
+### 9.3 What can survive at the critical level
+
+**Corollary 145 (conditional, written, coordinator-checked).** Suppose $Q_*(k)$ and $C\ge k$. In every limiting profile in the proof of Theorem 144, a gap $(a,b)$ of $\{0,k\}\cup Y$ has mass $(b-a)/k$ at barycenter $(a+b)/2$, counting any atoms at $0,k$ in the adjacent gap if the respective endpoint is outside $Y$. If $C_{\rm fin}>k$ then $\mu=dx/k$. If $\Lambda<1/k$ all mass is on positive limiting ranks and $C_{\rm fin}=k$.
+
+**Proof.** The gap identities follow by differencing (375), using the full and empty lists at the external ends. Decompose $\mu$ by ranked weights as in Theorem 144. The remainder $\sigma$ is supported on $Y$ and satisfies $\sigma\le\Lambda\,dx$. Each gap has at least one endpoint in $Y$. Test finite exhaustions of its positive ranks against this endpoint using negligible satellites. The limiting scores approach $k$ by the gap identities. Hence no gap is possible if $C_{\rm fin}>k$. In the other direction the distribution function of $\mu$ agrees with $y/k$ on $Y$ and has no jumps there. Consequently $\mu|_Y=dx|_Y/k$, by subtracting gap masses up to each $y\in Y$. As no positive rank can lie there, $\Lambda<1/k$ forces $\sigma=0$. Now use (373). $\square$
+
+**Fresh dominance.** Suppose in addition that $k$ is integral and higher events contribute $o(D_E)$. The number of fresh primes is bounded by the divergence in §5.6. Pass to fixed $m\ge1$ of them. Write them as $p+d_i$, where $0=d_1<\cdots<d_m$, and set $L=\log p$. Localization gives $D_E\sim mL$. By the mean value theorem the offsets are bounded and can be fixed. They omit a residue modulo every prime, since the tuple recurs arbitrarily high. With $\bar d$ their mean, (374) and $t_{p+d_i}=(p+d_i+1/2)\log(p+d_i)+o(1)$ give limiting fresh positions $k/2+(d_i-\bar d)/m$. Singleton containment keeps each at least $k/(2m)$ from the ends, so $d_m\le k(m-1)$. Equation (375) forces every $y\in Y$ to equal $kj/m$, with $j$ fresh positions to its left. Consequently higher events $f$ converging to such a point have
+$$
+ \frac{W_f-pL}{L}\longrightarrow
+ \bar d-\frac{km+1}{2}+kj . \tag{376}
+$$
+Indeed $\ell_E=pL+(\bar d+1/2-km/2)L+o(L)$ and $t_f-W_f=o(L)$. The real inverse of $x\log x=W_f$ is $p$ plus the displayed offset up to $o(1)$. Outside any fixed neighborhood of the finite set of offsets only boundedly many survive by compactness. At $k=1$ even gaps give $m=1$ and offsets $0,1$. At $k=2$ the pattern consists of consecutive even offsets and admissibility modulo three leaves $m\le2$, so the limiting offsets lie in $\mathbb Z+1/2$.
+
+More generally if $\Lambda<1/k$ and $D_E/X\to c\in(0,\infty)$, each positive rank has a fixed exponent $b_i$ after extraction and mass $1/(cb_i)$ by (252) and the fresh log estimate. Thus $c(z-y)=k\sum_{y<x_i<z}1/b_i$ for $y<z$ in $Y$. With finitely many positive ranks, the inverse fresh roots of satellites at these two positions differ by a multiple of $k/\operatorname{lcm}_i b_i$ up to $o(1)$, by the mean value theorem. The sum still converges for infinitely many positive ranks, where the common denominator argument is unavailable.
+
+**Successive deletions.** For $\Lambda<\rho<1/k$ there is $B_\rho<\infty$ with
+$$
+ D_I\le \rho s+B_\rho\max_I w_i \tag{377}
+$$
+on every sufficiently high distinct-base list in a $t$-interval of length $s$. Otherwise along failures with $B_\rho\to\infty$ the lists are diffuse with limiting density at least $\rho$. The same holds for $W$ and any finite $\rho>\Lambda$.
+
+Remove any $m$ events of a late component, leaving mass $U>0$ with maximum weight $v$. Apply (367) to the removed events alone, using the finite hinge sum. The proof of Theorem 143 with the finite independent subset choices in place of $n$ gives blocks of total interval length $k(D_E-U)$, at most $m$ of them. They lie in the original component since deleting terms only decreases pressure. Count by $N$ the remaining singleton intervals whose interiors meet these open blocks. All other remaining atoms lie in at most $m+1$ gaps of total length $kU$. Apply (377) on each to obtain
+$$
+ (1-k\rho)U\le (N+B_\rho(m+1))v .
+$$
+Thus after deleting any fixed number of heaviest events, either overlap counts are unbounded or a positive fraction of the residual mass stays on the next rank. Under a uniform bound $N\le C_0 m$ at every deletion, the remaining mass fraction after $m$ deletions is $O((1+m)^{-\delta})$, $\delta=(1-k\rho)/(B_\rho+C_0+1)$, by multiplying the successive factors $1-\delta/(1+j)$ from $j=0$. No such uniform overlap bound is assumed in (373).
