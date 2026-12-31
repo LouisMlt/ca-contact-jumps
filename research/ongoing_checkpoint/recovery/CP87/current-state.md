@@ -11,3 +11,4 @@ Goal is finite limsup at every fixed level for alpha=1 or a genuine prime
 counterexample. Theorem 139 assumes finite local counts. Both that assumption
 and the actual-prime exclusions must be addressed. NOT YET. Initial save
 before new work. Coordinator and three planned independent directions.
+After workspace restart: f44b126 verified remote, matching local, no missing tracked changes. Scratch/pressure (lowercase directory) contains exact triangular criterion and simplified threshold. scratch/additive.md covers all-log pair sums. scratch/germs.md and divisibility.md unfinished. Members contact (profiles), exact (reciprocal determinant), inverse (incidences) all saved. No unrecorded arguments assumed. Rechecking and synthesizing CP87 separately. Status NOT YET.
