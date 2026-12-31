@@ -337,3 +337,26 @@ Each slope has log modulus $O(1)$ and is positive. Repeat the row integration of
 On $r$ putative starts take a maximal coefficient. Choose the last shift of every sign run strictly to its left and the first shift of every run strictly to its right, omitting its own run. Append the column of relation values to these $s$ ordered pivot columns. Expansion in that column bounds the determinant by $r e^{-\sigma A+o(A)}$. By linearity the pivot terms vanish and all remaining nonzero terms have the same sign. Exactly one pivot is crossed per intervening sign change from the maximal coefficient, and every ordered minor is positive. The maximal term alone costs at least $e^{-o(A)}$, impossible. $\square$
 
 In particular any $r$-shift grid under this size budget has nonsingular base matrix on $r$ distinct common hit starts. Positive density $\delta$ in a compact band forces such grids of order $r=\lfloor c_\delta\log A\rfloor$ for sufficiently small $c_\delta>0$. Average over $M=\lceil4r/\delta\rceil+1$ consecutive candidate shifts on interior starts. There are on average at least $\delta M/2$ hits, hence a positive proportion of starts have $r$ hits. One subset occurs $\gg_\delta A/2^M\gg r$ times. This forces rank on common starts, while (398) leaves coefficients varying from start to start unresolved.
+
+### 10.7 A metric test of the missing uniformity
+
+**Proposition 163 (barrier and model result, written, coordinator-checked).** Keep the prime labels and weights $w=\log q$ and set $W_\theta(q,b)=W(q,b)e^{\theta/\log q}$. WSC for these deformed positions holds outside a set of real parameters of Hausdorff dimension zero. Yet a dense countable intersection of open sets admits arbitrarily accurate high **pairs** with both bases and exponents diverging.
+
+**Proof.** Fix $|\theta|\le K$, $0<\delta\le1$, $B>1/\delta$, and consider distinct pairs with $b,c\ge B$ and
+$$
+ X=\log W_\theta(p,b),\qquad
+ |\log W_\theta(p,b)-\log W_\theta(q,c)|\le X^3 e^{-\delta X}.
+$$
+For $n=\lfloor X\rfloor$ there are $\le e^{2n/B+O_K(\log n)}$ candidates since the exponents are $O_K(n)$ and bases $O_K(e^{n/B})$. At $z=1/\log p$ inversion gives
+$$
+ b=Xz+z\log(z(1-e^{-1/z}))-\theta z^2+O_K(ne^{-n}).
+$$
+Use the same expression for the second member with its own log height. The nonlinear part has derivative $O_K(\log n)$ on $[1/(2n),1/\log2]$. Thus if $b\ne c$ the two reciprocal logs differ by at least $1/(2n)$ eventually. For equal exponents the derivative of $\log W_\theta(q,b)$ in $L=\log q$ is
+$$
+ \frac b{1-q^{-b}}-\frac1{q-1}+\frac1L-\frac{\theta}{L^2}.
+$$
+It is at least $b/2$ at sufficiently high $q^b$, uniformly on intervals between candidate bases for large $n$. Integer spacing gives log separation $\gg_K e^{-n/B}$, too large. For unequal exponents the log difference is affine in $\theta$ with slope the reciprocal-log difference. Each possible pair therefore costs a parameter interval of length $O_K(n^4 e^{-\delta n})$. The sum of the $s$th powers of these lengths for $n\ge n_0$ tends to zero as $n_0\to\infty$ when $s>2/(B\delta)$.
+
+Now suppose the deformed WSC fails with span $l\le C D$, where $D$ is total weight, and take $T=\max W_\theta$, $X=\log T$. If fresh count diverges, its mass is $o(l)$ by §5.6 since the deformed fresh derivative $e^{\theta/L}(L+1-\theta/L)$ is asymptotic to the original. Otherwise along a bounded-count subsequence it is $O_K(X)$. Thus $D\ll X+D_{\rm high}$. Higher bases are $O_K(\sqrt T)$, all exponents $O_K(X)$, giving $D\ll_K\sqrt T X^2$ even before excluding repeated bases. Hence $l=o(T)$. For a fixed higher exponent successive positions near $T$ are spaced by $\gg_K\sqrt T$ by the derivative estimate. This gives $O_{K,C}(X^2)$ hits per exponent, so $D\ll_{K,C} X^4$. Repeating the spacing bound gives at most one hit per higher exponent, hence $D\ll_{K,C} X^2$. Higher count must diverge since bounded higher count would give $D=O(X)$ while each of the diverging fresh events near $T$ costs $\sim X$. Select two higher events with exponents tending to infinity. They pass the pair test for $\delta=1$ and every fixed $B$ eventually. Sending $B\to\infty$ and taking the countable union over integral $K$ proves the dimension claim.
+
+Conversely, for any integer $N>0$ the condition that some $p,q,b,c>N$, $p\ne q$, give $X>N$ and log difference $<e^{-NX}$ in absolute value is open and dense. In any open interval fix an interior $\theta$ and two distinct primes above $N$. The difference has the form $b\log p-c\log q$ plus a fixed shift and a term tending to zero with $b,c$. The first two terms together can approach zero with arbitrarily large positive $b,c$ since $\log p/\log q$ is irrational. Indeed pigeonholing multiples modulo one gives arbitrarily small nonzero rotation steps in one orientation or the other, whose finite repetitions from any late start form arbitrarily fine nets. The fixed nonzero slope then gives exact equality nearby. Nested closed intervals inside these open dense sets prove density of the intersection. This concerns pairs only and does not decide the original parameter $\theta=0$. $\square$
