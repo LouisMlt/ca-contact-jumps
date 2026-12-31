@@ -3,3 +3,7 @@
 Working target (305), fixed R chosen before taking height. Seek arithmetic use of simultaneous geometric sums and prime logarithms. Status unreviewed. No scripts or credit meter at outset.
 
 At each hit write L_i=log q_i, b_i exponent, Γ_i=log(L_i/(1−1/q_i)). Then b_i L_i+Γ_i=X+O(X³e^{-X}). This gives near linear dependence of small prime logs at a *logarithm of logarithm* target. Telescoping differences of Γ_i on a cycle kills the b_i L_i terms identically. A nontrivial relation on Γ_i modulo logarithms of small rationals would instead suit Matveev (or simultaneous forms), but I have no such supply yet. Useful when L_i≪X^δ. Investigating inhomogeneous approximation and auxiliary products.
+
+Investigated repeated-shift product relations. For D_{i,h}=1−q_i^{−b_i−h}, one exact product relation of small polynomial coefficients gives via the hit
+ ∑ m_{ih} L_i q_i^{−h}/(1−1/q_i) = O(X^C e^{-X}),
+the leading form. Clearing denominators costs ∑h L_i and Matveev costs ∏ L_i times that height, within X when the supported q_i are sufficiently small. In larger regimes the rational correction need not be negligible, and no supply of exact product relations has been derived. The derivative/log coordinate f(b_i L_i)=X+log(b_i(1−1/q_i))+O(X³e^{-X}) alone cancels only for equal target rationals. Quantitative six-exponential grids lack a noncollapsing second coordinate because S_i L_i ≈ T is a common product.
