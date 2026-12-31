@@ -1,0 +1,5 @@
+# CP87 powers, exploration
+
+Homogeneous degree K in r fixed shifts supplies M=binom(K+r−1,r−1) columns. Applying the same §7.2 budget directly to those columns trades the leading amplitude e^{uA} for e^{KuA}, while the Taylor count denominator can at best become log M. Thus K/log M≥1/log r in this version. In particular increasing the powers by itself does not defeat the Bernoulli comparison even assuming a monodromy lower bound.
+
+Possible improvement under investigation: impose simultaneously many jet conditions at the inverse vector. Given the hit coordinates at a start, specialize the resulting integer polynomial in them. The remaining monomial count in p holes shrinks by a factor approximately (p/r)^K when K≪r. If the specialized system has full column rank then its integer determinant cannot be arbitrarily small. For a useful height gain one needs many independent small directions, possibly supplied by derivatives on the p holes. If jets through order K−η are all small, homogeneous binomial expansion on y means only those terms with ≥η copies of y ask for rounding, but the costs and dimensions are delicate. No conclusion yet.
