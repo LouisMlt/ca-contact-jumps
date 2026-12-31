@@ -64,3 +64,9 @@ Assume A≥k, Λ≤1/k and Q(k) along jumps whose higher-event mass is o(D). The
  (W_f−pL)/L → dbar−(km+1)/2+kj
 for the selected vanishing-weight satellites. Equivalently the real solution u log u=W_f satisfies u=p+dbar−(km+1)/2+kj+o(1). Uniformly outside any ε-neighborhood of the finite allowed offsets only boundedly many satellites survive, by compactness. Their common fractional limit modulo 1 lies in (1/(2m)) Z/Z. At k=1 necessarily m=1 by even prime gaps, offsets 0 or 1. At k=2 one has m=1 or 2 by admissibility mod 3 and even gaps, and all offsets are half-integral (the two-prime case is necessarily a twin).
 
+
+## Mixed fixed-exponent profiles
+If D/X→c∈(0,∞) and only finitely many positive atom ranks in the critical profile, their exponents b_i are fixed after extraction, v_i=1/(c b_i). With H=lcm b_i, any two distinct accumulation points y<z satisfy
+ c(z−y)=k∑_{y<x_j<z}1/b_j
+whenever Λ<1/k (all mass atomic). Thus (W_g−W_f)/X→k·integer/H for satellites accumulating at z,y. The inverse fresh real roots differ by k·integer/H+o(1), so all but boundedly many have a common limiting residue modulo k/H, after extracting a subsequence for the common phase. Infinite positive labels still give the displayed convergent sum and lose the denominator conclusion. Quantization concerns the residual satellites only; no such conclusion for arbitrary prime lists absent criticality.
+
