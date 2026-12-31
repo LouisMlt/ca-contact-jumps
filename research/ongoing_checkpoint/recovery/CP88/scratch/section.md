@@ -59,15 +59,37 @@ $$
 $$
 and multiply by $\prod_i p_i^{rD d^{n-1}}$. The resulting polynomial is nonzero by invertibility over the rational function field in the $p,b$ variables. Its degrees are bounded and its norm is bounded below uniformly by continuity on the compact unit sphere of coefficients. The clearing factor and the other evaluations have size at most $e^{o(X)}$. Apply the first half with $\kappa/2$. $\square$
 
-**Growing degrees without the exponent coordinate.** For rows $(p,Y)$ there is a direct quantitative version. Let $D$ vary, $m=(D+1)^2$, $B=\max L_i+\log(2X)$. If $nm^2 B=o(X)$ then (390) holds with bound $n(m-1)N^{n-1}$. On any $m$ rows multiply the evaluation matrix by $L_i^D$ in row $i$. Its model columns are $e^{uL_i}L_i^v$, $0\le u,v\le D$ up to reordering. The model determinant has absolute value at least
-$$
- \frac{\prod_{i<j}(L_j-L_i)}{\prod_{a<m}a!}
-$$
-for increasing nodes. Indeed expand $\det(e^{z_j L_i})$ at increasing nonnegative $z_j$ by finite Taylor truncation and Cauchy–Binet, then take limits. All terms are nonnegative. Monomial minors are positive at distinct positive ordered nodes since a nonzero combination of $k$ powers has at most $k-1$ positive roots by dividing out the lowest power and differentiating. The sign follows by coalescence at one, where the falling-factorial determinant is Vandermonde. Keep the term of orders $0,\ldots,m-1$. Divide by the within-group Vandermondes and coalesce groups of $D+1$ parameters at each integer $0,\ldots,D$. This gives the columns divided by $v!$ by Taylor expansion and all remaining between-group differences are at least one.
+**Growing degrees without the exponent coordinate.** For rows $(p,Y)$ use $m=(D+1)^2$, for $(p,Z)$ use $m=(1+2dD)(D+1)$. Write $B=\max L_i+\log(2X)$. If $nmB=o(X)$ then (390) holds with bound $n(m-1)N^{n-1}$, even for growing $n,D,d$ with a common residue. For exact vanishing one can omit $n$ from the budget.
 
-The lower bound is $e^{-O(m^2B)}$. Entries are $\le e^{O(DB)}$ with relative error $O(D X^3 e^{-X})$. Multilinearity bounds the determinant error by $e^{-X+O(m^2B)}$ and cofactors by $e^{O(m^2B)}$. Thus per specialization the coefficient loss is at most $e^{O(m^2B)}$, including row scaling. In the tuple induction use this loss at each step instead of halving the tolerance, which the hypothesis permits.
+First take $Y$ with respective degrees $U,D$, $m=(U+1)(D+1)$. On any $m$ rows multiply evaluations by $L_i^D$. The model columns are $e^{ut}t^v$, $0\le u\le U$, $0\le v\le D$ up to reordering, with $t=L_i$. For a linear combination $f$ of the model columns,
+$$
+ \max_{|s|\le1}|f(s)|\le e^{O(mB)}\max_{i\le m}|f(L_i)|.
+$$
+Divide the model determinant by the Vandermonde $\Delta(t)$ on its nodes. The quotient is positive at positive nodes and its modulus cannot increase upon replacing one positive node by a complex number of no larger modulus. To see this, first use columns $e^{z_jt}$ with distinct increasing nonnegative $z_j$. Expand by Taylor truncation and Cauchy–Binet. The terms of the quotient are
+$$
+ \frac{\det(z_i^{k_j})}{\prod_j k_j!}\, S_k(t),\qquad
+ S_k(t)=\frac{\det(t_i^{k_j})}{\Delta(t)},\qquad
+ 0\le k_1<\cdots<k_m.
+$$
+These are polynomials with nonnegative coefficients. Indeed $S_k(t',s)$ is the sum over $k_j\le h_j<k_{j+1}$, $1\le j<m$, of $s^{\sum k-\sum h-(m-1)} S_h(t')$. Multiply through by the Vandermonde and sum the geometric series column by column to obtain the identity, or subtract $s^{k_{j+1}-k_j}$ times column $j$ from column $j+1$ in descending order. This proves positivity by induction. Pass to the full exponential series. Divide by the within-group parameter Vandermondes and coalesce groups of $D+1$ parameters at $0,\ldots,U$. Taylor expansion gives the model columns divided by $v!$. The term $k_j=j-1$ alone retains a positive lower bound for each fixed matrix size. Thus the quotient property passes to the model. In replacing row $i$ by evaluation at $s$, the cost in the Vandermonde is at most
+$$
+ \prod_{j\ne i}\frac{1+L_j}{|L_i-L_j|}\le e^{O(mB)}.
+$$
+Here $\min L_i\ge1$ eventually. Row interpolation proves the bound.
 
-For **exact** zeros in $(p,Z)$ the same bound holds with $m=(1+2dD)^2$ under the same budget. Apply the root product in **one row only** after specializing, giving $Y$-degree at most $D$ and $p$-degree at most $dD+rD+D\le2dD$. Use the exact-zero tuple induction. This avoids an exponential degree cost in the tuple length.
+Cauchy's estimate now bounds derivatives of orders $<m$ at zero with the same loss, since $\log m=O(B)$. The polynomial in the differentiation operator recovering the coefficient of $e^{ut}t^v$ at zero is
+$$
+ T(z)=\frac{(z-u)^v}{v!}\,Q_u(z)
+ \sum_{j=0}^{D-v}\frac{(1/Q_u)^{(j)}(u)}{j!}(z-u)^j,\qquad
+ Q_u(z)=\prod_{\substack{0\le w\le U\\w\ne u}}
+ \left(\frac{z-w}{u-w}\right)^{D+1}.
+$$
+Indeed $T(\partial_t)(e^{wt}t^j)|_{t=0}=T^{(j)}(w)$. The coefficient sum in absolute value is $\le e^{O(m\log(2m))}$ by the product and $|1/Q_u|\le2^m$ on the half-unit circle about $u$. Actual model entry errors are $e^{-X+O((U+D)B)}$ by the formula for $Y$, and row scaling costs $e^{O(DB)}$. Consequently some actual value of any norm-one polynomial on the $m$ rows has modulus at least $e^{-O(mB)}$.
+
+For $Z$ take the root product in **one row**. After clearing, the $p$ degree is at most $dD+rD+D\le2dD$ and the $Y$ degree at most $D$. Its norm is at least $e^{-O(dD\log(2D))}$. Choose $p\in[2,3]$ where some coefficient of $f(Z)=F(p,Z)$ is at least $e^{-O(D\log(2D))}$ in modulus, by interpolation on $D+1$ equally spaced points. Choose $z\in[1,2]$ separated from every root modulus by at least $1/(4(D+1))$ by length. Then for any root $\rho$ and twist $\zeta$,
+$|\zeta z-\rho|\ge(1+|\rho|)/(20(D+1))$ by the reverse triangle inequality, splitting at $|\rho|=4$. The leading coefficient in modulus times $\prod_\rho(1+|\rho|)$ dominates every coefficient. Each twist value is therefore at least $e^{-O(D\log(2D))}$ in modulus. Evaluate the cleared product at this $p$ and $Y=z^d p^r/(p-1)\le6^d$ to get the claimed norm bound. On hit rows the clearing monomial and other twists together cost at most $e^{O(dDB)}$. This proves the one-row assertion for $Z$ as well.
+
+Finally the tuple induction loses at most a factor $e^{O(mB)}$ per specialization. Start with a norm-one coefficient polynomial and retain the guaranteed lower bound at each step outside at most $m-1$ bad choices per prefix. The total loss still fits $e^{o(X)}$. Exact zeros need only preservation of a nonzero coefficient at each step.
 
 ### 10.3 Two sufficient arithmetic statements
 
