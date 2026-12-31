@@ -112,3 +112,49 @@ Here $D_*=e^{o(X)}$. A prime divisor of $D_*$ is absent from the $U_i$ whose $p_
 If one allows $\gcd(U_i:i\le n)\le K^\eta$, homogeneity can be dropped. Thin so slowly that $\sum_{i\le N} L_i=o(X)$ and clear once across the list. Every subtuple gcd divides the common multiplier $D_*$ by distinctness of the primes. The change to $Y$ is now common to all tuples and preserves properness.
 
 The gap in both statements is a **uniform** arithmetic estimate. A rational approximation to $L_i/L_j$ before root extraction has numerator and denominator of size $e^{X+o(X)}$ and error only $e^{-X+o(X)}$. Ordinary irrationality gives no suitable lower bound. After extraction one needs control at the moving targets in (389), or in (391) at moving places with logarithmic real coefficients. No algebraic-target approximation theorem is being applied here.
+
+**A joint range at prescribed jump size.** In a jump of size $J\to\infty$ at fixed level take $3\le d=o(\sqrt J)$ and $D\ge1$ with
+$$
+ d^2D^2=o(J),\qquad dD^2\log J=o(J).
+$$
+By (328) the retained hits before taking residues have $\max L_i\ll X\log J/J$ and $J\ll X$ by exponent uniqueness. Thus $B\ll X\log J/J$ as $X/\log X$ is eventually increasing. The largest common residue retains $N\gg J/d$ rows. We have $dB=o(X)$, so $\log g_r(p_i)=O(B)=o(\log H)$ uniformly and (389) and the large digit bound still hold with this varying $d$. For fixed $n$, $m=(1+2dD)(D+1)=o(N)$ and $nmB=o(X)$. Even a collection of $o(J/(d^2D^2))$ polynomials of individual degrees $\le D$ in the $(p,Z)$ rows cannot account for positive density at tolerance $e^{-\kappa X}$. The exponent in this last tolerance is measured against $X$, which is $d\log H$.
+
+### 10.4 Counting with selected radii
+
+**Theorem 158 (conditional, written, coordinator-checked).** Assume $M(S)<\infty$ at every fixed radius and $\mathsf F$. Use $A(t)$ with center included as in §9.5. Let $B_j\ge1$ be any valid constant in (377) for $W$ with $\rho=\Lambda+1/j$, and write
+$$
+ K_j=2+jB_j,\quad
+ E(S)=\inf_{j\ge1,\ K_j\le S/4}
+ \left(\frac1j+\frac{K_j(1+M(10K_j))}{S}\right).
+$$
+This is decreasing in the weak sense and tends to zero by fixing $j$ first. Choose $R\ge2$ and **any finite nonempty list** of dyadic tests $t_0,\ldots,t_{k-1}\ge2$ with $t_0\le R$. Set $t_k=H_*\ge\max(1,M_2(2R))$ as a target only. Define
+$$
+ \delta=E(\min_{i<k}t_i)+\sqrt{\max_{i<k} A(t_i)},\qquad
+ F_*=\sum_{i<k} A(t_i)\left(1+\frac{\log t_{i+1}}{\log t_i}\right).
+$$
+Uniformly as $\delta\to0$,
+$$
+ \boxed{F_*\gg\log(1/\delta).} \tag{392}
+$$
+In particular, given finite local counts, bounded cost on any cofinal sequence with $\max A(t_i)\to0$ proves WSC. This needs no estimate for $E$ since $A(t)\ge1/t$. All lists of radii, including their lengths, are chosen before the height limit.
+
+**Proof.** Throughout use the higher extremal lists of §9.4 with coordinates $x_i=W_i$, mass $m$, span $m/\Lambda+o(m)$ and maximal weight $o(m)$. Sample a root with probability $w_f/m$. A subset in length $s$ with weights at most $v$ costs $O(s+v)$ in mass by (377). For fixed $S$ the height upper limit of the probability of mass below $(3\Lambda/2) S w_f$ in the closed interval of radius $S w_f$ is $O(E(S))$. Here is the quantitative argument. For $K=K_j\le S/4$ discard roots having for some $s\ge S w_f$ an $h$ within $4s$ with $w_h\ge s/K$. Each $h$ sees at most $M(4K)+1$ such roots of weight at most $K w_h/S$. Discard roots within $S\max w_i$ of either end at cost $o(m)$. Among remaining deficient intervals select disjoint ones in decreasing order of radius. Their triples cover the deficient roots, each charged weight at most the selected radius, so the deficient mass is $O(\sum s)$ over selected radii. A complementary gap of length $g$ next to a selected interval of radius $s$ has maximum weight $\le(s+g)/K$ by the exclusion at radius $s+g$. Charge it to one such neighbor. Apply (377) on each gap to bound its mass by $(\Lambda+1/j)g+(s+g)/j$. Each selected interval serves at most two gaps. Comparing with the total extremal mass gives $(\Lambda/2)\sum s\ll m/j+o(m)$. This includes the trivial case of no deficient intervals. Take the infimum after the height limit.
+
+For any $u\ge1$ and dyadic $2\le t\le S u$, a useful recentering bound is
+$$
+ \sum_{\substack{|x_i-x_f|\le S w_f\\ u\le w_f/w_i\le ut}} w_i
+ \le 6 A(t) S w_f. \tag{393}
+$$
+Choose a heaviest remaining member $h$, charge everyone remaining within $t w_h$ to it and delete them. The charge is at most $2A(t)t w_h$ eventually by the definition at the new center, since all weight ratios in the group are at most $t$. The intervals of radii $t w_h/2$ selected this way have disjoint interiors and lie in length at most $3S w_f$. With physical radius $2S w_f$ the same argument gives constant 10.
+
+For a dyadic test $S$, the probability of a neighbor heavier than $S w_f$ inside $S w_f$ is $O((M(1)+1)/S)$ by reversing the count. The mean mass of neighbors $w_f<w_h\le S w_f$ there divided by $S w_f$ is the root mean of
+$$
+ B(h)=\frac1S\#\{f:w_h/S\le w_f<w_h,\ |x_f-x_h|\le S w_f\}.
+$$
+Expand $\mathbb E B^2$ and order pairs $f,j$ with $w_j\le w_f$. Common $h$ cost $O(S w_j)$ by packing. Necessarily $w_j\ge w_f/S$ and $|x_j-x_f|\le2S w_f$. Thus
+$$
+ \mathbb E B^2\ll\frac1{Sm}\sum_f
+ \sum_{\substack{w_f/S\le w_j\le w_f\\|x_j-x_f|\le2S w_f}}w_j
+ \ll A(S)
+$$
+by (393). Cauchy and Markov give, outside root mass fraction $O(E(S)+\sqrt{A(S)})$ in height upper limit, at least $\Lambda S w_f$ mass with $w_i\le w_f$ in this interval. All constants are uniform for the fixed failure sequence.
