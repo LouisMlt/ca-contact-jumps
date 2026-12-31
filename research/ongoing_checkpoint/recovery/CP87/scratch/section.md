@@ -176,3 +176,67 @@ Restrict each test to the containing piece. Only roots within a fixed multiple o
 Finally complete the extremal list by all prime events in its span. Any added event of weight at least $\eta m$ would see the entire list in a fixed ball, impossible by finite $M$. Hence the enlarged maximum is $o(m)$. Distinct bases follow from the factor of at least two between successive $W$ at a base and $m=o(\min W)$ as in §9.2. The added mass is $o(m)$ by maximality of $\Lambda$. The unmarked proof applies to this completed list and end strips are negligible. $\square$
 
 For example take $x=t$, $|y-t_e|\le Ts$ and triangle radius $s$ as in (378). Both single ratios of (367) at endpoints $y\pm s$ are $\Lambda+o(1)$ uniformly in root probability, allowing either convention at atoms for these finite ratios. Integrate the interval estimates to get numerator $(\Lambda+o(1))s^2/(2y)$ using $u_i=w_i/t_i$, and expand the denominator. This concerns individual triangles. By taking summable exceptional fractions for countably many tests and tolerances and using a slow diagonal, one root sequence realizes (378) for each required accuracy from a fixed sufficiently large lower radius up to the moving cutoff. All weights are included. A cutoff depending on the root's weight could alter this conclusion.
+
+### 9.5 Rank increments and a finite sum test for the diffuse alternative
+
+Retain finite $M$ and failure, and suppose the short lists of Theorem 139, alternative 1, are absent. Return to $x=W$, the order $f<e$ by decreasing weight, and $G,h,d,\Delta_R,Q_R$ of §§8.1–8.2, with $\lambda=\Lambda$. The hypotheses give $D(t)=o(t)$, (362), (363) and $Q_R(R^b)=o(1)$ for every fixed $b>0$. Use the selected extremal sequence of Theorem 146 for local tests, or any extremal sequence for $A=1$.
+
+**Theorem 147 (conditional, written, coordinator-checked).** Let $a>0,T>0$ be fixed. For each sender $f$ take a mesh of whole cells $B$ of length $R^{-a}$ in $[-TR,TR]$ in $z_{fe}$ coordinates as in (363). With $I$ any fixed real interval, $Z$ exponential of mean $\Lambda$, one has
+$$
+ \mathbb E_f\sum_B\left|
+ \frac1{Rw_f}\sum_{\substack{e>f,\ z_{fe}\in B\\ h_e-h_f\in I}}
+ w_e A(e)-\frac{\Lambda p_A\Pr(Z\in I)}{R^{1+a}}
+ \right|=o(1). \tag{379}
+$$
+This specifies the conditional increment in incoming rank at the same radius, including the earlier local pattern law.
+
+**Proof.** First take $I=\mathbb R$. Discard recipients with $w_e\ge w_f/R^{a+2}$ at vanishing average cost by the $Q_R$ estimate. Any set of vanishing root probability costs $o(1)$ as recipients by reversing against the incoming count divided by $R$, bounded in root $L^2$ by §§8.1–8.2 (majorize the indicator by a fixed smooth nonnegative envelope). Thus at the same cost discard those failing (378) or its maximum-weight estimate from lower radius $R$ onward, with errors tending slowly to zero. Use $b_m\gg\max w_i$ with ratio tending to infinity. In each remaining occupied cell apply these estimates at a retained $e$ and scale $s=w_f/R^a$. All points in the cell weigh $o(s)$ and therefore follow $f$. Their marked mass is $\Lambda p_A s+o(s)$ uniformly. Cells with no retained point have negligible total expected normalized mass and negligible relative length by the discarded mass bound and (363). This proves the assertion without the increment condition.
+
+Allow arbitrary real coefficients $|c_{fB}|\le1$. Define
+$$
+ K_f(x)=R^{-1}\sum_B c_{fB}1_B((x-x_f)/w_f),\quad
+ (Tb)_e=\sum_{j<e}G_j(x_e)b_j,\quad U_e=\sum_{f<e}K_f(x_e).
+$$
+Here $T$ in operator notation is distinct from the fixed angular bound. For fixed $s>0$ put $v_e=\sum_{f<e}K_f(x_e)e^{-s(h_e-h_f)}$. On this support $h_e\ge h_f-O_T(\Delta_R)$ by the variation bound of §8.2 for $H_f$. Thus $v$ is bounded in root $L^2$. We claim
+$$
+ v+sTv=U+o_{L^1}(1). \tag{380}
+$$
+In $Tv$ replace $K_f(x_j)$ by $K_f(x_e)$ for $f<j<e$ with $G_j(x_e)>0$. The exponential in $v_j$ is bounded on either support by the same variation estimate at $x_j$ with enlarged angular bound. Since $\sum_{e>j}w_eG_j(x_e)=O(w_j)$, the mean error costs at most a constant times $\sum_{f<j} w_j/(Rm)$ over pairs where change is possible. Ratios $w_j/w_f\ge R^{-a-2}$ cost $o(1)$ by $Q_R$. For the rest $x_j$ must be within $w_f/R^{a+1}$ of a cell boundary. Each of $O_T(R^{1+a})$ strips has mass $O(w_f/R^{a+1})$ under the weight cutoff by packing. This costs $O_T(1/R)$ after normalization.
+
+Now interchange sums. For each relevant $f<e$,
+$$
+ \sum_{f<j<e}G_j(x_e)e^{-s(h_j-h_f)}
+ =\int_{h_f}^{h_e}e^{-s(t-h_f)}\,dt+O_{s,T}(\Delta_R+1/R).
+$$
+Indeed the intervals $[H_j(x_e),H_j(x_e)+G_j(x_e)]$ tile from $H_f(x_e)+G_f(x_e)$ to $h_e$. The left endpoint of the tiled range is $h_f+O_T(\Delta_R+1/R)$ and each positive tile is within $O(\Delta_R+1/R)$ of $h_j$. The relative integrand error is of this order with constant depending on $s$, and the integral stays bounded. Summing with $|K_f|$ proves (380).
+
+Reversal gives $\mathbb E[Tv]=\mathbb E[d v]=\Lambda\mathbb E[v]+o(1)$ by (362) and bounded $d$. Also $\mathbb E[A Tv]=p_A\Lambda\mathbb E[v]+o(1)$ by (360), since the outgoing marked averages are bounded and converge in $L^1$, hence in $L^2$. Put $B_0=\mathbb E_f R^{-1-a}\sum_B c_{fB}$. The unrestricted cell result gives $\mathbb E U=\Lambda B_0+o(1)$ and $\mathbb E[A U]=p_A\Lambda B_0+o(1)$. Take means in (380) first without and then with $A$ to obtain
+$$
+ \mathbb E[A v]=\frac{p_A\Lambda B_0}{1+s\Lambda}+o(1).
+$$
+Choosing signs separately for every cell proves the summed absolute error estimate for Laplace tests. Polynomials in $e^{-(h_e-h_f)}$ approximate continuous tests of this variable on $[0,2]$, which covers all relevant pairs eventually. Squeeze interval indicators by continuous functions, controlling the error for signed marks by the unmarked estimate and the continuity of the limiting distribution. This proves (379). $\square$
+
+In particular one can prescribe any fixed finite sequence of strictly increasing positive ranks up to open tolerances, fixed angular intervals of positive length for successive edges, and earlier local tests of positive probability at the successive vertices. Use a sufficiently narrow initial interval and positive increment intervals. By (362) and (361) the initial rank and test occur together with positive probability, using Lipschitz cutoffs and the slowness of $h$. Induct backwards over the remaining vertices using (379). Vanishing exceptional sets of recipients cost $o(1)$ by the same reversal. One can impose each weight ratio $w_e/w_f<R^{-b}$ for any fixed $b$ by $Q_R$. This also realizes finite trees by choosing disjoint angular intervals for siblings and taking $b$ large enough that descendants cannot identify across separated branches.
+
+**Theorem 148 (conditional, written, coordinator-checked).** There is an additional obstruction entirely in terms of local counts. For dyadic $t\ge2$ let
+$$
+ A(t)=\limsup_{\substack{W_f\to\infty\\ f\ {\rm higher}}}
+ \frac1{tw_f}\sum_{\substack{i\ {\rm higher},\ |W_i-W_f|\le tw_f\\
+ w_f/t\le w_i\le w_f}}w_i .
+$$
+Include $f$ itself. For real $R\ge2$ set $T_j=R^{2^j}$, $\alpha_j(R)=\max_{T_j\le t\le4T_{j+1},\ t\ {\rm dyadic}} A(t)$. In the present alternative,
+$$
+ \boxed{\displaystyle
+ \sum_{j:\ T_j\le M_2(2R)}\alpha_j(R)\ \longrightarrow\ \infty .} \tag{381}
+$$
+Thus under finite $M$, $A(t)\to0$ and boundedness of this **finite** sum along any cofinal sequence suffice for WSC. In particular with $\epsilon(R)=\sup_{t\ge R,\ t\ {\rm dyadic}} A(t)$ failure in this alternative requires $\epsilon(R)\log_2\log_R M_2(2R)\to\infty$.
+
+**Proof.** Dyadic vanishing excludes the short alternative by rounding radii up, so $\sup_j\alpha_j\to0$. Fix $\gamma=\Lambda/64$. At a stage of radius $S=T_l$, group lighter higher recipients in $|x_i-x_f|\le S w_f$ by $T_j\le S w_f/w_i<T_{j+1}$, $j\ge l$. Recenter each group at its heaviest $h$ and round $2S w_f/w_h$ up to a dyadic $t\le4S w_f/w_h$. All ratios inside the group are bounded by $T_j\le t$ and $t\in[T_j,4T_{j+1}]$. Thus group mass is eventually at most $8\alpha_j S w_f$ for each fixed $R,l,j$, using the finite choice of $t$ and $A(t)\ge1/t$.
+
+Let $j_*$ be the first index with $\sum_{j=l}^{j_*}\alpha_j\ge\gamma$. It exists for sufficiently large $R$ at every stage used below. Indeed at each fixed $S$ there are eventually at most $M(S)+1$ points. One can truncate the ratios at a finite bound depending on $S$ at cost at most $\gamma S w_f$. If no such index exists the remaining finitely many groups cost less than $8\gamma S w_f$, contradicting the convergence of normalized outgoing mass to $2\Lambda$ in root $L^1$ as height and then $S$ tend to infinity by (362) and §8.2.
+
+Pass to radius $S'=T_{j_*-1}$. This increases the index for large $R$ and consumes indices $l,\ldots,j_*-2$ carrying sum at least $\gamma-2\epsilon(R)$. Groups $j<j_*$ cost less than $8\gamma S w_f$. Every remaining recipient satisfies $S'w_i\le S w_f/4$ since $T_{j_*}=(S')^2$. Starting at $S_0=R$ iterate to $S_n$ for any **fixed** $n$. These radii depend only on $R$ and the limiting count functions, before any height limit.
+
+At the last stage all but vanishing root mass have outgoing mass at least $\Lambda S_n w_f$. At each preceding stage require one remaining recipient good for the next stage. Reversal against the normalized incoming count of bounded second moment makes the bad recipients cost $o(1)$ in normalized outgoing mass on average. Backwards induction gives success outside vanishing root mass at every stage. By geometric contraction all terminal neighbors lie within $2R w_{\rm initial}$ of the initial sender and all weights decrease. Hence $M_2(2R)\ge\Lambda S_n$ for every sufficiently large $R$. In particular the sum in (381) contains all consumed indices, since the last consumed scale is at most $\sqrt{S_n}$. Its lower limit is at least $n\gamma$ for every fixed $n$, proving the claim. $\square$
+
+There is no uniform error in the depth. For instance the kernel $(1+s\Lambda)G_f(x_e)e^{-s(h_e-h_f)}/\Lambda$ on $f<e$ has outgoing weighted sum $1+o_{L^1}(1)$ for fixed $s$ by (379) and approximation of $g$. Its incoming sum is at most $(1+1/(s\Lambda))\exp(O(s(\Delta_R+1/R)))$ by the same tiling. This controls one reversal. It gives no summability of the outgoing deficiencies when both depth and $s$ grow.
