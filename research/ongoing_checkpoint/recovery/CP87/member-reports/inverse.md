@@ -1,3 +1,4 @@
 # Checkpoint 87 — exact inverse occupancy (member-reported, pending review)
 
 Goal: exploit genuinely arithmetic information in W(q,a) close to e^X, to control prime occupancy with moving exponents and no coefficient-height assumptions. Only the active pack is used. Initial claim none. No meter visible; no scripts yet.
+Initial constraints. At A=√X, a∼A, the q_i heights are Θ(A). Prime-product isolation of ∑m_i log q_i requires analytic saving Θ(A∑|m_i|), whereas bounded-coefficient differencing among δA hits has no source of this scale. A fixed number r of neighboring ratios and formal degree K give only K^{r−1} densely available monomials for clearing cost Θ(KA), too small for a logarithmic contour gain to overcome the δ^r common-start loss. A new idea must exploit the actual geometry of the hit support or integer-valued polynomials outside CP85's single common-row test.
