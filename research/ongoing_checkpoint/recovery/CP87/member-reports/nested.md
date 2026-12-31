@@ -25,3 +25,24 @@ Additional extension: decompose by weight **relative to s**, rather than w_e. An
 ## Pressure at all intermediate scales
 
 At every |y−t_e|≤Cs and radius h=s in [R w_e,o(m)] the left and right triangular sums restricted to E, multiplied by 2/s² and using weights w, converge uniformly to Λ in root probability. Indeed integrate the all-interval statement over subinterval lengths [0,s] anchored at y. Replacing weights by u and dividing by the exact triangular dt/t denominator has the same limit since the span plus s is o(min t) and u=w/t. The corresponding fixed marked pressures have limiting value Λ p_A, without any weight prefixes. In particular at the diffuse threshold K, both truncated pressures are uniformly critical over every intermediate scale and every such center. For k>K choose s sufficiently large compared with |y−t_e| but in the stated scale range. Then y is excluded from support by either restricted one-sided triangle. For k<K no such intermediate triangle from E can exclude it, with uniform slack. The latter implication also holds against all actual higher events in the same triangles: add the missing higher events inside the extremal t-span, which has o(m) additional mass by maximality provided the new max weight is o(m). To justify that premise, a heavier higher event h with w_h≥ηm in or within O(m) of the span would see the entire list within a fixed multiple of its own weight, contradicting finite M. The enlarged list stays localized with distinct bases by §8.3, so maximality applies. Thus rerun the unmarked argument on the enlarged list. Fresh events can likewise only have o(m) mass in the span, by the same giant contradiction and the fresh counting bound (or fresh span/mass divergence). This last extension only asserts pressure values, not pattern labels. At scales comparable to m, weak convergence to Λ dx on the span directly bounds all restricted pressures above by Λ+o(1), with boundary truncation handled by intersection.
+
+## Same-scale exponential increments: conditional law at almost every sender
+
+Assume §8.4 case 2 and its notation x_e=W_e. For a fixed Lipschitz angular kernel k of compact support set G_f^k(x)=k((x−x_f)/(Rw_f))/R; unadorned G uses base probability kernel g. Define
+ (T_k a)_e=∑_{f<e} G_f^k(x_e) a_f,    T=T_g.
+All operator means use w_e/m. For every fixed s>0, fixed bounded local mark A in the §8.3 selected family (or A=1 on every extremal sequence), one has
+ E_f | w_f^{−1} ∑_{e>f} w_e G_f^k(x_e) A(e) exp(−s(h_e−h_f)) − p_A Λ ∫k/(1+sΛ) | = o(1).
+Thus the **outgoing** law of recipient rank minus sender rank is exponential of mean Λ, conditionally in sender L¹, even with arbitrary fixed angular and earlier local tests. The result characterizes the entire distribution, not just its population average.
+
+Proof. Test against arbitrary |a_f|≤1. Set
+ v_e=∑_{f<e}G_f^k(x_e)a_f exp(−s(h_e−h_f)).
+On its contributing pairs, h_f≤h_e+O_k(Δ_R) by variation of H_f and f<e. Thus |v_e|≪ ∑_{f<e}|G_f^k(x_e)|=:P_e, with bounded root second moment by §8.2. We claim the resolvent identity
+ v+sTv=T_k a+o_{L¹}(1)
+uniformly in a. If G_j(x_e)≠0 and f<j, replacing G_f^k(x_j) by G_f^k(x_e) in v_j costs O_k(Δ_R) summed over f, by Lipschitz variation O_k(w_j/(Rw_f)) in heavier dyadic bands at x_e within enlarged fixed support. On either support h_f≤h_j+O_k(Δ_R) by variation at x_j. Thus the error in Tv is O_k(Δ_R h_e). Switch sums. For each f<e with G_f^k(x_e)≠0 the intermediate sum is
+ ∑_{f<j<e} G_j(x_e) exp(−s(h_j−h_f))
+ = ∫_{h_f}^{h_e} exp(−s(t−h_f)) dt + O_{k,s}(Δ_R+1/R).
+Indeed the tiles [H_j(x_e),H_j(x_e)+G_j(x_e)] exactly partition from H_f(x_e)+G_f(x_e)=h_f+O_k(Δ_R+1/R) to h_e, and each point on a positive tile differs from h_j by O(Δ_R+1/R). Exponential relative error times the integral is O_s(Δ_R+1/R) uniformly even for unbounded ranks. This proves the claim with additional error O((Δ_R+1/R)P_e).
+
+By reversal E[T b]=E[d b]=Λ E[b]+o(1) for uniformly L²-bounded b, using boundedness of d and (362). Likewise E[T_k a]=Λ(∫k)E[a]+o(1) by §8.2 angular convergence. Taking means yields (1+sΛ)E[v]=Λ(∫k)E[a]+o(1). For local A the same reversal gives E[A T b]=p_AΛ E[b]+o(1), E[A T_k a]=p_AΛ(∫k)E[a]+o(1) by (360), using packing and Cauchy–Schwarz. Multiply the identity by A and substitute to get E[A v]=p_AΛ(∫k)E[a]/(1+sΛ)+o(1). Duality in a proves the assertion.
+
+Approximate angular intervals smoothly with absolute errors controlled by §8.2, then approximate continuous functions of exp(−(h_e−h_f)) by polynomials (constant moment from (360)); differences below zero are o(1) on relevant pairs. Approximate interval indicators by upper and lower continuous functions against the continuous exponential law with bounded marks. Thus interval overshoots, including tails, and angular intervals are valid simultaneously for finitely many tests. A finite mesh plus exponential tails gives the uniform CDF version in the root L¹ mean. All errors are in the usual limit order.
