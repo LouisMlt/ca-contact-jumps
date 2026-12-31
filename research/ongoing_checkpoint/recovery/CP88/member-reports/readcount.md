@@ -30,3 +30,7 @@ For T_j and J as in count.md, include J in the sum (at most triples it by b_ε(S
 ### Sharper final target
 
 In fact H≥max(1,M₂(2R)) suffices. In the last block prune to disjoint expanded balls only at its first q−1 chunks. At the final chunk retain **all** eligible successful children, which belong to disjoint parent intervals. This gives terminal mass ≥(Λ/4) S c₀^{q−1} w_start and count ≥Λ S c₀^{q−1} H. As δ≥1/√min t_i and n=o(log(1/δ)), S c₀^{q−1}→∞. This proves the contradiction without the factor R. The single-radius version likewise gains a prefactor ≫R with this last-step convention.
+
+### Converse comparison of the two costs
+
+For fixed ε and admissible tests A(t_i)≤ε, H≥max(R,M₂(2R)), the thresholded sum also obeys Φ≪F, even for nonmonotone lists. Charge j with T_j<H to the first crossing t_i≤T_j<t_{i+1}. For fixed i, the sum of log T_j over such j is ≤2 log t_{i+1} by doubling, giving total cost ≤2F. If T_j=H and j>0, its cost is at most twice its predecessor's. In the case H≤R the sole included j=0 may cost more than F if H≪R. Use H≥R as in the original target to avoid this, with equality H=R giving b_ε(R)≤F by choosing t_0 if t_0=R or charging the last crossing t_i<R≤t_{i+1}. Thus for targets H≥max(R,M₂(2R)), the infimum F and thresholded sum are equivalent up to absolute constants, by using H=T_{J+1} for the other direction.
