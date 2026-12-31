@@ -10,4 +10,6 @@ Between rounds the coordinator consolidates the material in this folder into the
 
 Never push to `main`. Commit and push frequently on `alpha1-research` so work survives interruption or credit exhaustion. Fetch and reconcile the latest branch state before writing; never overwrite another run's work.
 
-Current checkpoint: **86**. Interim report: [CP86-progress.md](CP86-progress.md).
+Checkpoint **86** is consolidated in [the active document, §8](../alpha1-separation.md). The next checkpoint is **87**.
+
+For the next round, create `recovery/current-state.md`. From the repository root run `bash research/ongoing_checkpoint/recovery/scripts/sync.sh once` and verify the first remote save. Use `watch` in place of `once` for repeated checks every 25 seconds. The helper includes Markdown directly under `recovery/scratch/` and `recovery/member-reports/` and Python files directly under `recovery/scripts/`. Stop the watcher after a verified final save and before consolidation. A stop file at `$(git rev-parse --git-dir)/research-sync.stop` ends the loop. Move any previous stop file aside before a new run.

@@ -1,9 +1,13 @@
 #!/usr/bin/env bash
-# Run from repository root during CP86. Only named recovery records.
+# Run from repository root during an active checkpoint. Only named recovery records.
 set -eu
 d=research/ongoing_checkpoint/recovery
 ref=refs/heads/alpha1-research
-state=$(git rev-parse --git-dir)/cp86
+state=$(git rev-parse --git-dir)/research-sync
+if ! test -f "$d/current-state.md" || test -L "$d/current-state.md"; then
+  echo "Create $d/current-state.md for this round before starting the watcher." >&2
+  exit 1
+fi
 sync_research () (
   set -eu
   exec 9>"$state.lock"
@@ -20,7 +24,7 @@ sync_research () (
   git merge-base --is-ancestor FETCH_HEAD HEAD || { echo "Divergence: stop and reconcile"; exit 1; }
   git add -- "$@"
   if ! git diff --cached --quiet; then
-    git commit --only -m "Checkpoint 86: preserve current research and recovery records" -- "$@"
+    git commit --only -m "Preserve active checkpoint research and recovery records" -- "$@"
   fi
   sha=$(git rev-parse HEAD)
   git push origin "HEAD:$ref"

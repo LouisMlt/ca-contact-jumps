@@ -43,6 +43,12 @@ Companion to [the active mathematical research document](alpha1-separation.md). 
 - **Common translates.** Theorem 130 extends the fixed fractional deficit to every compact critical band. The Bernoulli calculation after Corollary 131 shows why the translate bound alone cannot imply (56). A new argument must exploit arithmetic or control partial patterns. Clearing missing coordinates by unrestricted minors loses the exponential budget.
 - **Moving supports.** Propositions 132–134 bypass fixed list size for specific product and spacing tests. The obstruction is now supply of relations with the stated coefficient mass or divisor budget. None is automatic from a dense ball.
 
+## Checkpoint 86 additions (local §8)
+
+- **Outgoing weight cutoffs.** The alternating-slot example in §8.4 allows a sender to choose a recipient cutoff separating opposite angular directions. The incoming prefix law and the comparison of each outgoing prefix with its own total survive. A stronger angular law needs extra restrictions on cutoffs or prime input.
+- **Conditioning on rare events.** An earlier fixed truncation error in mean need not stay small on increasingly rare later successes. Use full-list score products and fixed-stage approximation as in Corollary 140. This gives no control over arbitrarily heavy senders outside the selected list.
+- **Missing translates.** Theorem 142 handles varying masks when missing fractional parts have the bounded-rank approximation (365). Positive hit density alone supplies no such approximation. Reopen with a rank bound on a positive proportion of dense rows or an argument covering unbounded rank.
+
 ## 3. Acceptance rule
 
 Fix structural parameters and height limsups before outer radius limits; recompute independence graphs after recentering. Separate an unconditional WSC/bounded-jump proof or genuine prime counterexample from audits, necessary conditions, models, finite checks, Lean cores, and branch closure. Every claimed breakthrough must state its proof burden before and after.

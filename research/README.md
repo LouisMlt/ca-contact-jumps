@@ -23,4 +23,4 @@ Between rounds the coordinator consolidates the work in `ongoing_checkpoint/` in
 
 Never push to `main`. Commit and push frequently on `alpha1-research` so work survives interruption or credit exhaustion. Fetch and reconcile the latest branch state before writing; never overwrite another run's work.
 
-Current checkpoint: **86** — initial interim report at [ongoing_checkpoint/CP86-progress.md](ongoing_checkpoint/CP86-progress.md).
+Checkpoint **86** is consolidated in [§8](alpha1-separation.md#8-checkpoint-86--offset-laws-and-recurrence-of-local-prime-patterns). The next checkpoint is **87**.
