@@ -58,3 +58,35 @@ $$
  Z_i^d=(p_i-1)Y_i/p_i^r
 $$
 and multiply by $\prod_i p_i^{rD d^{n-1}}$. The resulting polynomial is nonzero by invertibility over the rational function field in the $p,b$ variables. Its degrees are bounded and its norm is bounded below uniformly by continuity on the compact unit sphere of coefficients. The clearing factor and the other evaluations have size at most $e^{o(X)}$. Apply the first half with $\kappa/2$. $\square$
+
+**Growing degrees without the exponent coordinate.** For rows $(p,Y)$ there is a direct quantitative version. Let $D$ vary, $m=(D+1)^2$, $B=\max L_i+\log(2X)$. If $nm^2 B=o(X)$ then (390) holds with bound $n(m-1)N^{n-1}$. On any $m$ rows multiply the evaluation matrix by $L_i^D$ in row $i$. Its model columns are $e^{uL_i}L_i^v$, $0\le u,v\le D$ up to reordering. The model determinant has absolute value at least
+$$
+ \frac{\prod_{i<j}(L_j-L_i)}{\prod_{a<m}a!}
+$$
+for increasing nodes. Indeed expand $\det(e^{z_j L_i})$ at increasing nonnegative $z_j$ by finite Taylor truncation and Cauchy–Binet, then take limits. All terms are nonnegative. Monomial minors are positive at distinct positive ordered nodes since a nonzero combination of $k$ powers has at most $k-1$ positive roots by dividing out the lowest power and differentiating. The sign follows by coalescence at one, where the falling-factorial determinant is Vandermonde. Keep the term of orders $0,\ldots,m-1$. Divide by the within-group Vandermondes and coalesce groups of $D+1$ parameters at each integer $0,\ldots,D$. This gives the columns divided by $v!$ by Taylor expansion and all remaining between-group differences are at least one.
+
+The lower bound is $e^{-O(m^2B)}$. Entries are $\le e^{O(DB)}$ with relative error $O(D X^3 e^{-X})$. Multilinearity bounds the determinant error by $e^{-X+O(m^2B)}$ and cofactors by $e^{O(m^2B)}$. Thus per specialization the coefficient loss is at most $e^{O(m^2B)}$, including row scaling. In the tuple induction use this loss at each step instead of halving the tolerance, which the hypothesis permits.
+
+For **exact** zeros in $(p,Z)$ the same bound holds with $m=(1+2dD)^2$ under the same budget. Apply the root product in **one row only** after specializing, giving $Y$-degree at most $D$ and $p$-degree at most $dD+rD+D\le2dD$. Use the exact-zero tuple induction. This avoids an exponential degree cost in the tuple length.
+
+### 10.3 Two sufficient arithmetic statements
+
+**Corollary 157 (reductions written and coordinator-checked, inputs open).** Either of the following conclusions would imply WSC, hence $\limsup_j J_j(k,1)<\infty$ at every fixed positive integer $k$.
+
+1. For some fixed $d\ge3$, $0<\lambda<d-2$, $n\ge2$, $D\ge1$ and $\kappa>0$, consider growing lists of distinct primes with common $r$, $b_i=d a_i+r-1$, $\min p_i,\min a_i\to\infty$, $p_i=H^{o(1)}$, $P_i=p_i^{a_i}=H^{1+o(1)}$ as $H\to\infty$. Suppose every pair satisfies (389) with upper bound $H^{-d+\lambda}$. Require that on a subsequence a positive fraction of the ordered distinct $n$-tuples lie within $|F|\le H^{-\kappa}$ for one of $o(N)$ norm-one polynomials of individual degrees $\le D$ in the rows $(p_i,b_i,P_i/H)$. A common collection for the whole list is essential. Its coefficients may vary with the list.
+2. Fix some $n\ge2$, $0<\varepsilon<n-1$ and $\eta>0$. For a primitive positive integer vector $U$ let $K=\max U_i$. For distinct primes $p_i\le K^\eta$ and positive integral labels $c_i$ with $p_i^{c_i+1}\mid U_i$ and $U_i/p_i^{c_i+1}\le K^\eta$, put
+$$
+ \mathcal P=U_1\prod_{i=2}^n|U_i\log p_i-U_1\log p_1|
+ \prod_{i=1}^n p_i^{-v_{p_i}(U_i)}. \tag{391}
+$$
+   Require that the tuples with $\mathcal P\le K^{-\varepsilon}$ and $\log K\in[X/2,2X]$ lie on a bounded number of proper bounded-degree polynomial hypersurfaces in $(p_i,c_i,U_i)_{i\le n}$ homogeneous in the $U$ variables. The bounds are independent of $X$ and the primes. Coefficients may vary per slab.
+
+**Proof.** The first input contradicts (390) summed over the collection, since $\log H=X/d$. For the second, given any ordered $n$-tuple of distinct rows from Proposition 155 take
+$$
+ D_*=\operatorname{lcm}_{i\le n}(p_i-1),\qquad U_i=D_* V_i,\qquad c_i=b_i.
+$$
+Here $D_*=e^{o(X)}$. A prime divisor of $D_*$ is absent from the $U_i$ whose $p_i-1$ realizes its maximal valuation. A prime outside $D_*$ cannot divide all $U_i$. Thus the vector is primitive. Each primary part contains $p_i^{b_i+1}=e^{X+o(X)}$, with possible extra factors from $D_*$. The log differences in (391) are $O(D_* X^3)$, so $K=e^{X+o(X)}$ and $\mathcal P\le K^{-(n-1)+o(1)}$. Homogeneity cancels the tuple-dependent common factor $D_*e^X$, reducing to (390) on the $Y$ rows. $\square$
+
+If one allows $\gcd(U_i:i\le n)\le K^\eta$, homogeneity can be dropped. Thin so slowly that $\sum_{i\le N} L_i=o(X)$ and clear once across the list. Every subtuple gcd divides the common multiplier $D_*$ by distinctness of the primes. The change to $Y$ is now common to all tuples and preserves properness.
+
+The gap in both statements is a **uniform** arithmetic estimate. A rational approximation to $L_i/L_j$ before root extraction has numerator and denominator of size $e^{X+o(X)}$ and error only $e^{-X+o(X)}$. Ordinary irrationality gives no suitable lower bound. After extraction one needs control at the moving targets in (389), or in (391) at moving places with logarithmic real coefficients. No algebraic-target approximation theorem is being applied here.
