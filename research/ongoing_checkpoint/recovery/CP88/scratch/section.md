@@ -263,3 +263,77 @@ $$
  O\big((1+B/t)(1+M_*/t)\big)
 $$
 samples. For $t>\log A$ this follows by integrality. Otherwise use (395) with $t/2$ and $m=1+\lceil C_0 B/t\rceil$, $n=1+\lceil C_0 M_*/t\rceil$, $C_0$ sufficiently large. The log spread is $O(Be^{-t})$ by the inverse derivative bound, $V\le2B$, and the small-order requirement follows from $A\to\infty$ and $\log^2(2A)/A\to0$. Bounded $A$ or $B$ is immediate.
+
+### 10.6 Small integer relations and repeated real relations
+
+**Proposition 161 (written, coordinator-checked).** Take a higher hit $(q_0,b_0)$ in $\mathcal W_X$ with $L=\log q_0\to\infty$ and $N=X/L^2\to\infty$. Use higher integer hits with $|\Delta_i|=|b_i-b_0|\le T$, $T\ge1$. There is an absolute $c>0$ such that for integers $1\le r\le\min(L,\log N)/100$ and integer coefficients $c_i$ of total absolute value $H$,
+$$
+ HT^{r+1}\le cN,\qquad
+ \left|\sum_i c_i q_i\right|\le \frac{c q_0}{r!N^r}
+ \quad\Longrightarrow\quad
+ \sum_i c_i\Delta_i^j=0\quad(0\le j\le r). \tag{397}
+$$
+
+**Proof.** Assume $H\ge1$. Put $v=\log(q/q_0)$ and $z=(b_0-b)/N$. The analytic inverse exponent at $L+v$ is
+$$
+ b(v)=\frac{X-\log(L+v)+\log(1-e^{-L-v}+(L+v)e^{-X})}{L+v}.
+$$
+On $|v|\le L/8$, using $b_0=b(0)+O(e^{-X/2})$, the map $(b_0-b(v))/N$ is
+$$
+ \frac{v}{1+v/L}+O(|v|\log L/X+e^{-X/2})
+$$
+since the derivative of the correction to $X/(L+v)$ is $O(\log L/L^2)$. For $|z|\le L/16$ the unperturbed equation has one simple root $v_0=z/(1-z/L)$ and modulus of its left side minus $z$ on the contour at least $L/9-L/16$. The argument principle under straight-line perturbation gives one simple root $v(z)$, analytic there. Inverting the fractional linear part gives $v-v_0=O(|z|\log L/X+e^{-X/2})$ by absorption. The real samples are on this branch up to $O(e^{-X/2})$ since $T/N\to0$, the inverse exponent is decreasing for positive solutions by monotonicity of $W$, and the sample errors are $O(X^3e^{-X})$. Thus $q_i/q_0=F(-\Delta_i/N)+O(e^{-X/2})$ for $F=e^{v(z)}$.
+
+Set $G=e^{v_0}$, $a_j=[z^j]G\ge1/j!$ by positivity. For $1\le j\le r$, Cauchy's estimate at radius $j$ gives
+$$
+ j!\,|[z^j](F-G)|
+ \ll \sqrt j\, e^{2j^2/L}(j\log L/X+e^{-X/2})=o(1)
+$$
+uniformly by Stirling and $j\le\min(L,\log N)/100$. The same contour bounds the tail beyond degree $j$ by $o(1)|z|^{j+1}/j!$ for $|z|\le T/N$, by the geometric series. At $j=0$ use radius one. From $(1-z/L)^2G'=G$ we have
+$$
+ (j+1)a_{j+1}=(1+2j/L)a_j-(j-1)a_{j-1}/L^2\qquad(j\ge1),
+$$
+so $a_{j+1}\le2a_j$ for all $j$ and the tail of $G$ is $O(a_j|z|^{j+1})$. Induct through the moments. After lower moments vanish, divide by $q_0 a_j/N^j$. The next integer moment times $1+o(1)$ has modulus $O(c+HT^{j+1}/N)+o(1)$. The sample errors are harmless since $\log(r!N^r)=O(\log^2 N)=o(X)$. Take $c$ small. $\square$
+
+For fixed $h$ and $T\le c_h N^{1/(h+1)}$ distinct $h$-multisets of the hits have base sums separated by $\gg_h q_0/N^h$. Equality of the first $h$ power sums determines the exponent multiset by Newton's identities. More generally $d+1$ hits cannot have $|q_i-v_i\cdot\theta|\le c_d q_0/(MN)^d$ for integer $v_i$ of dimension $d$ and maximum norm $\le M$, $M\ge1$, when $M^dT^{d+1}\le c_d N$. Use a minimal dependent subset and signed minors of independent columns to get a nonzero relation of total mass $O_d(M^d)$, then (397) and Vandermonde.
+
+If $2T+1\le c_0\log N/\log\log N$ and there is a second hit, then $L\ge\log(N/T)-O(1)$ by integer spacing and the bounded derivative of $F$ near zero. For small fixed $c_0$ one may take $r=\lfloor2T\rfloor$ and $H\le\sqrt N$. Thus no nonzero exact relation of that mass occurs, by Vandermonde on at most $r+1$ labels. For fixed $r$ and $T=N^{o(1)}$, the presence of $r+1$ hits forces $q_0\ge N^{r-o(1)}$. Indeed for $M=\lfloor cN/((r+1)T^{r+1})\rfloor$ all sums with those $r+1$ coefficients in $[0,M]\cap\mathbb Z$ differ, so $(M+1)^{r+1}\le1+2(r+1)Mq_0$.
+
+**Proposition 162 (written, coordinator-checked).** Put $A=\sqrt X$ and use the inverse roots $U,y$ of §3.3. On $cA\le a\le CA$ with fixed $0<c<C$, take distinct increasing integral shifts $|h_i|\le H$ and real coefficients $\lambda_i$ fixed across starts, of maximum modulus one. Let $s$ count sign changes after deleting zero coefficients and $r=s+1$. If
+$$
+ r^2\log A+rH=o(A),
+$$
+then at most $s$ integral starts can satisfy
+$$
+ \left|\sum_i\lambda_i\,\frac{y_{a+h_i}}{y_a}\right|\le e^{-\sigma A} \tag{398}
+$$
+for fixed $\sigma>0$. The same holds for $U$ or for integer-hit ratios on common starts. Only the number of sign changes enters the bound.
+
+**Proof.** We first prove positivity and an $e^{-o(A)}$ lower bound on every ordered $r$-row, $r$-shift minor. Write $t=a/A,\ \eta=h/A$ and $f(t,\eta)=U_{A(t+\eta)}/U_{At}$. Uniformly on a fixed complex neighborhood of the compact real band,
+$$
+ \log U_{A(t+\eta)}=A/(t+\eta)+O(\log A/A).
+$$
+Indeed writing this log as $(X+v)/(A(t+\eta))$ gives $v+\log(1+v/X)=\log(t+\eta)-\log A$, solvable by contraction on $|v|\le 2\log A$ there. Thus $f$ and its reciprocal cost $e^{O(H)}$ at real shifts.
+
+Freeze real $t$ and change the shift coordinate to $w=t^{-2}-(t+\eta)^{-2}$. Its inverse chart contains $|w|\le4\rho$ for a uniform small $\rho>0$. At fixed $\eta$ write
+$$
+ f(t+u/A,\eta)/f(t,\eta)=e^{uw}D(u,w).
+$$
+On $|u|\le2r/\rho$, $|w|\le3\rho$ we have $|D-1|\ll_\rho r^2/A$ by Taylor expansion of the leading term and a Cauchy bound $O_\rho(r\log A/A^2)$ for the residual variation. Use the norm $\|\sum a_l w^l\|_\rho=\sum |a_l|\rho^l$. The coefficient of $u^k$ in $D-1$ has norm $\ll_\rho(r^2/A)(\rho/(2r))^k$. Convolution with $e^{uw}$, using $j!/(j-k)!\le r^k$, shows
+$$
+ \left\|A^{-j}\frac{\partial_t^j f}{f}-w^j\right\|_\rho
+ \ll_\rho(r^2/A)\rho^j\qquad(0\le j<r).
+$$
+
+Take initial divided differences in the ordered $w_i$ of the normalized derivative matrix, column $k$ using its first $k+1$ nodes, indexing from zero. Multiply column $k$ by $\rho^k$ and row $j$ by $\rho^{-j}$. For normalized monomial $(w/\rho)^l$ the scaled column value is zero for $k>l$, one for $k=l$, and otherwise bounded by $\binom lk\epsilon^{l-k}$ with $\epsilon=\max |w_i|/\rho=O(H/A)$. This follows by divided differencing the geometric series $(1-wz)^{-1}$, giving $z^k/\prod_{i\le k+1}(1-w_i z)$ with nodes indexed from one. The off-diagonal row sum is $o(1)$ even for $l\ge r$, by summing $(e(r+1)\epsilon)^p$ for $p=l-k\ge1$. Thus the scaled matrix is identity plus $o(1)$ in maximum row sum norm. Every leading determinant is positive by deformation to the identity and between $e^{-O(r)}$ and $e^{O(r)}$ by eigenvalue bounds.
+
+Let $W_j$ be the leading Wronskian of $j$ columns, $V_j=\prod_{a<b\le j}(h_b-h_a)$, $W_0=V_0=1$. Undoing the scalings gives
+$$
+ W_j=\left(\prod_{i\le j}f_i\right)V_j e^{O(r)}
+       \prod_{a<b\le j}\frac{w_b-w_a}{\eta_b-\eta_a}.
+$$
+Each slope has log modulus $O(1)$ and is positive. Repeat the row integration of Theorem 156. The first pivot is $f_1$, and after $j\ge1$ eliminations it is $W_{j+1}W_{j-1}/W_j^2$, by iterating the Wronskian identity there. In each pivot only $O(r)$ slope factors remain and the function ratio costs $e^{O(|h_{j+1}-h_j|)}$. The constant $V$ ratios telescope with multiplicities $r-j$ to $V_r\ge1$ even though pivot arguments vary. Thus all pivot products are bounded below by $e^{-O(rH+r^2)}$. Integrating successive Vandermondes gives the start Vandermonde divided by $\prod_{j<r}j!$, by the same row operation on monomials. Start spacing is at least $1/A$. This proves the claimed positive lower bound. Cofactors cost $r!e^{O(rH)}=e^{o(A)}$. The ratio perturbations passing to $y$ or integer hits are $e^{-\Omega(A)}$ by §3.3 and the pure root equation, preserving both estimates by multilinearity.
+
+On $r$ putative starts take a maximal coefficient. Choose the last shift of every sign run strictly to its left and the first shift of every run strictly to its right, omitting its own run. Append the column of relation values to these $s$ ordered pivot columns. Expansion in that column bounds the determinant by $r e^{-\sigma A+o(A)}$. By linearity the pivot terms vanish and all remaining nonzero terms have the same sign. Exactly one pivot is crossed per intervening sign change from the maximal coefficient, and every ordered minor is positive. The maximal term alone costs at least $e^{-o(A)}$, impossible. $\square$
+
+In particular any $r$-shift grid under this size budget has nonsingular base matrix on $r$ distinct common hit starts. Positive density $\delta$ in a compact band forces such grids of order $r=\lfloor c_\delta\log A\rfloor$ for sufficiently small $c_\delta>0$. Average over $M=\lceil4r/\delta\rceil+1$ consecutive candidate shifts on interior starts. There are on average at least $\delta M/2$ hits, hence a positive proportion of starts have $r$ hits. One subset occurs $\gg_\delta A/2^M\gg r$ times. This forces rank on common starts, while (398) leaves coefficients varying from start to start unresolved.
