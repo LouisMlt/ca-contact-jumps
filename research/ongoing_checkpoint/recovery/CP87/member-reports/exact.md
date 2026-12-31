@@ -35,3 +35,13 @@ Project each z onto θ^⊥ by adjusting a maximum θ-coordinate, changing it by 
 Consequence: for fixed k and ε>0 in the small-base range L_i≤(log X)^{1/k−ε}, a fixed-rank k progression of exponent side ≤(log X)^{ε/2} contains only O_{k,ε}(1) hits. No additive structure is supplied for (305).
 
 Bézout input and reduction. Use Hartshorne, Algebraic Geometry (Springer GTM 52, 1977), Chapter I Theorem 7.7 (projective Bézout with one hypersurface): for irreducible projective Y over C of positive dimension s and degree h not contained in a hypersurface of degree u, all irreducible components of the intersection have dimension s−1 and their degrees counted with the positive intersection multiplicities sum to hu. For the needed inequality homogenize all defining polynomials in P^k, starting with P^k and successively intersecting each irreducible piece. Retain pieces contained in the next hypersurface, drop points outside it, and replace other pieces by all nonempty components. Then ∑_Z deg(Z)(kN)^{dim Z} never increases. Restricting to the torus gives at most (kN)^{k−d} components of dimension d. This invokes only the classical one-hypersurface theorem; no group zero estimate needed. Exact source from standard reference, not re-read externally.
+
+**Stronger application, reciprocal lemma at full precision.** The proof actually gives, for distinct primes and nonzero v_i∈Z^k arbitrary and H=max(1,max ||v_i||∞ L_i),
+ inf_{B∈R^k} max_i |L_i(v_i·B)−1| ≥ exp(−C_{k,r} H^{1/λ}).
+Indeed write the error as e^{-E} and assume E/H^{1/λ} unbounded, giving ||B||∞≥1/(2kH), |θ·x_i|≪H e^{-E}, s=o(E), and the previous proof verbatim (induction needs d-plane thresholds 1/d−(d−1)/r_d≥λ). For k=1, λ=1. Hence rank_Q {1/log q_i} ≥ k+1 whenever n≥k(k−1)+2.
+
+A hit has |L_i S_i/e^X−1|≤X³ e^{-X}. If all n geometric sums admit |S_i−v_i·B| ≤e^{(1−δ)X}, any fixed δ>0, then
+ max_i ||v_i||∞ L_i ≫_{k,r,δ} X^{1/k−(k−1)/r}.
+This uses full precision instead of log X. In particular any (n−k)×n integer matrix A of rank n−k with maximum absolute entry U satisfies
+ ‖A S‖∞ ≤ e^{(1−δ)X} ⇒ U^{n−k} max_i L_i ≫_{k,r,δ} X^{1/k−(k−1)/r}.
+To see this assume the bound on U fails by o(1) along a sequence, so U polynomial. Invert a nonsingular (n−k)-minor P and multiply the parametrization by det P: each row vector for dependent coordinates is a row of −adj(P) A_free, and for free coordinates det(P) times the unit vector. Take B=S_free/det P. Entry sizes ≤O_n(U^{n−k}), errors ≤O_n(U^{n−k−1}) e^{(1−δ)X} ≤e^{(1−δ/2)X}. The claimed lower bound follows. Thus no n−k independent additive near-relations with small coefficients when all base logarithms are below X^{1/k−ε} and r≫_{k}1/ε. This differs from earlier rank-one ratio tests and from (345) on reciprocals of sums.
