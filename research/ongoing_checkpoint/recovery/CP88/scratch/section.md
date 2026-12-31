@@ -197,3 +197,69 @@ $$
  j\ll 1+\sum_{i\le i_j}r_i A(t_i)=o(\log i_j)
 $$
 uniformly as the starting index tends to infinity. This includes a partially consumed large run, charged at its full cost. Hence $\sum_{j=1}^n C^j i_j^{-a}=o(1)$ by geometric domination, giving success. Also $q\le n=o(\log i_n)$ and $S=t_{i_n}\gg i_n^{2a}$ from $A(S)\ge1/S$. The final count contradiction still applies. $\square$
+
+**Extension.** In the last test put $\delta_i=E(t_i)+\sqrt{A(t_i)}$. It suffices that $\delta_i\to0$ and the partial sum through $i$ be $o(\log(1/\delta_i))$. Indeed $j=o(\log(1/\delta_{i_j}))$ gives $\sum C^j\delta_{i_j}=o(1)$ and $S\ge\delta_{i_n}^{-2}$ gives the terminal contradiction in exactly the same way.
+
+### 10.5 Two integer progressions at one height
+
+**Proposition 160 (written, coordinator-checked).** Let $X\to\infty$, $B=X/A$ sufficiently large, $A\ge1$. Consider higher integer hits $q,b\ge2$ in $|W-e^X|\le e^{(1-\delta)X}$, $\delta>0$ fixed, retaining one sample per exponent. Suppose $b\in[A,2A]$ is confined to one residue modulo $g$ and $q$ to one residue modulo $h$, for arbitrary positive integers $g,h$. Put
+$$
+ M_*=\log(2+A/(gB)),\qquad V=\max(1,\max\log(q/h)).
+$$
+For positive integers $m,n$ and $d=mn\ge2$, take a sufficiently small absolute $c>0$ and sufficiently large $t_0$. If
+$$
+ m/B\le c,\quad M_*\le cnt,\quad V\le cmt,\quad t\ge t_0,\quad
+ d(t+\log(2A))=o(X), \tag{395}
+$$
+then any group with $\log q$ spread at most $m e^{-t}$ has $O(d)$ hits.
+
+**Proof.** Write $u=\log q/B$, $x=b/A$. At samples, $u\in[1/3,2]$ eventually and
+$$
+ x=\psi(u)+O(e^{-\delta X}/X),\qquad
+ \psi(u)=\frac{X-\log(Bu)+\log(1-e^{-Bu}+Bu e^{-X})}{Xu}
+$$
+by inversion. On a fixed complex neighborhood $\psi$ is close to $1/u$ with its first derivative for large $X$, uniformly for the indicated $B\le X$. On small disks it is bi-Lipschitz with absolute constants by bounding derivative variation, and samples are separated by $\gg1/A$ in $u$ since their exponents differ.
+
+Fix one sample $u_0$ and $q_0=e^{Bu_0}$. Take the columns $\xi^i Q^j$ for $0\le i<m$, $0\le j<n$, with
+$$
+ \xi=(B/m)(x-\psi(u_0)),\qquad Q=(q-r)/h,\quad 0\le r<h
+$$
+where $r$ is the base residue. If any $d$-row determinant is nonzero its modulus is at least
+$$
+ \prod_{i<m}[i!(gB/(Am))^i]^n\ge e^{-O(dm M_*)}.
+$$
+Indeed use the integral columns $\binom{(b-b_0)/g}{i}Q^j$ with exponent residue $b_0$ and triangular change of basis. The last bound uses $\sum_{1\le i<m}i\log(m/i)=O(m^2)$.
+
+On $|u-u_0|\le100m/B$ the corresponding analytic columns using $x=\psi(u)$ have modulus at most $\exp(O(m+n(V+m)))$ since $|\xi|=O(1)$ and $|Q|\le1+e^{V+100m}$. Divide by such a bound large enough to control the input derivatives up to polynomial factors. Taylor-expand in the disk coordinate to order $d-1$. The row remainder is $O((e^{-t}/100)^d)$ entrywise, including the sample input errors by (395). In the determinant, terms with repeated Taylor orders vanish. With $l$ remainder rows the total order is at least $dl+(d-l)(d-l-1)/2\ge d(d-1)/2$. The log upper bound is therefore
+$$
+ O(d\log(2d)+d(m+n(V+m)))-td(d-1)/2 .
+$$
+This contradicts the preceding lower bound by (395), choosing $c$ small then $t_0$ large.
+
+Thus a nonzero polynomial of individual degrees $<m,<n$ vanishes on the sample pairs. Substitute $Q=(q_0/h)\eta-r/h$ **before** normalizing to coefficient norm one, and call the result $P(\xi,\eta)$. Put
+$$
+ F(u)=P((B/m)(\psi(u)-\psi(u_0)),e^{B(u-u_0)}).
+$$
+It is bounded by $e^{O(d)}$ on the same disk and by $e^{-\delta X/2}$ at every sample by (395). Its supremum on the disk of radius $10m/B$ is at least $e^{-O(m)}$. Indeed use $u=u_0+\mathrm i(\theta+2\pi l)/B$, $0\le l<m$, $0\le\theta\le2\pi$. The first coordinates have bounded modulus and separation $\gg |l-l'|/m$ while $\eta=e^{\mathrm i\theta}$. Interpolation in the first coordinate costs $e^{O(m)}$ by the factorial denominators $l!(m-1-l)!$ after scaling. Fourier coefficients in $\theta$ then recover every coefficient.
+
+If there were $s=\lceil Kd\rceil$ samples, interpolate $F$ there with remainder on the outer circle. Each lies within $m/B$ of $u_0$. On the smaller disk the interpolation sum is bounded by $s(CA)^{s-1}e^{-\delta X/2}$ by node separation. The Cauchy remainder is bounded by $2e^{O(d)}(11/99)^s$ from the product of the $s$ distance ratios on the contour. For large fixed $K$ these contradict the lower bound. $\square$
+
+**Consequences for $\mathcal W_X$.** One sample per higher exponent is automatic by integer spacing. In any progression $q=q_0+h j$ with $q_0,h$ positive integers and $0\le j\le X^C$, $C$ fixed, the number of higher integer hits is
+$$
+ \begin{aligned}
+ &O_C(\log^2 X) &&\text{in the whole progression},\\
+ &O_{C,K}((\log X/\log\log X)^2) &&\text{in any interval of ratio }K>1,\\
+ &O_{C,\epsilon}(1) &&\text{in ratio }1+X^{-\epsilon}.
+ \end{aligned}\tag{396}
+$$
+Here $\epsilon>0$ is fixed. If $q_0/h>X^{C+2}$ the log spread is at most $X^{-2}$, so at most one label occurs by the $O(X)$ derivative of the inverse exponent in $\log q\ge\log2$. Else $V\ll_C\log X$.
+
+For $\log q\le C'\log X$ split $b$ dyadically, so $B\ll C'\log X$. Bounded $B$ gives boundedly many integer bases, each supporting at most one hit. For larger $B$ take $m=\lfloor cB/2\rfloor$, $n\asymp\log X$ and a sufficiently large fixed $t$ to meet (395) using $V\le 2B$. A bounded number of intervals of length $m e^{-t}$ covers the log range of that band. Sum $O(B\log X)$ geometrically. For larger bases omit $j=0$ at cost one. The log spread is $\le(C+3)\log X$, hence only boundedly many exponent bands occur by (252). Fix $t\ge t_0$ and take $m,n$ large constant multiples of $\log X$ so $m e^{-t}$ covers that spread. Choose $C'$ sufficiently large afterwards to ensure $m/B\le c$.
+
+For fixed multiplicative width only boundedly many dyadic exponent bands occur. When $B$ exceeds a sufficiently large multiple of $\log X/\log\log X$, take $t=(\log\log X)/2$ and $m,n$ sufficiently large constant multiples of $\log X/\log\log X$. Below that cutoff and for large $B$ take $t=(\log B)/2$, $m\asymp B/\log B$, $n\asymp\log X/\log B$ with large constants. These choices meet (395) using $V\le2B$ in the second range. The allowed log spread eventually covers the width, and $B\log X/\log^2 B$ is within the stated bound. Finally take $t=(\epsilon/2)\log X$ and large fixed $m,n$ for the shrinking width, handling bounded $B$ separately. All uses have $d(t+\log(2A))=o(X)$.
+
+Without a base progression constraint, a subinterval of $[A,2A]$ of length $Ae^{-t}$ for sufficiently large $t$ has
+$$
+ O\big((1+B/t)(1+M_*/t)\big)
+$$
+samples. For $t>\log A$ this follows by integrality. Otherwise use (395) with $t/2$ and $m=1+\lceil C_0 B/t\rceil$, $n=1+\lceil C_0 M_*/t\rceil$, $C_0$ sufficiently large. The log spread is $O(Be^{-t})$ by the inverse derivative bound, $V\le2B$, and the small-order requirement follows from $A\to\infty$ and $\log^2(2A)/A\to0$. Bounded $A$ or $B$ is immediate.
