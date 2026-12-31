@@ -315,3 +315,66 @@ $$
 Indeed bound each prime exponent uniformly over columns by $d^2NM_i\|v_i\|_\infty$, and use $H_0\le H_i$ for the common prime with coefficient $\sum m_i$. Hence the determinant has modulus at least $\exp(-C'_d a c_d ED)$.
 
 Put $s=\lfloor b_d N^{d/(d-1)}\rfloor$, with $b_d$ small so $\binom{s+d-1}{d-1}\le D/2$. Choose $a$ small enough for $20s<E$, then $c_d$ small enough that the log bounds above are at most $10^{-8}s$. Project $z$ to $B^\perp$ by changing one coordinate corresponding to the largest $|B_l|$. The change is $\le4d^2 H_0 e^{-E}\sum M_i$ since $\|B\|_\infty\ge1/(2dH_0)$. Thus each change in the exponent is $e^{-E+O_d(\log E)}$. Taylor truncate the projected exponential at degree $s$. The approximating matrix has rank at most $D/2$ by polynomial dependence on $d-1$ coordinates. The projection error and Taylor remainder together are at most $e^{-10s}$ by the log bounds and $(s+1)!\ge((s+1)/e)^{s+1}$. Each approximate entry is bounded by $e^{s/10}$. By column multilinearity at least $D/2$ error columns are needed in every nonzero term. Thus the determinant is at most $2^D D!e^{-4sD}$, contradicting the lower bound. $\square$
+
+**Corollary 151 (unconditional, written, coordinator-checked).** In one window suppose higher prime hits satisfy $|S_i-v_i\cdot B|\le e^{(1-\delta)X}$ for fixed $0<\delta<1$. Then (384) applies with $E=\delta X/2$ and $B$ rescaled by $e^{-X}$ by (383). In particular the number with $H_i\le X^{1/d-\eta}$ is $O_{d,\delta,\eta}(1)$ for fixed $\eta>0$. The number with $H_i\le c_{d,\delta} X^{1/d}/\log X$ is $O_{d,\delta}(\log X)$ for sufficiently small $c_{d,\delta}$. For the first assertion apply (385) to a fixed number of rows with $(n-1)\eta>d-1$. For the second select $\lceil A\log X\rceil$ rows, $A>(d-1)/\log 2+1$, and use sides two. The same rank test for $L_i|b_i-v_i\cdot B|=O(\log X)$ uses $B/X$ and $E=(\log X)/2$ by (252).
+
+For arbitrary real $\alpha,\beta$, only $O_{\epsilon,\delta}(1)$ higher prime hits can satisfy
+$$
+ |S_i-\alpha-m_i\beta|\le e^{(1-\delta)X},\qquad
+ m_i\in[0,X^{1/4-\epsilon}]\cap\mathbb Z,\quad 0<\epsilon<1/4 . \tag{386}
+$$
+Indeed $L_i\le X^{1/4}$ is covered by rank two with $v_i=(1,m_i)$. For the rest the $m_i$ are distinct by (382), adding a common summand. For three in increasing order take
+$$
+ c=(m_3-m_2,-(m_3-m_1),m_2-m_1).
+$$
+Then $|c\cdot z|=O(Xe^{-\delta X})$ and $|c\cdot f(z)|\ll X^{-\epsilon}\log X=o(1)$ by (383). Integrality gives $c\cdot b=0$. Now $b_2$ is the strict weighted mean of $b_1,b_3$, so the curvature of $\psi$ in Theorem 149 forces
+$$
+ |c\cdot z|\gg X^{-3}\frac{c_1c_3}{-c_2}(b_1-b_3)^2\gg X^{-3},
+$$
+a contradiction. With side $c_\delta X^{1/4}/\log X$ the bound becomes $O_\delta(\log X)$ by the second rank estimate and taking $c_\delta$ small enough for $|c\cdot f(z)|<1/2$.
+
+For two integer steps, let $m_i\in\{0,\ldots,N\}^2$ and replace $m_i\beta$ by $m_i\cdot\beta$ with $\beta\in\mathbb R^2$. If $N\le X^{1/9-\epsilon}$, the count is $O_{\epsilon,\delta}(1+N^{2/3})$. At $L_i\le X^{2/9}$ use rank three. Among the rest every affine determinant relation on at most four indices with coefficients $O(N^2)$ carries over to the $b_i$ by (383), as $N^2\log X/X^{2/9}=o(1)$. A collinear triple would contradict curvature as above using one nonconstant coordinate. Given three noncollinear rows, take the signed minors of the rows $(1,m_i)$ with each further row. This shows $b_i$ is affine in $m_i$. The points $(b_i,e^{-X}(\alpha+m_i\cdot\beta))$ therefore are affine images of the $m_i$. By strict inverse curvature and integer spacing all triples retain their strict concave orientation when ordered by exponent, even after the exponentially small errors. Thus the affine map has full rank for three or more points and the $m_i$ are convex vertices. Their polygon has perimeter at most $4N$ by summing horizontal and vertical variations. Its oriented edge vectors are distinct, at most $(2T+1)^2$ of length $\le T$ and at most $4N/T$ longer. Take $T=N^{1/3}$ when $N\ge1$.
+
+### 9.8 Two further restrictions on occupancy
+
+**Proposition 152 (unconditional, written, coordinator-checked).** Consider finitely many centers $e^{X_w}$ with $Y\le X_w\le Y+H$, $Y\to\infty$, and chosen higher prime hits in their respective windows. No prime event may be used twice. Let $N\ge1$ count distinct primes and $L=\sum_w(r_w-1)_+$ where $r_w$ counts incidences at center $w$. Put $h=\lfloor Y/(2\max(1,H))\rfloor$. For $h\ge2$,
+$$
+ L\le N(1+N^{1/h})/2 . \tag{387}
+$$
+In particular $H=o(\sqrt Y)$ implies $L\le(1+o(1))N$ uniformly, even if $N$ is large.
+
+**Proof.** On a simple alternating cycle of $j$ centers $w_i$ and primes $q_i$ between $w_i,w_{i+1}$ take exponent differences $d_i=b_{q_i,w_{i+1}}-b_{q_i,w_i}\ne0$. By (306) the prime-dependent correction cancels, giving
+$$
+ 0<\left|\log\prod q_i^{d_i}\right|\ll jY^3e^{-Y}.
+$$
+The positive and negative variations of the cyclic center logs are equal, the smaller step count at most $\lfloor j/2\rfloor$. Hence the log height is at most $\lfloor j/2\rfloor H+O(jY^3 e^{-Y})$. Rational isolation gives $\lfloor j/2\rfloor H\ge Y-O(\log(jY)+jY^3e^{-Y})$. In particular $j>2h$. All cycle primes have log at most $H+O(Y^3e^{-Y})$, so $\min(N,e^{H+1})\le2h$ even forces a forest and $L\le N-1$.
+
+Replace each nonempty center by a star spanning its primes. The resulting graph has $N$ vertices and $L$ edges and girth $>2h$, since the incidence graph on any at most $2h$ centers and their neighbors is a forest, and star replacement contracts one edge per center. For $L>N$ prune degrees at most one. The remaining graph with $N',L'$ has minimum degree two and average degree $d\ge2L/N$. Start with a uniform directed edge and take $h-1$ uniform nonbacktracking steps. Directed-edge uniformity is stationary. For path probabilities $p$ the mean of $\log(1/p)$ is at least $\log(2L')+(h-1)\log(d-1)$ by Jensen for $x\log(x-1)$ on $x\ge2$. Each ordered endpoint pair admits at most one path by girth, giving mean at most $2\log N'$ by Jensen. Hence $(d-1)^h\le N'\le N$, proving (387). The other case is immediate. Restrict to the $N'$'s worth of repeated primes, more precisely let $N_{\rm rep}$ count primes used at least twice. Then $N_{\rm rep}\le e^{H+1}$ by the same exponent difference estimate. Adding degree-one incidences back costs at most one each, giving $L\le N+N_{\rm rep}(N_{\rm rep}^{1/h}-1)/2$ if $N_{\rm rep}>0$. This proves the uniform assertion. A single large center is compatible with every bound here. $\square$
+
+**Lemma 153 (unconditional auxiliary construction, written, coordinator-checked).** Use §7.2, $A=\sqrt X$, fixed $0<c<C$, $0<\delta<1$, $\eta>0$, $T\ge1$ and sufficiently large fixed $r$. Use the $r$ shifts allowed there and $Y(a)=(y_{a+h})_h$ of exact real inverse bases. At any designated integer starts $a\in[cA,CA]$ suppose arbitrary sets $H_a$ of at least $\delta r$ coordinates have integer approximations $q_{ah}$ with error $\le e^{-\eta X/2}$. Set
+$$
+ K=\lceil4\log r/\delta\rceil,\quad M=\binom rK,\quad D=\lceil A/\sqrt r\rceil,\quad \beta=r^{-1/4}.
+$$
+There are at least $(1-O_{\delta,c,C,T}(r^{-1/4}))MD$ linearly independent integer coefficient arrays of the form
+$$
+ F_a(Z)=\sum_{|I|=K}P_I(a)\prod_{i\in I} Z_i,\qquad
+ P_I(a)=\sum_{j<D}c_{Ij}\binom aj,
+$$
+with $|P_I(a)|\le e^{2\beta A}$ and $|\partial_J F_a(Y(a))|\le e^{-TA}$ on the whole real band for $|J|<K$, differentiating once in each variable in $J$. At every designated start each such form becomes **identically zero in the remaining variables** when $Z_h=q_{ah}$ on $H_a$. In particular for $J$ disjoint from $H_a$ the corresponding derivative at $Y(a)$ has modulus $\le e^{-\eta X/3}$ there. No rank condition on the missing values is used.
+
+**Proof.** Start with coefficients in $[0,\lfloor e^{\beta A}\rfloor]$. On $|t|\le R=r^{1/8}$ the binomial estimate of §7.2 gives $|P_I(Ae^t)|\le e^{2\beta A}$ also for differences, since $D(R+O(\log r))=o(\beta A)$ as $r$ grows after the height limit. Record the exact integers $P_I(a)$ at designated starts where $I$ consists only of holes, meaning indices outside $H_a$. The log cost is $O_{c,C}(\beta A^2 M r^{-4})$ because the fraction of these $I$ is at most $(1-\delta)^K$.
+
+For $|J|=K-s$, $1\le s\le K$, expand products of $s$ inverse bases in the derivative by (350) through total index $L_s=\lceil(s(u+1)+T+10)/l\rceil$, with $l=1/C,u=1/c$. This gives $\sum_{j\le L_s}U^{s-j}Q_{J,j}(t)$. The error on the real band is $\le e^{-(T+4)A}$ since omitted products lose at least $L_s+1$ powers of $U$, with extra log cost at most $2\beta A+O_{c,C,T}(K^2\sigma_r A)+O_r(1)$. On the disk the amplitudes $Q_{J,j}$ are bounded by $e^{3\beta A}$ by the same product estimates. Here $K,L_s$ are fixed before height and $K^2\sigma_r=o(\beta)$.
+
+Box their first $\lceil4(s(u+1)+T+8)A/\log R\rceil$ real Taylor coefficients at side $e^{-(s(u+1)+T+5)A}$. For differences, the low terms on the real interval cost at most this side times $\exp(O_{c,C}((s(u+1)+T+8)A/\log R))$. The tail costs at most $2e^{3\beta A}(\sup_I|t|/R)^{\lceil4(s(u+1)+T+8)A/\log R\rceil}$, with $I=[\log c,\log C]$. Both suffice after multiplying by $U^{s-j}$. The log cost is
+$$
+ \ll_{c,C,T}\frac{A^2}{\log r}\sum_{s=1}^K(s+1)^3\binom r{K-s}
+ \ll_{\delta,c,C,T} MA^2/r,
+$$
+since the binomial ratio to $M$ is at most $(2K/r)^s$. Total log cost is $O(r^{-1/4})$ times $\beta AMD$. Some fiber has at least $\exp((1-O(r^{-1/4}))\beta AMD)$ arrays. Project its affine span injectively onto pivot coordinates, each having at most $\lfloor e^{\beta A}\rfloor+1$ choices. Differences in that fiber give the claimed independent arrays.
+
+At a designated start replace $Y$ by $Y'$ equal to the integers on hits, at derivative cost $e^{-\eta X/2+O_r(A)}$. In every hole choose either the floor of its coordinate or that floor plus one, independently. In the exact expansion about $Y'$ the degree $K$ terms vanish by the first recording and all lower terms are exponentially small. The value is an integer of modulus less than one, hence zero. Two choices per hole force identical vanishing by multi-affinity. Evaluate the derivative identities at $Y'$ and transfer back. $\square$
+
+**Rank check and limitation.** Let $u_I$ count designated starts where $I$ contains at most $j$ hits. If $u_I\le D$ for all $I$, the equations of degree at least $K-j$ in the free variables are independent after omitting identically empty rows. Indeed interpolate each $P_I$ freely at those $u_I$ starts. At a given start its evaluation belongs to just the row indexed by $I\setminus H_a$, with nonzero coefficient the product of the hit integers. Thus all rows have disjoint supports. For larger $u_I$ the loss in this rank lower bound is at most $\sum_I(u_I-D)_+$ by the same evaluation map.
+
+For example take independent Bernoulli labels with probability $\rho\ge\delta$ on the shifted band, omitting sparse starts. For $j=\lfloor\delta K/8\rfloor$ the probability of at most $j$ hits in a fixed $I$ before omission is at most $e^j(1-\rho(1-e^{-1}))^K\le r^{-2}$ by Markov's inequality. Over starts the variance of the count is $O_r(A)$ by overlap of shifts. Chebyshev and a fixed finite union give $u_I\le D$ simultaneously with probability tending to one. The deeper rows are at most $O_{c,C}(AM(2K/r)^{j+1})$ by binomial comparison. This model checks only the ranks of the mask constraints. The analytic smallness and the exact identities still need a joint nonvanishing argument to prove (56).
