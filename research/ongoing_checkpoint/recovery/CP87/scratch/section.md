@@ -146,3 +146,33 @@ $$
  (1-k\rho)U\le (N+B_\rho(m+1))v .
 $$
 Thus after deleting any fixed number of heaviest events, either overlap counts are unbounded or a positive fraction of the residual mass stays on the next rank. Under a uniform bound $N\le C_0 m$ at every deletion, the remaining mass fraction after $m$ deletions is $O((1+m)^{-\delta})$, $\delta=(1-k\rho)/(B_\rho+C_0+1)$, by multiplying the successive factors $1-\delta/(1+j)$ from $j=0$. No such uniform overlap bound is assumed in (373).
+
+### 9.4 All intermediate radii around one root
+
+**Theorem 146 (conditional, written, coordinator-checked).** Assume $M(R)<\infty$ for each fixed $R$ and $\mathsf F$. Then $C_{\rm fin}=\infty$ since the heaviest reference in a bounded list would see all satellites in a fixed ball, and $0<\Lambda<\infty$ by (373) and packing. Choose a higher-only extremal sequence of mass $m$ and span $m/\Lambda+o(m)$ with the extreme vector $p$ of any countable family of bounded local tests $A$ as in §8.3, including $1$. Write $x=W$ or $t$. No hypothesis on $D(t)/t$ is needed. Fix $T<\infty$ and a deterministic cutoff $b_m=o(m)$. For every fixed such test, in probability for a root $e$ drawn with weight $w_e/m$,
+$$
+ \sup_{\substack{R w_e\le s\le b_m\\ J\text{ interval in }[-T,T]}}
+ \left|\frac1s\sum_{x_i-x_e\in sJ}w_i A(i)
+       -\Lambda p_A |J|\right|=o(1). \tag{378}
+$$
+Take height first, then $R\to\infty$. Empty suprema here are zero. One may take $b_m/\max w_i\to\infty$. For $A=1$ this holds on every extremal sequence and includes the version with **all actual prime events** inside the tested intervals.
+
+**Proof.** The compact selection at the start of §8.3 uses only extremality and bounded tests. For fixed $T,\eta>0$ the probability of some $s\ge Rw_e$ with a point $h$ satisfying $w_h\ge\eta s$, $|x_h-x_e|\le Ts$ is at most
+$$
+ \frac{M(T/\eta+2)+1}{\eta R}
+$$
+at large fixed $R$ and sufficiently late height. Indeed $w_e\le w_h/(\eta R)$ and each $h$ sees at most the indicated count by recentering, including the $t$ to $W$ correction. Sum the charge over $h$. This estimate has **no upper cutoff** in $s$.
+
+Suppose along a height diagonal with $R\to\infty$ a fixed discrepancy persists on positive root mass. Discard roots within $(T+2)b_m$ of the ends at cost $o(m)$ by packing. Use a slow diagonal in the last probability bound to keep positive bad mass with $w_h=o(s)$ uniformly for $|x_h-x_e|\le(T+4)s$ and every $s\ge Rw_e$. For each retained root choose one failing $s,J$. Select disjoint closed intervals of radii $(T+1)s$ about them greedily in decreasing scale. The sum of selected scales is $\gg m$. Indeed every discarded root lies within twice a selected radius, has weight at most the selected scale, and all such roots there cost $O_T(s)$ by packing.
+
+Partition the span at the selected endpoints and the two test endpoints in each selected interval. The sum of the maximal weights of the pieces inside the selected intervals is $o(m)$ by the uniform smallness just obtained. For each complementary gap of length $g$ use an adjacent selected root of scale $s$ at the enlarged scale $s+g$. Its bound gives maximum $o(s+g)$, still summable to $o(m)$ since each selected interval serves at most two gaps. Atoms on cuts can be assigned either way at total cost $o(m)$ by the same bounds and packing. Applying (377) for every fixed $\rho>\Lambda$ gives
+$$
+ \sum_B \big|D_B-\Lambda |B|\big|=o(m)
+$$
+over pieces $B$, first bounding positive excess, then using total mass and length. Here $|B|$ denotes interval length. This proves (378) for $1$.
+
+Restrict each test to the containing piece. Only roots within a fixed multiple of its maximum weight from an endpoint can change, by the fixed ratio and radius of the test. Packing bounds the total affected mass by $o(m)$. Outside pieces of negligible total mass, maximal weight divided by mass tends to zero and mass per unit length tends to $\Lambda$. Their actual span densities also tend to $\Lambda$ by maximality, including the conversion between $t$ and $W$. Their vectors therefore approach the compact set of extremal limit vectors by subsequence extraction. The selected failures have total absolute discrepancy $\gg m$ even after replacing $\Lambda |B|$ by $D_B$ and restricting the tests. Collecting discrepancies of one sign gives a positive mass fraction with mean bounded away from $p_A$. This contradicts extremality of $p$ in the closed convex hull, by taking the means on this fraction and its complement.
+
+Finally complete the extremal list by all prime events in its span. Any added event of weight at least $\eta m$ would see the entire list in a fixed ball, impossible by finite $M$. Hence the enlarged maximum is $o(m)$. Distinct bases follow from the factor of at least two between successive $W$ at a base and $m=o(\min W)$ as in §9.2. The added mass is $o(m)$ by maximality of $\Lambda$. The unmarked proof applies to this completed list and end strips are negligible. $\square$
+
+For example take $x=t$, $|y-t_e|\le Ts$ and triangle radius $s$ as in (378). Both single ratios of (367) at endpoints $y\pm s$ are $\Lambda+o(1)$ uniformly in root probability, allowing either convention at atoms for these finite ratios. Integrate the interval estimates to get numerator $(\Lambda+o(1))s^2/(2y)$ using $u_i=w_i/t_i$, and expand the denominator. This concerns individual triangles. By taking summable exceptional fractions for countably many tests and tolerances and using a slow diagonal, one root sequence realizes (378) for each required accuracy from a fixed sufficiently large lower radius up to the moving cutoff. All weights are included. A cutoff depending on the root's weight could alter this conclusion.
