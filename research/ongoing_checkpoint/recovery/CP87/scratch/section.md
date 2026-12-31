@@ -240,3 +240,78 @@ Pass to radius $S'=T_{j_*-1}$. This increases the index for large $R$ and consum
 At the last stage all but vanishing root mass have outgoing mass at least $\Lambda S_n w_f$. At each preceding stage require one remaining recipient good for the next stage. Reversal against the normalized incoming count of bounded second moment makes the bad recipients cost $o(1)$ in normalized outgoing mass on average. Backwards induction gives success outside vanishing root mass at every stage. By geometric contraction all terminal neighbors lie within $2R w_{\rm initial}$ of the initial sender and all weights decrease. Hence $M_2(2R)\ge\Lambda S_n$ for every sufficiently large $R$. In particular the sum in (381) contains all consumed indices, since the last consumed scale is at most $\sqrt{S_n}$. Its lower limit is at least $n\gamma$ for every fixed $n$, proving the claim. $\square$
 
 There is no uniform error in the depth. For instance the kernel $(1+s\Lambda)G_f(x_e)e^{-s(h_e-h_f)}/\Lambda$ on $f<e$ has outgoing weighted sum $1+o_{L^1}(1)$ for fixed $s$ by (379) and approximation of $g$. Its incoming sum is at most $(1+1/(s\Lambda))\exp(O(s(\Delta_R+1/R)))$ by the same tiling. This controls one reversal. It gives no summability of the outgoing deficiencies when both depth and $s$ grow.
+
+### 9.6 Spacing of the actual geometric sums
+
+**Theorem 149 (unconditional, written, coordinator-checked).** In the $X^3$ window of §1.1 take higher events, even with arbitrary integer bases $\ge2$. For any two different unordered pairs of hits, allowing repeated elements, one has
+$$
+ |S_i+S_j-S_r-S_s|\gg e^X/X^3 . \tag{382}
+$$
+With unequal exponent totals the bound is $\gg e^X/X$, even for two sums of up to three terms each. Consequently on $n$ hits the number of ordered additive quadruples with difference smaller than a sufficiently small absolute multiple of $e^X/X^3$ is exactly $n(2n-1)$.
+
+**Proof.** Write $L=\log q$, $z=1/L$, $M_0=1/\log2$. Then
+$$
+ S/e^X=z+O(X^3e^{-X}),\qquad
+ b=Xz+f(z)+O(X^3e^{-X}),\qquad
+ f(z)=z\log\big(z(1-e^{-1/z})\big),\quad f(0)=0 . \tag{383}
+$$
+This follows by taking logs in (265), since $q^{-b}=O(Xe^{-X})$. Direct differentiation gives
+$$
+ f''(z)=L\left[1-\left(\frac{L}{2\sinh(L/2)}\right)^2\right]>0.
+$$
+It is bounded below by a positive constant on $(0,M_0+1]$ and $|f'|=O(\log X)$ on $[1/(2X),M_0+1]$.
+
+At fixed sum $s$ of three $z$'s in $[0,M_0]$, convexity bounds the spread of their summed $f$ values by
+$$
+ j f(M_0)+f(s-jM_0)-3 f(s/3),\qquad j=\lfloor s/M_0\rfloor.
+$$
+The minimum is the equal triple and the maximum fills endpoints first. On each subinterval the derivative changes sign only from negative to positive, by comparing $s-jM_0$ with $s/3$. Thus the maximum occurs at an integer multiple of $M_0$. The two internal values are $\log_2(12/7)$ and $2\log_2((3/4)/(1-2^{-3/2}))$, both below one. Pad shorter sums with zeros. Compactness keeps a fixed margin below one for sufficiently close $z$ totals. If those totals differ by at most a sufficiently small constant divided by $X$, (383) therefore forces identical integral exponent totals.
+
+For equal exponent totals invert $Xz+f(z)$ on $[1/(2X),M_0+1]$. Its derivative is $X+O(\log X)$ and all hit exponents are interior to its range at large $X$. The inverse $\psi$ has $\psi''\le-c/X^3$ for an absolute $c>0$. Every higher exponent occurs at most once, since even consecutive integer bases give weight spacing $\gg e^{X/2}$ at a hit (use the last power in the forward difference and the smaller base for two hits). Thus distinct pairs with the same exponent sum have different half-spreads about the same midpoint. Their squared half-spreads differ by at least one, since the exponents are integers of fixed sum. Integrating $\psi'(u+t)-\psi'(u-t)\le-2ct/X^3$ from the smaller to the larger half-spread proves (382) after the exponentially small errors. Only the two permutations survive for unequal entries and one for equal entries. $\square$
+
+The triple bound uses the exact spread. The rough chord estimate $0.21$ for $\max_z(zf(M_0)/M_0-f(z))$ is incorrect, since its value at $1/3$ already exceeds $1/4$. For four summands the endpoint spread at total $M_0$ is $\log_2(32/15)>1$. No four-term exponent inference is made.
+
+### 9.7 Simultaneous reciprocal logarithms on an integer span
+
+**Theorem 150 (unconditional, written, coordinator-checked, classical Bézout input).** Fix $d\ge1$. Let $q_i$ be distinct primes, $L_i=\log q_i$, $v_i\in\mathbb Z^d$, $B\in\mathbb R^d$, with $|L_i v_i\cdot B-1|\le e^{-E}$, $E\ge2$. Order the rows $i=0,\ldots,n-1$ by nondecreasing $H_i=\max(1,L_i\|v_i\|_\infty)$. There are constants depending only on $d$ such that for any positive integer sides $M_i$,
+$$
+ \sum_{i\ge1:\ M_i\ge2}M_i H_i\le c_d E^{1/d}
+ \quad\Longrightarrow\quad
+ \prod_{i\ge1}M_i\le C_d E^{d-1}. \tag{384}
+$$
+The number of rows can vary. In particular
+$$
+ \prod_{i\ge1}\max(1,c_d E^{1/d}/(2nH_i))\le C_d E^{d-1} \tag{385}
+$$
+by rounding sides up. The vector $B$ has no height restriction.
+
+**Proof.** No row is zero. Omit sides one. For $d=1$, comparing $i$ to $0$ gives
+$$
+ 0<|\log(q_i^{v_i}/q_0^{v_0})|\le 4H_0e^{-E}.
+$$
+Rational isolation bounds the left side below by $e^{-2H_i}$, since the larger numerator or denominator is at most $e^{2H_i}$. Thus for small $c_1$ and large $E$ there is no active side. Bounded $E$ in every dimension costs only a bounded product by the side budget.
+
+Proceed by induction. Suppose the conclusion fails by an unbounded factor along $E\to\infty$ at the small fixed budget chosen below. Put
+$$
+ x_i=L_i v_i-L_0v_0,\qquad
+ \mathcal A=\{\exp(\sum_{i\ge1}m_i x_i): 0\le m_i<M_i,\ m_i\in\mathbb Z\}.
+$$
+Exponentials and products on this torus are coordinatewise. Unique factorization makes the grid injective. For any irreducible closed subvariety $Z$ of the complex torus of dimension $h<d$, we claim that at most $O_d(E^{h-1})$ grid elements yield any one translate of $Z$ if $h\ge1$, and at most one if $h=0$.
+
+Indeed ratios of elements in the fiber generate a group stabilizing $Z$. Its Zariski closure has dimension at most $h$ by translating a point of $Z$. The integer characters trivial on the group have rank at least $d-h$. To see this, distinct restricted characters are linearly independent as functions, by translating a shortest relation and subtracting a scalar multiple to cancel one term. Thus the coordinate ring of the closure is the group algebra of the integer character lattice modulo the trivial characters. This quotient is free since the group consists of positive real tuples, so the ring is Laurent polynomial in as many variables as the quotient rank. This proves the rank assertion.
+
+Let $V$ be the common annihilator in $\mathbb R^d$ of those trivial characters, of dimension $h'\le h$. Unique factorization at $q_i$ shows $m_i$ is fixed on the fiber whenever $v_i\notin V$. If $v_0\notin V$ the sum of all $m_i$ is fixed too. For $h'=0$ there is no variation. Otherwise project $V$ injectively onto $h'$ coordinate axes, absorbing the inverse linear map into the linear functional $B$. Heights can only decrease. If $v_0\in V$, apply induction to the rows in $V$ including row zero. If the least projected height occurs at another row, give its side to row zero, whose projected height is at most the original height of that row. This keeps the product unchanged and the budget no larger than the original. If $v_0\notin V$, omit the side at the least projected height among the rows in $V$, since its coordinate is determined by the sum. Apply induction with that row as anchor. Empty sets cost one. The budget suffices because $E^{1/d}=o(E^{1/h'})$. This proves the fiber bound uniformly.
+
+Choose small fixed $a>0$, $N=\lfloor a E^{(d-1)/d}\rfloor$. The monomials of individual degrees $<N$ on the $d$-fold product set $\mathcal A^d$ have full column rank $D=N^d$. Otherwise let a nonzero polynomial $P$ of those degrees vanish there and set
+$$
+ V_j=\bigcap_{u\in\mathcal A^j}u^{-1}\{P=0\},\qquad 0\le j\le d,\qquad \mathcal A^0=\{1\}.
+$$
+These are nonempty nested proper closed sets since the grid contains the identity. Two consecutive dimensions agree at some $h<d$. All grid translates of a top component of $V_{j+1}$ are then top components of $V_j$. There are at most $(dN)^{d-h}$ such components. For the input here use Hartshorne, *Algebraic Geometry* (1977), Chapter I, Theorem 7.7, the projective one-hypersurface degree formula. For an irreducible positive-dimensional projective variety over $\mathbb C$ of degree $b$ cut by a degree $u$ hypersurface not containing it, the components have codimension one and their degrees with positive intersection multiplicities sum to $bu$. Homogenize the equations and start from $\mathbb P^d$. At each cut retain contained components, discard excluded points and split the others. The sum of $\deg Z\,(dN)^{\dim Z}$ cannot increase. Restricting to the torus gives the stated cap. For $h=0$ the grid size exceeds $(dN)^d$ by the assumed violation of (384). For $h\ge1$ the fiber bound gives more than any fixed multiple of $E^{d-h}$ translates eventually, again impossible.
+
+Extract a nonsingular $D$-square evaluation matrix. Its rows are $\exp(j\cdot z)$, $0\le j_l<N$, $z=\sum m_i x_i$ with $0\le m_i\le dM_i$. Absolute log sizes and the log of a common denominator for each row are at most
+$$
+ C'_d N\sum M_i H_i\le C'_d a c_d E .
+$$
+Indeed bound each prime exponent uniformly over columns by $d^2NM_i\|v_i\|_\infty$, and use $H_0\le H_i$ for the common prime with coefficient $\sum m_i$. Hence the determinant has modulus at least $\exp(-C'_d a c_d ED)$.
+
+Put $s=\lfloor b_d N^{d/(d-1)}\rfloor$, with $b_d$ small so $\binom{s+d-1}{d-1}\le D/2$. Choose $a$ small enough for $20s<E$, then $c_d$ small enough that the log bounds above are at most $10^{-8}s$. Project $z$ to $B^\perp$ by changing one coordinate corresponding to the largest $|B_l|$. The change is $\le4d^2 H_0 e^{-E}\sum M_i$ since $\|B\|_\infty\ge1/(2dH_0)$. Thus each change in the exponent is $e^{-E+O_d(\log E)}$. Taylor truncate the projected exponential at degree $s$. The approximating matrix has rank at most $D/2$ by polynomial dependence on $d-1$ coordinates. The projection error and Taylor remainder together are at most $e^{-10s}$ by the log bounds and $(s+1)!\ge((s+1)/e)^{s+1}$. Each approximate entry is bounded by $e^{s/10}$. By column multilinearity at least $D/2$ error columns are needed in every nonzero term. Thus the determinant is at most $2^D D!e^{-4sD}$, contradicting the lower bound. $\square$
