@@ -73,3 +73,39 @@ Inspected CP90/sources/ridout.txt §§2–4 (preprint recipe only, no theorem im
 **Conditional graph-lifting route under review.** On the residual strip $L_i,M_i\gg X^{1/4-\epsilon}$, so after omitting the geometric corrections one has $u_i L_i+\log L_i=v_i M_i+\log M_i=X$ to within $\exp(-X^{0.1})$ and $M_i/(\rho_i L_i)=R$ even more closely. The exponential variables can be $\log L_i,\log M_i$ with exponentials only of size $O(X)$ and polynomial relations of constant degree and height $O(\log X)$. This would fit the asserted lifting theorem in CP90/sources/lift.txt with generous precision margins. Need exclude the exact lifted configuration, not yet proved. No external theorem accepted here.
 
 **Codimension-one argument emerging.** For the exact lifted $P_j$ (all $L_i,M_i$), let $a_j$ their exponents, $z_j=\log P_j$, $w_j=z_j-z_1=a_1P_1-a_j P_j$. If the rational rank of $w$ is $r$, Schanuel gives $\operatorname{trdeg}\mathbb Q(P_j)\ge r$. But all $a_j P_j$ are distinct linear forms $U_j=c-w_j$ in $r+1$ formal independent quantities $c=a_1P_1$ and a basis of $w$. Thus all relations among $U_j$ on this actual point share a common irreducible polynomial factor. Paired ratio equations become homogeneous quadratics $U_{M_i} U_{L_1}-d_i U_{M_1} U_{L_i}=0$ where $d_i$ are distinct positive rational numbers, $d_1=1$, since $D_{ij}\ne0$. Shape constraints on these quadratics should be decisive.
+
+## Conditional exclusion of the whole strip (406)
+**Written, member-reported.** Assume the real low-complexity lifting assertion in He–Jian, *A Quantitative Strengthening of Schanuel's Conjecture*, Hexagon 2612.05839v1, Theorem 1.2(i),(ii), Definition 1.1 with $(d,s,r)=(0,6,0)$ and qualitative Schanuel for real tuples of length at most five. These deep inputs are not verified here. Under these assumptions Theorem 167 extends to the entire window for $0<\epsilon<1/60$: at most two pairs can lie in the remaining strip. No supply of repeated ratios follows.
+
+**Argument.** Use three proposed pairs in the residual strip, and notation of §11.2. The six logarithms $L_i,M_i$ exceed $X^{1/4-\epsilon}$ up to an absolute factor, and are $\ll X$. They are distinct except possibly across the two sides. Write $a_j$ for their associated exponents, $P_j$ for these six positive entries, and $z_j=\log P_j$. Use subscripts $l_i,m_i$ to index $L_i,M_i$ in this list, with $1=l_1$. Equation (306) gives
+$$
+ a_j P_j+z_j=a_1 P_1+z_1+O(e^{-X^{0.11}}).
+$$
+Moreover $P_{m_i}P_{l_1}-(\rho_i/\rho_1)P_{m_1}P_{l_i}=O(e^{-X^{0.11}})$ by (403), and all coordinates are real. Use the lifting budget $H=20\log X$, precision parameter $T_0=X^{0.1}$. All these polynomials and reality tests $z_j-\overline z_j=0$ have degree $\le2$ and coefficient heights $\le H$, and the public variables, including reciprocal exponentials, have modulus at most $e^H$. For any fixed exponent $b$ furnished for the fixed format, $T_0\ge H^b$ eventually. Thus (i),(ii) together imply a **single real** perturbed log tuple, with all these equations exact. Keep $z_j,P_j=\exp z_j$ for this perturbed tuple. Distinct indices on the same side have distinct exponents by the genuine-hit spacing; an ordering on the whole tuple is unnecessary. Within each pair the exponents are different and $P_{m_i}\ne P_{l_i}$ by the first exact equation.
+
+Set $c=a_1P_1$, $w_j=z_j-z_1=c-a_j P_j$, and let $r$ be the rational rank of the $w_j$. By Schanuel on a basis,
+$$
+ r\le\operatorname{trdeg}_{\mathbb Q}\mathbb Q(P_j),
+$$
+since $e^{w_j}=P_j/P_1$ and $w_j$ all belong to this field. Work formally in the polynomial ring over $\overline{\mathbb Q}$ in $r+1$ indeterminates, one $C$ for $c$ and the others for a rational basis of the $w_j$. Write $W_j$ for the corresponding rational linear forms and $U_j=C-W_j$. Distinct values of $w$ give distinct nonproportional forms. At the actual point the two quadratics
+$$
+ F_i=U_{m_i} U_{l_1}-d_i U_{m_1}U_{l_i},\qquad
+ d_i=\frac{v_i\rho_i/u_i}{v_1\rho_1/u_1},\qquad i=2,3
+$$
+vanish. By (406), $d_2,d_3,1$ are distinct. Each quadratic is nonzero by its $C^2$ coefficient. Hence the transcendence degree is exactly $r$. In particular, as the leading coefficient in $C$ is a nonzero constant, the other $r$ indeterminates have algebraically independent values and $F_2,F_3$ share an irreducible factor vanishing at the point, by the minimal polynomial in $C$ and Gauss's lemma. Every further polynomial vanishing at the point shares this factor.
+
+If this factor is quadratic, $F_2=\lambda F_3$ with rational $\lambda=(1-d_2)/(1-d_3)\notin\{0,1\}$. Coprimality of $U_{l_1},U_{m_1}$ gives
+$$
+ U_{m_2}-\lambda U_{m_3}=(1-\lambda)U_{m_1}.
+$$
+Thus the logarithms $z_{m_i}-z_{m_1}$ ($i=2,3$) are rationally proportional. Write $P_{m_i}/P_{m_1}=t^{n_i}$ with $t>0$ and distinct nonzero integral $n_2,n_3$. The displayed identity yields $v_2t^{n_2}-\lambda v_3t^{n_3}=(1-\lambda)v_1$, making $t$ algebraic. This gives a nonzero linear relation $U_{m_2}-(v_2/v_1)t^{n_2}U_{m_1}=0$ at the point, impossible for the degree-two common factor.
+
+If the factor is linear, pass to its hyperplane over $\overline{\mathbb Q}$; the $U_j$ remain nonzero as they have nonzero values at the point. If $U_{l_1},U_{m_1}$ become proportional there, $F_i=0$ forces $U_{l_i},U_{m_i}$ proportional for each pair. Otherwise by coprimality in the polynomial ring on this hyperplane, $U_{l_i}$ is proportional to $U_{l_1}$ and $U_{m_i}$ proportional to $U_{m_1}$. In either case we have a partition of the six indices into groups of size at least two (the three pairs or the two sides), such that all within-group $P_j/P_k$ are algebraic and unequal to one. For each such group the actual values $P_j$ are algebraic multiples of differences $w_j-w_k=a_k P_k-a_j P_j$ within the group: the multiplier exists since each such difference is nonzero. Let $s$ be the rational rank of all within-group differences. Then $\operatorname{trdeg}\mathbb Q(P_j)\le s$, so $r=s$. Therefore all $w_j$ are rational combinations of differences with algebraic exponentials, making every $P_j/P_1$ algebraic. This gives $r\le1$ by transcendence degree once more.
+
+The lifted ratios obey $z_{m_i}-z_{l_i}-z_{m_1}+z_{l_1}=\log(\rho_i/\rho_1)$, so the labels have commensurate ratios. This contradicts the independent arithmetic argument in member-reports/history.md (“Short affine relations in CP89 ratio strip”), reproduced in its necessary form here. By integer prime valuations there are integers $c_i$, not all zero, with $|c_i|\ll 1+\log K$, $\sum c_i=\sum c_i\log\rho_i=0$. In the original unperturbed (406) expansion this implies $\sum c_i A_i/B_i=O(R(\log X)^3/X^2)$. There $B_i\ge X^{1/4-2\epsilon}$, $R B_i^2\le X^{1+2\epsilon}$, $R\ge1/(2K)$, and $|D_{ij}|\le X^{2\epsilon}$. Thus $R\prod B_i\le X^{3/2+5\epsilon}$ eventually, so clearing denominators yields an exact zero. Reducing at $B_i$ for nonzero $c_i$ gives
+$$
+ B_i\le |c_i|\gcd(A_i,B_i)\prod_{j\ne i}\gcd(B_i,B_j)\ll (1+\log X)X^{6\epsilon},
+$$
+using the nonzero determinants for all gcds. This is impossible for the stated $\epsilon$.
+
+**Scope and review.** This implication uses no numerical value of the lifting exponent, only fixed dimension and the two cited conclusions with the checked budget. Both the lifting claim and Schanuel are treated strictly as unverified hypotheses. The proof uses real coordinates essentially. It gives no unconditional simultaneous occupancy theorem. No scripts used.
