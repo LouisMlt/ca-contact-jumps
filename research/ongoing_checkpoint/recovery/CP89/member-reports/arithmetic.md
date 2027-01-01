@@ -1,3 +1,5 @@
 ## Arithmetic contribution, CP89
 
 Target bounded simultaneous prime hits independent of patterns or growth rates, e.g. obstruction (305). Assessing alternate archimedean and integral formulations. All claims interim until checked. No budget or credit counter is visible.
+
+Preliminary replacement for additive energy in Theorem 149. Write L_i=log q_i, X common log height, H + log H = X + log b_i. At q_i≫X^C, log S_i = H + O(1/(X q_i)), log N_i = H + O(1/q_i), N_i=q_i^{b_i}. For uncorrected H as a function of log b, slope 1−O(1/X), second derivative ∼1/X². Thus distinct product pairs of S or N are separated unless b_i b_j=b_k b_l: compare curvature O(log²(B²/P)/X²) on labels ≤ B to integral-log-product spacing ≫1/P when both nearly common products ∼ P. Since sup_{u∈(0,1]} u log²(1/u)<∞ and B=o(X), the curvature is insufficient to change sign. When products equal, order by spread gives separation ≫1/(B² X²) by strict curvature. This yields multiplicative Sidon in moderate and large log regimes, subject to removing small-prime geometric corrections. Investigating range and arithmetic consequences.
