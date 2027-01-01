@@ -27,3 +27,11 @@ $$
  d\,\log(2K)\gg\log r.
 $$
 This suffices for (56) if such a modular approximation with product $o(\log A)$ can be built on a full-width matrix in each band, even if $K$ grows, and captures real coefficient descriptions not covered by the integral factor matrix of (365). No proof that such an approximation exists.
+
+## Precision improvement via (365)
+
+Every preceding ternary proof applies with the broad support replaced by $\|y_b\|\le e^{-LA}$ for one sufficiently large constant $L=L(c,C)$ from Theorem 142 at $k=0$ on $[cA/2,2CA]$. Indeed its fixed-order common translate estimate has exactly the required form with fixed $\epsilon,R$, and true hits lie in it by §7.2. This broad support contains every fixed $\eta$ broad support used above for sufficiently large $A$. The zeros now have $\|y_b\|>e^{-LA}$. Consequently the flexible rank lower bound $d\log(2K)\gg\log r$ holds already at tolerance $e^{-2LA}$ using threshold $e^{-3LA/2}$ in the arrangement, and the minimum singular value conclusion at $e^{-3LA}$. This is exponentially weaker precision in $A=\sqrt X$ than the initial $e^{-\sigma X}$ requirement, while allowing growing rank and genuinely real factors.
+
+## Hybrid with arbitrary row-dependent integral generators
+
+For fixed $k,H$ take $L=L(k,H,c,C)$ from (365). Per coordinate $u$ choose arbitrary reals $\theta_u\in\mathbb R^k$ and per cell choose arbitrary $m_{u,h}\in\mathbb Z^k$ of norm $\le e^{HA}$. Require $m_{u,h}=0$ at the selected narrow hits (or $\|m_{u,h}\cdot\theta_u\|\le e^{-2LA}$ there). Replace $y_{u+h}$ throughout by $z_{u,h}=y_{u+h}-m_{u,h}\cdot\theta_u$. The common support estimate for $\|z_{u,h}\|\le e^{-LA}$ follows from (365) because all columns in such a common support use the same generator vector at the row. Hence even after this adaptive subtraction, every real rank-$d$ bounded residual approximation $B$, $\|z_{u,h}-B_{u,h}\|\le e^{-2LA}$, $|B_{u,h}|\le K$ except for $\kappa Ar$ cells, satisfies $d\log(2K)\gg\log r$. The one-bit condition is essential for applying the same ternary argument. This permits combining a bounded number of arbitrary integral generators per row on holes with real approximate ranks growing arbitrarily slowly.

@@ -29,3 +29,13 @@ and likewise for u_i,L_i. Hence comparing again gives log(u_i v_j/(u_j v_i))=O(l
 For the determinant step row common denominators cost ≤2nM(H₁N₁+H₂N₂) in log, and each individual modulus obeys that bound too after taking log. Since H_i N_i≤√(EH₁H₂), the cost is o(E). Projection errors e^{-cE} on each log generator grow by at most polynomial factors, so the absolute entry errors after exponentiating are ≤e^{-cE/2}. Taylor truncation at k=⌊min(1/4,c/8)E⌋ on the projected rank-one log matrix has the same exponential accuracy by k!≥(k/e)^k and projected entries o(E). Expanding the determinant, ≥N₁N₂−k columns must be errors. The factor 2^{N₁N₂}(N₁N₂)! contributes o(EN₁N₂) to log cost. This contradicts the row common denominators.
 
 For the final power bands the cost exponents are M²H₁H₂≪X^{1−3ε/4+2ε/100} for direct rows. For huge rows V=P X^{ε/8}+log X≪P X^{ε/8}, U=X/R+V≪X^{1/2−7ε/8}, so M²K⁴UV≪P X^{1/2−5ε/8+4ε/100}=o(P X^{1/2+ε}). Unimodular basis coefficients stay polynomial since lattice coordinates bound |k|≤H/V, |j|≤H/U+|k|. For the unscaled moderate/huge split of arithmetic.md, ε there replaced by η, and direct generators use E_mod=X^{1/2+η}, huge generators E_huge=X^{1/2+η/3} with V=X^{η/8}, U=X/R+V. Then M²K²(R+1)V²≪X^{1/2+(.125+.02+.5+.25)η}=o(E_mod), M²K⁴ UV=o(E_huge).
+
+**Residual projective test.** On the remaining strip X^{1−ε}≤L_i M_i≤X^{1+ε}, M_i/L_i≤X^{1/2+ε}, have L_i≥X^{1/4−ε}. Consequently ρ_i are distinct by Proposition 133 and the expansions above apply. Set A_i=u_i e_i, B_i=v_i d_i, s_i=A_i/B_i. Then
+$$
+ s_i=R(1+\log(Rρ_i)/X+O(\log² X/X²)).
+$$
+Indeed log(v_i M_i)−log(u_i L_i)=−log(u_i/v_i)/X+O(log² X/X²), while u_i/v_i=Rρ_i(1+O(log X/X)). Thus
+$$
+ D_{ij}=A_iB_j-A_jB_i=(R B_i B_j/X)\log(ρ_i/ρ_j)(1+O(K²\log² X/X)).
+$$
+These are nonzero integers with |D_{ij}|≪K²X^ε log X, since RB_i²≍A_iB_i≪K²X^{1+ε} and distinct positive ρ give |log(ρ_i/ρ_j)|≥1/K². Every cross ratio of four log ρ_i is therefore within O(K² log² X/X) relative error of D_{ij}D_{kl}/(D_{ik}D_{jl}), despite the small size of those integers. This requires simultaneous projective rational concentration of all surviving labels. It does not give a contradiction for varying K or near-geometric strings. For direct pairs the power bands can be skipped entirely by bounding max L_i≤(2K X^{1−ε}/R)^{1/2} and max M_i≤(2KR X^{1−ε})^{1/2} yielding H₁H₂≪K³X^{1−ε}.
