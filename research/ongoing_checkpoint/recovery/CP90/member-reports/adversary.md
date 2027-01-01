@@ -1,0 +1,7 @@
+# CP90 adversary — working report, unreviewed
+
+**Task.** Seek an actual prime counterexample to the fixed-integer-level bounded-jump conjecture. By Theorems 23 and 144 a sufficient and necessary global target is one sequence of genuine prime events with $D=\sum\log q_i$, $|E|,\min W_i\to\infty$ and $\operatorname{diam} W\le C D$ for one finite $C$. The extraction $J\to\infty$ does not prescribe $k$. A bounded fresh count with one fresh anchor still permits satellites even when $D_{\rm high}=o(D_{\rm fresh})$. A construction cannot just choose a growing $k$, find fresh pairs, or vary a perturbation.
+
+**Initial check.** Consulted four active files (selected portions of the primary text). The elementary proof of (5.1) printed in Paper I.5 has an algebraic gap independent of Theorem 144. With $d=d_e,\ D=D_E,\ R=R_E$ strictness gives $d/D < R(1-R_e^{-1})/(R-1)$ by direct multiplication, not $D/(D-d)<R(1-R_e^{-1})/(R-1)$. The latter fails e.g. for an element minimizing $R_e$: the right side is at most 1 if $R_e\le R$. In any case the printed upper bound $W_e<W_{\max}+d_{\max}+D$ is tautological. This is a proof defect only. The independently supplied global transfer and pressure proofs avoid this lemma. No top-level edits.
+
+**First missing step.** Seek actual simultaneous higher hits or sharpen restrictions on possible sequences. No computational evidence or candidate counterexample yet. Only this report is maintained.
