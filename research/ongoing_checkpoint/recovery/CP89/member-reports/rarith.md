@@ -1,0 +1,3 @@
+# CP89 audit of arithmetic.md
+
+Preliminary verdict. The two-scale torus mechanism checks out, including the final power-band version with p>K²+1. Repeated first or second coordinates are controlled by (341). Since X tends to infinity first, the n=⌈40/ε⌉ factor is constant in the little-oh estimates. The transformed logarithm heights require U=X/R+V, V=P X^{ε/8}+log X. The p_i−1 denominator cannot be dropped. A character collision after a reduced basis change yields |k|K²V≪Σ N_jH_j, while the pure x-direction combination has height O(nMK²U). Both are o(E). Thus exact isolation is valid before taking fractional parts. Exploring removal of the small-p threshold.
