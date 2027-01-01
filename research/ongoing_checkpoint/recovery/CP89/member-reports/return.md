@@ -1,3 +1,4 @@
 # CP89 recurrence research
 
 Direction. Determine whether recurrence and self-organization at fixed radii upgrade failure to strong arithmetic structure. Initial targets selected from §2 and §§7–10. No proof yet, no call balance visible.
+Exploratory direction. Under diffuse exceptional failure, extreme local limits in §§8.3–9.4 carry partial maps T_u from exponent b to u b, fixed u rational, with position shift s_u=(x_{ub}−x_b)/w_b and cocycle s_{uv}=s_u+s_v∘T_u/u on composable triples. Image root mass scales by 1/u by injectivity, and finite M enforces properness of positive u orbits in normalized offsets. Proposition 129 implies many local divisible successors, but does not force any specific u to occur with frequency one. Investigating nonsingular recurrence obstruction and harmonic antichain upgrade. No contradiction yet.
