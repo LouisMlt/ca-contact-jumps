@@ -328,3 +328,24 @@ $$
  g(w)=\int_0^1 e^{-uw}\,du,\quad 1,\quad w,\quad\ldots,\quad w^{q-2}
 $$
 with just $g$ if $q=1$. The determinant in modulus is the Vandermonde product times the absolute leading coefficient of the degree $\le q-1$ interpolant to $g$ on the frequencies. This coefficient is at least $e^{-\max w}/q!$ in modulus by applying Rolle $q-1$ times to the interpolation error and integrating $u^{q-1}e^{-uw}$. Thus the original matrix has inverse entries $\le2^{o(N)}$ by cofactors. All active $E_{ij}$ would have modulus less than one, a contradiction. $\square$
+
+**A smaller search target.** The following version dispenses with identifying individual prime sums in a collision. Keep only strings passing the integer filter
+$$
+ \lfloor\log_2 p_i\rfloor-1\le \tau h_i\le\lfloor\log_2 p_i\rfloor+2
+ \quad\text{for all }i,\tau. \tag{412}
+$$
+This uses only bit lengths and rational operations. Take columns indexed by $(i,j,k,\sigma,\tau)$ with $\sigma,\tau$ independently in the string and entries $D P_s(m+k+\sigma h_i+\tau h_j)$. Use the same cap $B$ and congruence modulo $D$. Project every such short relation to $E$ by summing $2^k c$ on each pair over the other indices. Let $V$ be the rational linear span of the projections. There is **no size cap on the rational linear combinations taken after projection**.
+
+**Corollary 172 (sufficient arithmetic input, open).** It suffices that for some fixed $n\ge4$, for all sufficiently large $N$, each list and string in Corollary 166 passing (412) has in $V$ at least one vector
+$$
+ e_{ij}-e_{il}-e_{hj}+e_{hl} \tag{413}
+$$
+on distinct indices, where $e_{ij}$ denotes an unordered pair coordinate. One can restrict to sequences with $\min p_i\to\infty$ and $\max\log p_i=o(N)$.
+
+**Proof.** The string supplied by the jump passes (412). Both estimates in Theorem 165 work term by term with the two scales independent. The resulting projections, and therefore their entire span, are killed by the linear functional with coefficients $p_i p_j-1$. Its value on (413) is $(p_i-p_h)(p_j-p_l)\ne0$. $\square$
+
+**Why the span matters (barrier, written).** One cannot simply demand (413) as a single short projection. For instance, suppose that (412) holds, choose one string member $\tau_0$ and write $y_i=2^{\tau_0 h_i}$. Then $|(\sigma-\tau_0)h_i|\ll N2^{-2N/3}$ throughout the string by its length, step and (412), since $1/7+(\log_2 3)/10<1/3$. The outside equality after (402) applies without hits and the central approximation gives for every short projection
+$$
+ \left|\sum_{i<j} E_{ij}(y_i y_j-1)\right|\le 2^{-s/2}
+$$
+eventually, by dividing by $2^m$ and using $y_i\le4p_i$. If the $y_i$ are separated by at least $1/2$, the left side for (413) is at least $1/4$. The same obstruction applies to any nonzero integer multiple. Linear combinations of unbounded height avoid this direct size argument. In fact to synthesize (413) in this way requires sum of absolute coefficients at least $2^{s/2}/4$. The projected span is the outstanding issue. Many short congruences, even those guaranteed in (402), might contribute only zero or mutually dependent projections.
