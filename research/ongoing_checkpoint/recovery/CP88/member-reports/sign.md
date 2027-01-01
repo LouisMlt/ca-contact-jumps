@@ -1,0 +1,7 @@
+# Independent audit of Proposition 164
+
+Verdict. Both estimates and the sign in (399) check out. For fixed degrees, the ordered rate and power pairs are distinct. Factoring the model Wronskians leaves a nonzero polynomial in reciprocal log base plus exponentially small terms. The same row integration applies on the selected sublist since its log spacings are at least 1/Q.
+
+For four columns, two consecutive differences and integrations reduce the determinant to the ordered two-node determinant for z'' and x z'' + 2z'. At nodes u<v it is exactly z''(u) z''(v) times the integral from u to v of 3−2z'z'''/(z'')². The ratio integrand tends to −2, −1, −1/2 for residues 0,1,2 respectively. In the slowest case the magnitude of the second derivative is comparable to x^(−7/3) (log x)^(−1/3), hence uniformly at least a constant times Q^(−5/2). Integrating the endpoint difference through the two previous levels gives Δ(p)/(2!3!), also verified by applying the same operations to 1,x,x²,x³. This yields determinant at most −cQ^(−5) Δ(p). The lower power of Q in absolute value survives the sample errors since log Q=o(X) and Δ(p)≥1. The cofactor bound Q^(8/3) gives the claimed exponent 23/3 < 8, and H² rescaling preserves sign.
+
+Minor wording suggestion. In the opening sentence define D as a fixed positive integer from §10.2. The parameter d comes from §10.1. The arithmetic existence of a contrary quartet remains open.

@@ -52,3 +52,15 @@ for ell in (sp.Integer(5),sp.Integer(23),sp.Integer(130)):
         assert (j+1)*g[j+1]==(1+2*j/ell)*g[j]-(j-1)*g[j-1]/ell**2
         moments+=1
 print(dict(jets=jets,branching=branches,resultants=norms,recurrences=moments))
+
+x = sp.Symbol("x",positive=True)
+f = sp.Function("f")(x)
+assert sp.simplify(sp.wronskian([sp.Integer(1),x,f,x*f],x)
+                   -3*f.diff(x,2)**2+2*f.diff(x)*f.diff(x,3))==0
+for r in range(3):
+    f=((x-1)*x**(-r)/sp.log(x))**sp.Rational(1,3)
+    a=sp.Rational(1-r,3)
+    ratio=3-2*f.diff(x)*f.diff(x,3)/f.diff(x,2)**2
+    expected=(a+1)/(a-1)
+    assert sp.limit(ratio,x,sp.oo)==expected
+    print("r =",r,"pivot limit",expected)
