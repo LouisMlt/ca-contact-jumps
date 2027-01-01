@@ -151,3 +151,33 @@ $$
  \log(\rho_i/\rho_j)\left(1+O(K^2\log^2 X/X)\right) \tag{406}
 $$
 are nonzero for distinct indices, with $|D_{ij}|\ll K^2 X^\epsilon\log X$ by $R B_i^2\asymp A_iB_i\ll K^2X^{1+\epsilon}$ and rational spacing of the labels. Every cross ratio of four $\log\rho_i$ therefore has the same relative approximation by the corresponding quotient of determinant products. The theorem does not force any proposed WSC list to have many pairs in a common table.
+
+### 11.3 Every pattern of hits and separated misses
+
+**Theorem 168 (conditional on positive density, written, coordinator-checked).** Set $A=\sqrt X$, fix $0<c<C,\ \delta>0,\ 0<\gamma<1$. Suppose $B$ is a set of $\ge\delta A$ exponents in $[cA,CA]$ with higher integer hits in $\mathcal W_X$. One may take any such subset of the prime hits. For sufficiently small fixed $\epsilon>0$ take any $r\to\infty$ distinct integral shifts $|h|\le\epsilon A$. Let $u$ range over the integers of $[cA/2,2CA]$. Write $y_b$ for the exact inverse in §3.3 and $\|x\|$ for distance to the nearest integer.
+
+The following holds for $z_{uh}=y_{u+h}$. More generally fix $k\ge0,H>0$ and use
+$$
+ z_{uh}=y_{u+h}-m_{uh}\cdot\theta_u,\qquad
+ \theta_u\in\mathbb R^k,\quad m_{uh}\in\mathbb Z^k,\quad
+ |m_{uh}|_\infty\le e^{HA},
+$$
+where $m_{uh}=0$ at the selected hits $u+h\in B$. There are constants $L>0,\kappa>0$ such that even after deleting any $\le\kappa Ar$ cells one can choose $l\gg\log r$ distinct rows for which **every binary word of length $l$ occurs on $\gg r^{1-\gamma}$ distinct columns**. Only undeleted entries are used. A one must be a selected hit and a zero must satisfy $\|z_{uh}\|>e^{-LA}$. Constants may depend on the fixed parameters. For $k=0$ these zeros exclude even integer hits in any fixed wider window $|W-e^X|\le e^{(1-\eta)X}$, $\eta>0$, eventually.
+
+**Proof.** Choose $L$ from Theorem 142 on the enlarged band and then a fixed $R$ so large that any $R$ columns have fewer than $\delta A/4$ common entries with $\|z_{uh}\|\le e^{-LA}$, using (365). Choose $\epsilon$ sufficiently small for this assertion and for all columns to contain the translated $B$. The inverse error estimate of §7.2 makes every selected hit a member of the broad support and proves the wider-window statement.
+
+Mark hits by one, cells outside the broad support by zero, and all other entries and all deletions by stars. First discard columns losing more than $\delta A/(16R)$ cells. A positive fraction remain for small enough $\kappa$. For a retained column there are fewer than $R$ retained columns with fewer than $\delta A/(4R)$ of its ones opposed by zeros. Otherwise the surviving ones of the first column, after removing all those oppositions and the deleted cells of the $R$ others, give more than $\delta A/4$ sites common to the $R$ broad supports. Greedy selection therefore keeps $N\gg r$ columns with pairwise definite oppositions on at least a fraction $\zeta>0$ of the rows.
+
+Sample $m=\lfloor\gamma\log_3 N\rfloor$ rows independently and uniformly with replacement. Some sample has $\le N^2e^{-c_\zeta m}$ pairs with fewer than $\zeta m/2$ oppositions, by applying Markov to the exponential of minus the opposition count. Discard sampled ternary words occurring fewer than $N/(2\cdot3^m)$ times, losing at most half the columns. On the remaining columns join pairs with fewer than $\zeta m/2$ oppositions. While at least $N/4$ remain, remove a minimum-degree vertex and its neighbors and keep that vertex. Each removal costs $O(1+N e^{-c_\zeta m})$. Thus at least $e^{c'_\zeta m}$ mutually separated words survive, each with the required multiplicity before greedy removal.
+
+For any $k'\ge2$ of these words, some coordinate has at least $\alpha k'$ of each definite bit with $\alpha=\zeta/8$. Indeed the sum over coordinates of the products of the two populations is at least $\binom{k'}2\zeta m/2$. Split at such a coordinate by the two definite values, discarding stars. Count the subsets of positions on which all definite binary patterns occur. Every subset counted by either child works in the parent and those common to both children also work with the splitting position adjoined. Thus the parent count is at least the sum of child counts. The separation persists within either child, measuring distance against the original $m$. Starting with the empty subset for one word gives a lower bound $(k')^{\log 2/\log(1/\alpha)}$ by induction. Hence exponentially many subsets are counted. The inequality $\sum_{i\le j}\binom mi\le(em/j)^j$ for $1\le j\le m$ gives one of size $\gg m$. It cannot contain a repeated sampled row. Each resulting word inherits $\gg N^{1-\gamma}$ original columns from a witnessing ternary word. $\square$
+
+**Corollary 169 (written, coordinator-checked).** Under these hypotheses, if a real matrix $P$ of rank $d$ satisfies $|P_{uh}|\le K$, $K\ge1$, and $\|z_{uh}-P_{uh}\|\le e^{-2LA}$ off at most $\kappa Ar$ cells, then
+$$
+ d\log(2K)\gg\log r. \tag{407}
+$$
+In particular an approximation with product $o(\log A)$ at $r\asymp A$ would exclude such density. For $k=0$ the centered fractional parts of the inverse roots, the entries $1-\cos(2\pi y_{u+h})$, and the entries $e^{2\pi\mathrm i y_{u+h}}-1$ each have an $l$-row square submatrix of smallest singular value at least $e^{-3LA}$ on the undeleted entries, for $l\gg\log r$.
+
+**Proof.** Delete the exceptions. On each chosen column the distances of the $l$ selected entries of $P$ to integers lie strictly below $e^{-3LA/2}$ at ones and above at zeros, since hit errors are $e^{-X+O(A+\log X)}$. Cut their column space by the hyperplanes $v_j=b\pm e^{-3LA/2}$ for integral $|b|\le K+1$. Every word requires a different open region. In dimension $1\le d\le l$ there are at most $\sum_{i\le d}\binom{O(lK)}{i}\le(C' lK/d)^d$ regions by adding one hyperplane and counting the regions it cuts on that hyperplane. This implies $l/d\ll\log(2K)$. Dimension zero is impossible, and $d>l$ is immediate. For the other assertion choose the $l$ words with exactly one zero in different positions. The diagonal magnitudes are $\gg e^{-2LA}$ while off-diagonal entries are $e^{-X+O(A+\log X)}$, giving the claim by the operator norm bound on the off-diagonal matrix. $\square$
+
+The row generators may vary arbitrarily with the row, and the real factors in (407) need no integrality. The entry-size charge is essential to the region count. This is a route to the benchmark (56), which by §2.4 alone would still allow sparse unbounded jumps.
