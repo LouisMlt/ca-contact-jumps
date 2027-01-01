@@ -238,3 +238,22 @@ Every subinterval of length $h=X^{-2C_0-4}$ has supremum of each Wronskian at le
 Delete these components for all initial Wronskians. Only boundedly many rows are lost since $\log u$ has spacing at least $1/(2X+1)$. On each remaining interval all initial Wronskians have constant sign and inverse-polynomial lower bounds. On any square of rows of size the number of monomials, the row integrations in Theorem 156, restricted to middle thirds, give determinant modulus at least $X^{-C_2}$ and cofactors at most $X^{C_2}$ for fixed $C_2$. Inversion gives the required bound on some row even after the stated perturbation for large $B$. Each good interval thus costs fewer than this many exceptional rows.
 
 For (150), the first coordinate equals $Z_{u,1}$ to exponential accuracy, the second is $1/(au)$, and each sum ratio is exactly $Z_{u,1}/Z_{u,f}$. Clear denominators by $u^D\prod_{f\ne1} Z_{u,f}^D$. The powers of $u$ and the $Z_{u,f}$ for $f\ne1$ identify the original exponents of the second coordinate and the ratios. Thus terms do not merge and some coefficient has modulus at least $a^{-D}$. Use the enlarged degree bound first, then choose $B,C$ accordingly.
+
+**Small bases for $F=\{1\}$.** In the remaining range $\log 2\le t=\log q\le B\log X$, put $\beta(t)=X+\log(1-e^{-t})-\log t$. The actual coordinates differ by $e^{-X+O(\log X)}$ from
+$$
+ u(t)=\frac{\beta(t)}{at},\qquad \log u(t),\qquad Z(t)=\frac1{\beta(t)}
+$$
+by (252). Recenter at $t_0$ with $x=t-t_0$, $w=e^{-t_0}$, $l=1/t_0$, $z=1/\beta(t_0)$. Normalize the two positive coordinates by their initial values and translate the log. This gives
+$$
+ U=(1+zH)/(1+lx),\qquad \log U,\qquad V=1/(1+zH),\qquad
+ H=\log(1-we^{-x})-\log(1-w)-\log(1+lx).
+$$
+They are algebraically independent for every complex $wlz(1-w)\ne0$. Indeed a loop about one simple zero of $1-we^{-x}$ distinct from $-1/l$ increments $H$ by $2\pi\mathrm i$. Use a path and its reverse with local detours to avoid isolated zeros of $1+zH$ on each sheet. At any ordinary base point near zero, after $n$ such turns $1+zH$ has modulus $\asymp n$. The real part of $\log U$ is $\log n+O(1)$ and its modulus $O(\log n)$, since after finitely many turns the path can be fixed, the log increment from $1+zH$ is $O(1/n)$ per turn, and the denominator has zero winding. In a polynomial identity compare first the largest power of $1+zH$, then the largest power of $\log U$. This forces each coefficient to vanish identically as a function of the base point. For fixed power $i-j$ of $1+zH$ and fixed log power, the factors $(1+lx)^{-i}$ distinguish all monomials $U^i V^j$. This proves independence.
+
+Apply the same two tools. The recentered derivatives are rational in $w,l,z$ with denominators powers of $1-w$. We have $w\ge X^{-B}$, $l\ge1/(B\log X)$ and $z\asymp1/X$. The chain $t,e^{-t},\beta(t),\log u(t)$ has the requisite rational derivatives. The triangular rescalings and their inverses cost powers of $X$. Choose the small length $h$ also below $X^{-B}/2$, the latter a lower bound for integer log spacing. The same sublevel argument and integrations now complete the proof. $\square$
+
+**Consequence for (140).** For fixed $F$ and a fixed positive mark tolerance, enumerate the forward returns as $u_i$ in increasing order. Under the exceptional hypothesis of Theorem 19 one may retain the first $N(X)\to\infty$ sufficiently slowly that every required hit occurs and exceeds the fixed power cutoff, since $\log q_j/\log X\to\infty$ for each fixed label $j$. For any family of $b_X$ polynomials of the indicated degree chosen at this height, the reciprocal mass they can remove at tolerance $X^{-C}$ is at most
+$$
+ 1+\log\max(1,M b_X). \tag{410}
+$$
+This follows by summing the largest reciprocals of $M b_X$ distinct positive integers. If $\log(1+b_X)=o(\sum_{i\le N(X)}1/u_i)$, almost all the divergent mass survives. No exceptional label is removed in advance. This does not yield a growth rate for the number of returns or an upper bound on the complementary mass.
