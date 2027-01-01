@@ -257,3 +257,31 @@ $$
  1+\log\max(1,M b_X). \tag{410}
 $$
 This follows by summing the largest reciprocals of $M b_X$ distinct positive integers. If $\log(1+b_X)=o(\sum_{i\le N(X)}1/u_i)$, almost all the divergent mass survives. No exceptional label is removed in advance. This does not yield a growth rate for the number of returns or an upper bound on the complementary mass.
+
+### 11.5 How often can one relation recur?
+
+**Proposition 171 (written, coordinator-checked).** Take a fixed $n\ge2$ in Theorem 165 along hits with $\min p_i\to\infty$ and $\max\log p_i=o(N)$. Fix any one string as in Corollary 166 inside $|\tau-T/\log 2|\le2^{N/3}$. For a short vector as in Theorem 165 write
+$$
+ C_{ij}=\sum_k c_{ijk},\qquad E_{ij}=\sum_k 2^k c_{ijk},\qquad
+ q=\#\{i<j:E_{ij}\ne0\}. \tag{411}
+$$
+Extend both arrays and $c$ symmetrically with diagonal zero. There is a subset of relative size $1-o(1)$ in the string, independent of the vector, with these properties for large $N$.
+
+1. If the congruence in (400) holds at one member of the subset, $\sum_j C_{ij}=0$ at every vertex $i$.
+2. If the **same vector** works at $n$ distinct members, $\sum_j E_{ij}=0$ at every vertex.
+3. If $q>0$ the vector works at most $q-1$ times in the **whole string**.
+
+Thus a vector with $E\ne0$ working at $n$ members of the subset needs $q\ge n+1$. The conditions apply to repetitions of the original coefficient vector. Distinct lifts with the same $E$ can give different polynomials.
+
+**Proof.** Put $Q_i=p_i^{b_i+1},\ Q=\prod_i Q_i,\ L_s=\operatorname{lcm}(1,\ldots,s)$. Keep the members coprime to $Q$ and satisfying
+$$
+ \sum_{\substack{\ell\le s,\ \ell\ {\rm prime}\\\ell\ne3}}
+ v_\ell(\tau)\log_2\ell\le\sqrt N .
+$$
+Indeed, for each prime $\ell\ne3$ the fraction divisible by $\ell^j$ is at most $\ell^{-j}$ plus the reciprocal string length, since the step is a unit. The coprimality loss tends to zero as $n$ is fixed. For the other restriction the average left side is $O(\log^2 N)$ by summing to $j\le N+2$, using $\sum_{l=2}^s(\log l)/(l-1)=O(\log^2 s)$.
+
+For part 1, multiply the integral sum by $s! Q_i^s$ and reduce at $p_i$ modulo $Q_i$, in rationals with denominator prime to $p_i$. Only the leading power in $s!P_s$ at incident edges survives. This gives
+$$
+ \big(\tau(p_i-1)\big)^s\sum_j C_{ij}\equiv0\pmod{Q_i}.
+$$
+The multiplier is a unit and $B<Q_i$. This part uses no approximation to a hit.
