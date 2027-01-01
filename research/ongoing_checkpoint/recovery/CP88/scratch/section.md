@@ -40,7 +40,7 @@ $$
  b_i=\frac{X+g(t)}t+O(X^3e^{-X}),\qquad
  g(t)=-\log t+\log(1-e^{-t}).
 $$
-Hence $p^u b^sY^v$ is, to $e^{-X+o(X)}$, a combination of the following $m=(D+1)^2(2D+1)$ functions, in lexicographic order:
+Hence $p^u b^sY^v$ is, to $e^{-X+o(X)}$, a combination of the $m=(D+1)^2(2D+1)$ functions below, ordered lexicographically.
 $$
  e^{ut}t^{-k}g(t)^j,\qquad
  0\le u,j\le D,\qquad 0\le k\le 2D.
@@ -363,7 +363,7 @@ Conversely, for any integer $N>0$ the condition that some $p,q,b,c>N$, $p\ne q$,
 
 ### 10.8 A four-point test with an explicit sign
 
-**Proposition 164 (written, coordinator-checked).** Fix $d$ and $D$ in §10.1. On any $(D+1)^2$ of the rows $(p_i,Z_i)$ let $Q$ be the largest of **these** primes. Some evaluation of any norm-one polynomial of individual degrees $\le D$ has modulus at least $Q^{-C_{d,D}}$. In particular for $d=3$ take any four rows in increasing prime order. With $\Delta(p)=\prod_{i<j}(p_j-p_i)$ on these four rows, eventually
+**Proposition 164 (written, coordinator-checked).** Fix $d$ as in §10.1 and a positive integer $D$ as in §10.2. On any $(D+1)^2$ of the rows $(p_i,Z_i)$ let $Q$ be the largest of **these** primes. Some evaluation of any norm-one polynomial of individual degrees $\le D$ has modulus at least $Q^{-C_{d,D}}$. In particular for $d=3$ take any four rows in increasing prime order. With $\Delta(p)=\prod_{i<j}(p_j-p_i)$ on these four rows, eventually
 $$
  \det[\,1,\ p_i,\ Z_i,\ p_i Z_i\,]_{i=1}^4
  \ \le\ -c Q^{-5}\Delta(p),\qquad
@@ -377,6 +377,10 @@ $$
 $$
 After removing the final factor the columns are analytically independent by ordering the exponential rates then the powers of $t$. The pairs of rates and powers are distinct. Factoring these leading functions from the Wronskian columns leaves a nonzero polynomial in $1/t$ for each initial Wronskian, by analytic independence as in Theorem 156. Restoring the last factor incurs only $O_{d,D}(e^{-t})$ in the factored determinant. Thus all initial Wronskians and reciprocals are bounded by powers of $Q$ on this interval. The row integrations of Theorem 156 with spacings $\ge1/Q$ give inverse norm at most a power of $Q$. Since $\log Q=o(X)$ the sample errors are smaller than any such inverse power. This proves the first assertion.
 
-For the explicit constants take derivatives in $x$ for columns $1,x,z,xz$. Their leading Wronskians are $1,1,z''$ and $3(z'')^2-2z'z'''$. Write $a=(1-r)/3$. If $a\ne0$, for $1\le j\le3$ we have $x^j z^{(j)}/z\sim a(a-1)\cdots(a-j+1)$. For $a=0$ these ratios are asymptotic to $(-1)^j(j-1)!/(3\log x)$, by differentiation of $(1-1/x)^{1/3}(\log x)^{-1/3}$. Thus the fourth Wronskian divided by $(z'')^2$ tends to $(a+1)/(a-1)<0$ in all three cases, and $z''$ has fixed sign and modulus $\gg Q^{-5/2}$ throughout the interval. The four successive pivots of the row integration are $1,1,z''$ and that negative ratio. The third is used twice. Integrating the Vandermondes as in Proposition 162 therefore gives the stated negative bound for the model. Integer spacing gives $\Delta(p)\ge1$, so perturbation preserves it with a smaller absolute constant. The columns have sizes $O(1),O(Q),O(Q^{1/3}),O(Q^{4/3})$, hence cofactors are $O(Q^{8/3})$. Inversion gives a lower bound $\gg Q^{-23/3}>Q^{-8}$ eventually. Finally integer rescaling multiplies the determinant by $H^2$. $\square$
+For the explicit constants take derivatives in $x$ for columns $1,x,z,xz$. Their leading Wronskians are $1,1,z''$ and $3(z'')^2-2z'z'''$. Write $a=(1-r)/3$. If $a\ne0$, for $1\le j\le3$ we have $x^j z^{(j)}/z\sim a(a-1)\cdots(a-j+1)$. For $a=0$ these ratios are asymptotic to $(-1)^j(j-1)!/(3\log x)$, by differentiation of $(1-1/x)^{1/3}(\log x)^{-1/3}$. Thus the fourth Wronskian divided by $(z'')^2$ tends to $(a+1)/(a-1)<0$ in all three cases, and $z''$ has fixed sign and modulus $\gg Q^{-5/2}$ throughout the interval. After two differences and integrations, the remaining two-node determinant at $u<v$ has columns $z''$ and $xz''+2z'$. It equals
+$$
+ z''(u)z''(v)\int_u^v\left(3-\frac{2z'z'''}{(z'')^2}\right)\,dx .
+$$
+The integral is at most $-c(v-u)$. Integrating the Vandermondes as in Proposition 162 therefore gives the stated negative bound for the model. Integer spacing gives $\Delta(p)\ge1$, so perturbation preserves it with a smaller absolute constant. The columns have sizes $O(1),O(Q),O(Q^{1/3}),O(Q^{4/3})$, hence cofactors are $O(Q^{8/3})$. Inversion gives a lower bound $\gg Q^{-23/3}>Q^{-8}$ eventually. Finally integer rescaling multiplies the determinant by $H^2$. $\square$
 
 **Scope.** This makes one possible arithmetic goal quite concrete. In a hypothetical failure every quartet of the retained cubic convergents passes the same strict sign test. A proof using their integral prime powers that forces even one nonnegative determinant, or one fit at the tolerance in (399), in any sufficiently large such family would suffice. These are sufficient targets only. The sign itself is forced already by real approximation to the displayed curve. A sign argument using just the shape of the curve cannot prove existence of the contrary quartet.

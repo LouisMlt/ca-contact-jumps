@@ -57,10 +57,19 @@ x = sp.Symbol("x",positive=True)
 f = sp.Function("f")(x)
 assert sp.simplify(sp.wronskian([sp.Integer(1),x,f,x*f],x)
                    -3*f.diff(x,2)**2+2*f.diff(x)*f.diff(x,3))==0
+# u=1/x, v=1/log x.  Form x^j f^(j)/f by the Euler derivative.
+# At infinity u decays faster than any power of v.
+u,v = sp.symbols("u v")
 for r in range(3):
-    f=((x-1)*x**(-r)/sp.log(x))**sp.Rational(1,3)
     a=sp.Rational(1-r,3)
-    ratio=3-2*f.diff(x)*f.diff(x,3)/f.diff(x,2)**2
+    h=(1/(1-u)-r-v)/3
+    terms=[sp.Integer(1)]
+    for j in range(3):
+        q=terms[-1]
+        terms.append(sp.cancel(-u*q.diff(u)-v**2*q.diff(v)+(h-j)*q))
+    b,c,e=[sp.cancel(t.subs(u,0)) for t in terms[1:]]
+    assert c != 0
+    ratio=sp.cancel(3-2*b*e/c**2)
     expected=(a+1)/(a-1)
-    assert sp.limit(ratio,x,sp.oo)==expected
+    assert sp.limit(ratio,v,0)==expected
     print("r =",r,"pivot limit",expected)
