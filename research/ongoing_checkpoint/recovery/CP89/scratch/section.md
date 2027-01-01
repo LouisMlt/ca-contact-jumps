@@ -285,3 +285,46 @@ $$
  \big(\tau(p_i-1)\big)^s\sum_j C_{ij}\equiv0\pmod{Q_i}.
 $$
 The multiplier is a unit and $B<Q_i$. This part uses no approximation to a hit.
+
+For part 2 form
+$$
+ F(z)=\sum_{i<j,k} c_{ijk}\left[P_s(m+k+z(h_i+h_j))-2^{m+k}\right].
+$$
+By (401) the $n$ members are roots, as is zero. Since $s!Q^s F$ is an integer polynomial, division by the corresponding monic linear factors gives
+$$
+ \prod_{\nu=1}^n\tau_\nu\ \mid\ s! Q^s F'(0).
+$$
+We now use the smaller denominator of this particular derivative. By Vandermonde's formula
+$$
+ P'_s(l)=\sum_{\nu=1}^s\frac{(-1)^{\nu-1}}\nu P_{s-\nu}(l)
+ \quad(0\le l\le s,\ l\text{ integral}),
+$$
+so $L_sP'_s(l)$ is integral and $|P'_s(l)|\le 2^l(1+\log s)$. Also $L_s\le 2^{2s+O(\log s)}$ by iteration of $L_s\mid L_{\lceil s/2\rceil}\binom{s}{\lfloor s/2\rfloor}$, since every prime power in $(\lceil s/2\rceil,s]$ contributes its prime to the binomial coefficient.
+
+The integer $U=L_s Q F'(0)$, if nonzero, has log base two of its absolute value at least
+$$
+ nN-n\sqrt N-v_3(s!)\log_2 3\ \ge\ nN-n\sqrt N-(s/2)\log_2 3 .
+$$
+Indeed retain just 3 and primes above $s$ in the product divisibility, using coprimality to $Q$. On the other hand $Q_i=2^{N+o(N)}$ and $h_i=2^{-N+o(N)}$ by the hit bounds. Thus $|U|\le 2^{(n-1+0.4)N}$ for large $N$ by the derivative estimate and the bounds on $B,L_s,m+d$. This forces $U=0$. Reducing this identity modulo $Q_i$ and cancelling $(p_i-1)Q/Q_i$ gives
+$$
+ L_s\sum_{j\ne i,k} c_{ijk}P'_s(m+k)\equiv0\pmod{Q_i}.
+$$
+Again the absolute value is $\le2^{0.4N}$, so the sum vanishes exactly.
+
+For each fixed $j$ and $s/3\le x\le2s/3$ we have
+$$
+ |P_s^{(j)}(x)-(\log2)^j 2^x|\le 2^{-s/2}
+$$
+eventually. Indeed the first omitted binomial on $|z-x|\le1/4$ is at most the factorial bound of §11.1 times $s^{O(1)}$, by increasing each positive integer factor of the bound by $1/4$. The ratios of successive absolute terms past that order are $\le 1-s/(4(\nu+1))$ from index $\nu$ to $\nu+1$, using $|\nu-z|\le\nu-x+1/4$. Their products are summable with bounded sum by comparison to $((s+2)/(\nu+1))^{s/4}$. The binomial series thus converges uniformly there and equals $2^z$ by the radial limit. Estimating the Taylor coefficients on the circle proves the assertion by the entropy slack. Replacing $P'_s(m+k)$ in the vanishing sum now gives $(\log2)2^m\sum_j E_{ij}$ of modulus $\le B2^{-s/2}$. Integrality proves part 2.
+
+For part 3 set $w_{ij}=T(h_i+h_j)$. By §11.1 these are within $O(N^4 2^{-N})$ of the logarithms of distinct prime products. They are positive, $o(N)$ and mutually separated by at least $2^{-o(N)}$ by integer spacing. Suppose $q>0$ and there are $q$ roots from the string. The polynomial $2^{-m}F(tT/\log 2)$ has all those roots in $|t-1|\le2^{-2N/3}$. Its derivatives of orders $0,\ldots,q-1$ each vanish somewhere in that interval by Rolle. There, through order $q$, the polynomial and
+$$
+ G(t)=\sum_{i<j} E_{ij}\big(\exp(w_{ij}t)-1\big)
+$$
+differ in each derivative by $\le 2^{-m}B2^{-s/2} N^{O_n(1)}$ by the preceding estimate. Derivatives of $G$ through order $q$ are $\le B2^d 2^{o(N)}$. Hence $|G^{(j)}(1)|\le 2^{-cN}$ for $0\le j<q$ and an absolute $c>0$.
+
+Restrict to the $q$ active pairs. Divide each column of this derivative system by $w e^w$ with its own frequency $w$. The entries are
+$$
+ g(w)=\int_0^1 e^{-uw}\,du,\quad 1,\quad w,\quad\ldots,\quad w^{q-2}
+$$
+with just $g$ if $q=1$. The determinant in modulus is the Vandermonde product times the absolute leading coefficient of the degree $\le q-1$ interpolant to $g$ on the frequencies. This coefficient is at least $e^{-\max w}/q!$ in modulus by applying Rolle $q-1$ times to the interpolation error and integrating $u^{q-1}e^{-uw}$. Thus the original matrix has inverse entries $\le2^{o(N)}$ by cofactors. All active $E_{ij}$ would have modulus less than one, a contradiction. $\square$
