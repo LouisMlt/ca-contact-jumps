@@ -181,3 +181,60 @@ In particular an approximation with product $o(\log A)$ at $r\asymp A$ would exc
 **Proof.** Delete the exceptions. On each chosen column the distances of the $l$ selected entries of $P$ to integers lie strictly below $e^{-3LA/2}$ at ones and above at zeros, since hit errors are $e^{-X+O(A+\log X)}$. Cut their column space by the hyperplanes $v_j=b\pm e^{-3LA/2}$ for integral $|b|\le K+1$. Every word requires a different open region. In dimension $1\le d\le l$ there are at most $\sum_{i\le d}\binom{O(lK)}{i}\le(C' lK/d)^d$ regions by adding one hyperplane and counting the regions it cuts on that hyperplane. This implies $l/d\ll\log(2K)$. Dimension zero is impossible, and $d>l$ is immediate. For the other assertion choose the $l$ words with exactly one zero in different positions. The diagonal magnitudes are $\gg e^{-2LA}$ while off-diagonal entries are $e^{-X+O(A+\log X)}$, giving the claim by the operator norm bound on the off-diagonal matrix. $\square$
 
 The row generators may vary arbitrarily with the row, and the real factors in (407) need no integrality. The entry-size charge is essential to the region count. This is a route to the benchmark (56), which by §2.4 alone would still allow sparse unbounded jumps.
+
+### 11.4 Polynomial tests on simultaneous exponent multiples
+
+**Theorem 170 (written, coordinator-checked).** Fix a finite set $F$ of positive integers containing $1$ and a degree $D\ge1$. There are constants $B,C,M$ depending only on these data. At one sufficiently large $X$ fix any positive integer $a$. A row is a positive integer $u$ for which **all** exponents $auf$, $f\in F$, have integer bases $q_{uf}\ge X^B$ in $\mathcal W_X$. Put
+$$
+ Z_{u,f}=\frac{S(q_{uf},auf)}{auf e^X},\qquad V_{u,f}=\frac{q_{uf}^{\,f}}{q_u}\quad(f\ne1).
+$$
+For any polynomial of individual degrees $\le D$ and maximum absolute coefficient one in
+$$
+ \left(u,\log u,(Z_{u,f})_{f\in F},(V_{u,f})_{f\ne1}\right), \tag{408}
+$$
+at most $M$ rows have absolute value $\le X^{-C}$. The same holds for the tuple (150) alone, changing the constants. The coefficients can be selected after seeing all the rows and must be common to the tested rows. When $F=\{1\}$ the base cutoff can be omitted. For general $F$, dropping the cutoff costs at most $O_{F,D}(\log^2 X)$ further rows by (396) with step one.
+
+**Proof.** Write $H(t)+\log H(t)=t$ for the positive solution. With $y=\log u$, $Y=X+\log a$ and $z_f=H(Y+y+\log f)$ use the model
+$$
+ e^y,\quad y,\quad 1/z_f,\quad
+ \exp\big((z_f-z_1)/(ae^y)\big)\quad(f\ne1). \tag{409}
+$$
+On the real interval $0\le y\le\log(2X)$, $z_f\asymp X$ and $z_f-z_g\to\log(f/g)$ uniformly, since $a\le2X$ if rows exist. By (252), $auf\log q_{uf}=z_f+O(X^{-B}+X^3 e^{-X})$. The error in any monomial is $O(X^{-B+O_{F,D}(1)})$ using also $S\log q=e^X+O(X^3)$. We choose $B$ last.
+
+Here are two elementary tools for uniformity.
+
+1. In a fixed chain of real analytic functions, each derivative a rational expression of bounded degrees in the variable and the chain up to that function with nonvanishing denominators, every nonidentically zero polynomial expression of bounded degree has boundedly many distinct real zeros on the interval. Constants depend only on chain length and degree bounds. Induct on chain length, then degree in the last function. The base case is a univariate polynomial. Suppress identically zero coefficient functions. For positive last degree remove the boundedly many zeros of the leading coefficient $L$. Differentiate $P$ along the chain, clear a nonvanishing denominator $Q$, divide as a polynomial in the last variable and clear powers of $L$, obtaining
+$$
+ L^k Q P'=A_0 P+R_0
+$$
+with strictly smaller last degree for the remainder and bounded degrees elsewhere by long division. If the remainder vanishes identically, uniqueness for a homogeneous linear equation excludes zeros on each remaining interval. Otherwise remove its boundedly many zeros by induction. At every remaining zero of $P$ its slope is nonzero and of fixed sign in that interval, permitting at most one. Count partition points separately. This proves the assertion and applies to rational expressions after clearing denominators.
+
+2. Suppose a family of Wronskians recentered at an arbitrary point has all its derivatives there rational in finitely many complex parameters, with denominators nonzero when a polynomial $Q_0$ is nonzero. Suppose for **every** such parameter the corresponding analytic germ is nonidentically zero. Then some derivative through fixed order has modulus $\ge X^{-C_0}$ whenever all parameters, the denominators of these finitely many derivatives and $1/Q_0$ are polynomially bounded in $X$. Indeed the numerators of the derivatives together with $1-tQ_0$ in one extra variable have no common complex zero. They generate the unit ideal. For completeness, a proper ideal would give a maximal quotient field finitely generated as a complex algebra. Select a transcendence basis from the generators. After inverting one nonzero polynomial in it the remaining generators become integral by clearing leading coefficients. If an integral extension is a field, so is the underlying ring by a monic equation for the inverse of each nonzero element. A polynomial ring in positive dimension with one polynomial inverted is not a field, as some linear factor in the first variable is not inverted. The basis must therefore be empty and the quotient field is $\mathbb C$, giving the forbidden zero. Now the identity for one uses only finitely many numerators. Substitute $t=1/Q_0$ and bound its coefficients to get the derivative assertion.
+
+**Independence for the recentered model.** At $y_0$ put $x=y-y_0$, $s=e^x$, $K=1/(ae^{y_0})$, $w_f=z_f(y_0)$. Normalize the exponential ratios to one at zero. The recentered coordinates are
+$$
+ e^x,\quad x,\quad 1/z_f,\quad
+ \frac{\exp(K(z_f-z_1)/s)}{\exp(K(w_f-w_1))}\quad(f\ne1),
+ \qquad z_f e^{z_f}=c_f s,\quad c_f=w_f e^{w_f}.
+$$
+We prove algebraic independence for arbitrary distinct complex $w_f\notin\{0,-1\}$ and $K\ne0$, even when some $c_f$ coincide. The derivative rule $dz_f/ds=z_f/(s(1+z_f))$ permits continuation on finite piecewise smooth paths avoiding zero and the finitely many critical values $-1/(e c_f)$. A sheet cannot escape to infinity in finite length since the derivative is bounded there along such a path, and ordinary inversion works elsewhere.
+
+At a sufficiently small ordinary $s_*$, the solutions for each distinct $c$ consist of one principal solution near zero and an infinite cycle. Every other solution has $\Re z<-2$ by $|z|e^{\Re z}=|cs_*|$ and inversion at zero. On the closed half-plane $\Re z\le-2$ fix a logarithm. For each integer $k$ the map
+$$
+ z\longmapsto\log(cs_*)+2\pi\mathrm i k-\log z
+$$
+takes the half-plane into itself and contracts by at most $1/2$. This gives exactly one such solution for each $k$. A positive rotation at zero increments $k$ and fixes the principal solution. A loop transported to $-1/(ec)$ interchanges the principal solution with one other solution by the simple critical point at $-1$. Approach with $cs$ on the negative real ray from near zero, with tiny detours about the other critical values, removable for the chosen sheet. All other sheets are regular around this critical value and retracing restores them, including those for other $c$. The loop has zero winding about zero. Conjugate it by arbitrary rotations about zero to obtain every principal-to-$k$ transposition for this $c$ alone, preserving $\log s$. These generate every finite permutation of its sheets. Equal $c$ with distinct initial values occupy distinct sheets. Thus one chosen coordinate can be moved through infinitely many unoccupied sheets while all other $z_g$ and $x$ stay fixed.
+
+Take $s_*$ on the ray with $K/s_*$ positive real irrational. For $f\ne1$, varying $z_f$ alone separates all terms in its Laurent powers and powers of the corresponding normalized exponential. Indeed the modulus of $z_f^j\exp(k K z_f/s_*)$ is a fixed positive multiple of $|z_f|^{j-kK/s_*}$, with distinct growth powers. The largest nonzero term cannot cancel as $|z_f|\to\infty$. Hence all coefficient functions in the other arguments vanish at the base point. The same holds on a dense subset of a small segment of the ray, with branches continued consistently, so the coefficients vanish identically. Inductively remove these pairs, then $z_1$ alone. The remaining $x,e^x$ are independent by growth along the positive real line. This proves the claim.
+
+**Uniform evaluation.** Use the monomials of individual degrees $\le D$, ordering the powers of $y$ increasingly within each group of other exponents. Each initial Wronskian is nonidentically zero by analytic independence as in Theorem 156. Recentring acts triangularly, scaling the Wronskian by a nonzero constant at the chosen center of size and reciprocal $X^{O_{F,D}(1)}$. At $x=0$ the recentered Wronskian derivatives are rational functions of $w_f,K$ by $z_f'=z_f/(1+z_f)$ in $x$ and the product rule, since normalized exponential coordinates start at one. Use tool 2 with
+$$
+ Q_0=K\prod_f w_f(1+w_f)\prod_{f<g}(w_f-w_g).
+$$
+The parameters and $1/Q_0$ have polynomial bounds since $1/(4X^2)\le K\le1$. Denominators involve only powers of $w_f,1+w_f$ and constants. Thus at every point some derivative of each initial Wronskian through fixed order $J$ is $\ge X^{-C_0}$ in modulus. All derivatives through $J+1$ are $\le X^{C_0}$ after increasing $C_0$.
+
+Every subinterval of length $h=X^{-2C_0-4}$ has supremum of each Wronskian at least $X^{-C_1}$ for fixed large $C_1$. Expand to order $J$ from the left in the scaled coordinate on $[0,1]$. Some coefficient is at least $h^J X^{-C_0}/J!$, with remainder $O(h^{J+1}X^{C_0})$. Fixed-degree interpolation proves the assertion. Thus the region where a Wronskian has absolute value $\le X^{-C_1-1}$ has components shorter than $h$. There are boundedly many by tool 1 applied at both boundary values to the chain $y,e^y,z_f,\exp((z_f-z_1)/(ae^y))$, placing all $z_f$ first. No boundary identity is possible by the supremum bound.
+
+Delete these components for all initial Wronskians. Only boundedly many rows are lost since $\log u$ has spacing at least $1/(2X+1)$. On each remaining interval all initial Wronskians have constant sign and inverse-polynomial lower bounds. On any square of rows of size the number of monomials, the row integrations in Theorem 156, restricted to middle thirds, give determinant modulus at least $X^{-C_2}$ and cofactors at most $X^{C_2}$ for fixed $C_2$. Inversion gives the required bound on some row even after the stated perturbation for large $B$. Each good interval thus costs fewer than this many exceptional rows.
+
+For (150), the first coordinate equals $Z_{u,1}$ to exponential accuracy, the second is $1/(au)$, and each sum ratio is exactly $Z_{u,1}/Z_{u,f}$. Clear denominators by $u^D\prod_{f\ne1} Z_{u,f}^D$. The powers of $u$ and the $Z_{u,f}$ for $f\ne1$ identify the original exponents of the second coordinate and the ratios. Thus terms do not merge and some coefficient has modulus at least $a^{-D}$. Use the enlarged degree bound first, then choose $B,C$ accordingly.
