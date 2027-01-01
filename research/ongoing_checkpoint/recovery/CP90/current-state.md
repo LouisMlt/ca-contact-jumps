@@ -1,0 +1,2 @@
+# CP90 strategic reset
+Incoming verified GitHub branch alpha1-research 1711e9f8603297e58ae4c6476c43ddc3d5f614a2. Goal NOT YET. Resolve bounded limsup of J_j(k,1) for every fixed positive integer k or give a genuine prime counterexample. Launch independent re-derivation, historical synthesis, adversarial and outside-proof investigations after testing synchronization. Only the four active research documents are normal context. Distinguish evidence and direct proof burden from models. Record mathematical findings under this directory. No credit balance visible.
