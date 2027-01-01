@@ -43,3 +43,9 @@ In particular no three of the surviving scaled labels lie in a geometric progres
 ## Precision lifting pivot (coordinator request, member-reported proof state)
 
 For large primes one can center V_i=exp(z_i)2^(-k_i) in [1,2), k_i=⌊log₂p_i⌋, with log X budget for z_i=log p_i. The simultaneous pure system z_i exp(b_i z_i−b_j z_j)=z_j then holds to exp(−min L_i+O(log X)) by (306). The shifted lifting theorem, if available, converts all these to exact equations. The lifted pure system is a real one-parameter family; without some pinning of V_i it costs no occupancy. A low polynomial annihilating the rational tuple V_i via degree D in n coordinates by pigeonhole requires D^(n−1) H ≳ max L_i for coefficient log height H, whereas precision u=H^B requires H≤(min L_i)^(1/B), with B depending on n and no available B≤n. Multiple power encodings by shifted exponentials likewise increase the dimension. Investigating a second route via exact pure equations and across-pair consistency. Other agent has complementary CP89 ratio work so that route is paused.
+
+## Geometric factors can be encoded exactly at low budget
+
+Use additional coordinates z_i^- = log(p_i−1), V_i^- = exp(z_i^-) 2^(-k_i) with k_i=⌊log₂ p_i⌋ and the original z_i,V_i. Then (1−p_i^(-1))=V_i^-/V_i costs no coefficient height. For t_ij=b_i z_i−b_j z_j, enforce
+z_i V_i V_j^- exp(t_ij)−z_j V_j V_i^-=O(X^C e^{-X}).
+Shifted exponentials give this test at budget O(log X) and at full error. The missing step is pinning the rational V_i. For a common-label family one may use k_i=k_*/i for k_* a common multiple of finitely many i within O_F(1) of log₂p; then (V_i−V_i^-)^i=V_1−V_1^- exactly. This preserves a common latent displacement, but there is still a real family of solutions. 
