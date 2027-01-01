@@ -13,3 +13,13 @@ $$
  (u-v c)L=\log c+\log(1-1/q)-\log(1-1/r)+o(X^{-10}),
 $$
 with u,v the exponents. The right side is O(log K+1), forcing u−vc=0, then log c=o(X^{-10}) and c=1, impossible by exponent uniqueness. This argument also covers the e^{-δX} tolerance. The direct generators have injective characters with nonzero q-exponent by considering the largest q_i on the support of a character relation, since q_i>p_i. With zero q-exponent use distinct first primes. Huge generators need only the p_i to be distinct. No loss in reducing to a matching.
+
+**Extension in the complementary large product regime.** For 1≤K≤X^{ε/100}, at most one pair has (log p)(log q)≥X^{1+ε}, with tolerance e^{-X^{1/2+η}} or e^{-δX}. Indeed write L_i=log p_i, M_i=log q_i. Both are ≫X^ε there, and u_i v_i≪X^{1−ε} from u_i L_i,v_i M_i=X+O(log X). Also u_i/v_i∼Rρ_i from the latter bounds. Thus u_i v_j and u_j v_i≪K X^{1−ε}, by multiplying u_i v_i and u_j v_j and using the upper bound K² on the ratio of their slopes. Comparing two scaled ratios via M_i/L_i=(u_i/v_i)(v_i M_i)/(u_i L_i) gives
+$$
+ \frac{u_i v_j ρ_j}{u_j v_i ρ_i}=1+O(\log X/X).
+$$
+The denominator is ≪K³ X^{1−ε}, so this ratio equals one. Since the geometric correction is exponentially small, (306) gives
+$$
+ \log(v_i M_i)=\log X+(\log v_i-\log X)/X+O(\log² X/X²)
+$$
+and likewise for u_i,L_i. Hence comparing again gives log(u_i v_j/(u_j v_i))=O(log² X/X), forcing u_i v_j=u_j v_i by spacing. Then ρ_i=ρ_j and Proposition 133 excludes the unscaled repetition. All excess from the scaled-ratio theorem thus lies in the critical product strip. In fact for p,q large enough the first spacing domination only needs (log p)(log q)≫K³ X log X with a large implied constant, using the same cross-product inequality.
