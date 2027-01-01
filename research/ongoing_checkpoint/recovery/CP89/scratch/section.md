@@ -67,3 +67,87 @@ Indeed (328) in an unbounded jump supplies any fixed number of primes and expone
 **Allowing unrelated tests in one congruence.** There is no need to use the same $\tau$ on two columns. Index the columns also by all the multiples in any one string inside the stated interval, keeping $D$ unchanged. Equations (400) and (401) still hold for the combined congruence, by the very same termwise estimates. We may restrict further to **two subsets**, using their difference as $c$, and take any $M'\le B$ columns. In that case the short relations with entries $0,\pm1$ already span dimension at least $M'-\log_2 D$, by projection of a largest binary fiber. In particular with fixed $n$ and $M'=N^3$ this is $M'-O_n(N^2)$. It would suffice to find just two subset sums equal modulo $D$ with different sums of the labels $2^k(p_i p_j-1)$. The proof does not establish that the label sums vary in a fiber. For instance many different columns can carry the same label. The dimension argument alone allows every difference to preserve each label total.
 
 **A separate divisibility check on the method.** In the central range of binomial arguments, the outside equality between the first and last sums of (401) already follows from the congruence at 3 and size, without hits. Indeed the difference, if integral, is divisible by $3^{a-\lfloor\log_3 s\rfloor}$ and is bounded by $2B(2^{2s/3}+1)$. Thus it is the comparison with the **middle**, prime-dependent sum that has to fail somewhere. Merely producing nonzero short relations is insufficient.
+
+### 11.2 A ratio estimate across widely separated bases
+
+**Theorem 167 (written, coordinator-checked).** Fix $0<\epsilon<1/8,\ \delta>0$. Use higher prime hits in one $\mathcal W_X$. Fix **any** $R>0$ and $1\le K\le X^{\epsilon/100}$. For a pair of hits $(p,u),(q,v)$ with $p<q$ write $L=\log p,\ M=\log q$. Allow each pair its own rational $\rho=d/e$, $1\le d,e\le K$ integral. Among pairs with
+$$
+ |M/L-R\rho|\le e^{-\delta X}, \tag{403}
+$$
+there are $O_\epsilon(1)$ satisfying at least one of
+$$
+ LM\le X^{1-\epsilon},\qquad M/L\ge X^{1/2+\epsilon},
+ \qquad LM\ge X^{1+\epsilon}. \tag{404}
+$$
+The last region contributes at most one. For $K=1$ the same bounded count holds over the **entire** window. Replacing $M/L$ by $S(p,u)/S(q,v)$ has the same conclusion by (252) and the original window, decreasing $\delta$ if necessary.
+
+**Interpolation fact.** Put $B=\lceil X^{\epsilon/16}\rceil$, $n=\lceil40/\epsilon\rceil$. Use $n$ pairs of positive rationals $(a_i,b_i)$ of respective logarithmic heights bounded by $H_1,H_2\ge1$. Suppose that for $X^c\ll E\ll X$ with some fixed $c>0$,
+$$
+ B^2H_1H_2=o(E),\qquad
+ \log b_i=\alpha\log a_i+O(e^{-c' E})
+$$
+with fixed $c'>0$ and polynomially bounded $\alpha$. Set $N_j=\lfloor\sqrt{E H_{3-j}/H_j}\rfloor$. On the products $\Gamma$ with each generator exponent in $[0,B)\cap\mathbb Z$, some nonzero character $x^j y^k$ with $|j|\le N_1,\ |k|\le N_2$ must agree at two different exponent vectors.
+
+To prove this assume injectivity for every such character. The $D=N_1N_2\sim E$ monomials $x^j y^k$, $0\le j<N_1,\ 0\le k<N_2$, have full rank on the pairwise products $\Gamma\Gamma$. Otherwise a nonzero polynomial $F$ of these degrees vanishes there. Strip off monomial factors. Its translates $F(g\cdot)$, $g\in\Gamma$, vanish on $\Gamma$ and include $F$. They share an irreducible factor. Indeed otherwise take a linear combination $G$ coprime to $F$ by avoiding finitely many proper linear conditions. In generic linear coordinates the first coordinate separates $\Gamma$ and both $y$-degrees equal the total degrees. The determinant over $\mathbb C(x)$ of $(A,C)\mapsto AF+CG$ in $y$-degrees $<\deg_y G,<\deg_y F$ into degrees below their sum is nonzero by coprimality. It is polynomial in $x$ of degree $\le2(N_1+N_2)^2$. At any common zero the specialized image is annihilated by evaluation at its second coordinate. This contradicts $|\Gamma|=B^n\ge X^{5/2}$. But a shared factor $P$ gives that many distinct translates $P(g^{-1}\cdot)$ dividing $F$ in the original coordinates. Proportional translates would contradict injectivity for the character given by the difference of two support vectors of $P$. There are at least two such vectors since the axes have been stripped. This proves full rank.
+
+Select a nonsingular $D$-row minor. Each row has a common denominator of log size at most $2nB(H_1N_1+H_2N_2)=o(E)$, also bounding log moduli. Replacing second logarithms by their projections changes entries by $\le e^{-c'E/2}$ eventually. The projected entries are exponentials of a row variable times a column variable, with exponents $o(E)$. Taylor truncation to orders $<\lfloor c''E\rfloor$ with $c''=\min(1/4,c'/8)$ has rank $\le D/2$ and error $\le e^{-2c''E}$ eventually by the factorial bound. In the determinant expansion at least $D/2$ columns must be errors. The factor $2^D D!$ costs $e^{o(ED)}$. This contradicts the lower bound $e^{-o(ED)}$ from clearing denominators and proves the fact.
+
+**Proof of Theorem 167.** Throughout a nonempty family $R,1/R$ cost at most powers of $X$. All first primes are distinct on their side, and likewise the second primes. Indeed repetition gives two distinct neighboring primes $l<l'$ with $\log l'/\log l$ within $e^{-\delta X/2}$ of $c_*=A_*/B_*$ for integers $\le K^2$. If $\log l\le100 K^2\log X$, then $B_*\log l'-A_*\log l$ is the nonzero log of a rational of height $O(K^4\log X)$, impossible by rational isolation. Otherwise, with exponents $b,b'$, (306) gives
+$$
+ (b-b'c_*)\log l=\log c_*+\log(1-1/l)-\log(1-1/l')+o(X^{-10}).
+$$
+A nonzero left coefficient has modulus at least $1/K^2$, impossible. Then $c_*=1$ by spacing and $b=b'$, again impossible.
+
+For $LM\le X^{1-\epsilon}$ use the direct generators $(p_i^{d_i},q_i^{e_i})$, slope $R$ and $E=X$. Their height bounds have product $\ll K^3 X^{1-\epsilon}$ since $L_i^2\le2K X^{1-\epsilon}/R$ and $M_i^2\le2KR X^{1-\epsilon}$. Thus $n$ pairs would force a character collision. If the second character exponent is nonzero take the largest $q_i$ on the support of the difference. It appears exactly once and exceeds all first primes there. Otherwise use the distinct first primes. Both contradict the collision.
+
+For $M/L\ge X^{1/2+\epsilon}$ separate $L\in[P,PX^{\epsilon/8}]$ with $P=(\log2)X^{j\epsilon/8}$, $j\ge0$. There are $O(1/\epsilon)$ bands. In one band suppose $n+1$ pairs, indexed from zero. Put
+$$
+ E=P X^{1/2+\epsilon},\quad V=P X^{\epsilon/8}+\log X,\quad U=X/R+V,\quad
+ h=\operatorname{nint}(R),\quad \alpha=R-h .
+$$
+Here $E\le M_i\ll X$ and $R\gg X^{1/2+\epsilon}/K$. Subtract the original height equations (306), retaining the small-base correction, to obtain
+$$
+ x_i=\rho_i v_i L_i,\qquad
+ y_i=(u_i+1-h\rho_i v_i)L_i-\log(\rho_i(p_i-1)),\qquad
+ y_i=\alpha x_i+\log R+O(e^{-cE}). \tag{405}
+$$
+Indeed $(u_i+1-R\rho_i v_i)L_i=\log(R\rho_i(p_i-1))+O(e^{-cE})$ since $1/q_i\le e^{-E}$. Use generators with log coordinates $(X_i,Y_i)=e_i e_0(x_i-x_0,y_i-y_0)$ for $1\le i\le n$. They are logarithms of positive rationals. For any integral character $(j,k)$ its log height is
+$$
+ \ll K^2(U|j+k\alpha|+V|k|).
+$$
+To see this group each prime's power first, using $x_i\ll X/R$ and $(u_i+1-h\rho_i v_i)L_i=\alpha x_i+O(V)$. The rational factors $\rho_i(p_i-1)$ cost $O(V)$ before multiplication by $|k|e_i e_0$.
+
+Take a shortest nonzero vector in the plane lattice $(U(j+k\alpha),Vk)$, complete it to a basis by primitivity, and subtract multiples of the first vector from the second to make its projection at most half the first length. The sine of their angle is at least $\sqrt3/2$, so the product of lengths is $O(UV)$. Use the two corresponding integral characters as new coordinates with height bounds $H_i$ a sufficiently large constant times $K^2$ times the lengths. The coefficients are polynomially bounded. Put the larger absolute $j+k\alpha$ first to give transformed slope of modulus $\le1$ and error $O(e^{-cE/2})$. We have
+$$
+ U\ll X^{1/2-7\epsilon/8},\qquad
+ B^2H_1H_2\ll B^2 K^4 UV=o(E)
+$$
+using $P\ll X^{1/2-\epsilon}$. The interpolation fact forces a collision.
+
+Pull the colliding nonzero character back to $(j,k)$. Then $K^2V|k|\ll N_1H_1+N_2H_2=o(E/B)$. With integers $|l_i|<B$, not all zero, the collision gives
+$$
+ (j+k\alpha)\sum_{i=1}^n l_i X_i=O(e^{-c_1 E}).
+$$
+The sum is a nonzero rational logarithm by distinctness of the first primes. Its height is $O(nBK^2 U)=o(E)$. Thus $k\ne0$ and $R$ differs by $O(e^{-c_2 E})$ from the positive rational $c_*=h-j/k$. Substitute back in the uncentered equation before (405) and multiply by $|k| e_i$. This gives a rational logarithm of height $O(|k|K V)=o(E)$ since $c_*$ has polynomially bounded numerator and denominator and the grouped prime exponent times $L_i$ before clearing is $O(V)$. Rational isolation gives
+$$
+ c_*\rho_i=\frac{p_i^{t_i}}{p_i-1},\qquad
+ t_i=u_i+1-c_*\rho_i v_i\in\mathbb Z_{>0}.
+$$
+Indeed rationality of the power forces an integral exponent, and $c_*/K\gg K^2$. Comparing two such identities gives $p_i^{t_i}(p_j-1)e_i d_j=p_j^{t_j}(p_i-1)d_i e_j$. Hence $p_i^{t_i}\mid d_i e_j\le K^2$, impossible.
+
+For $LM\ge X^{1+\epsilon}$ we have $L,M\gg X^\epsilon$ and $uv\ll X^{1-\epsilon}$. Two such pairs satisfy $u_i v_j,u_j v_i\ll K X^{1-\epsilon}$ by $u_i/v_i\sim R\rho_i$. Since $u_i L_i,v_i M_i=X+O(\log X)$, comparing (403) gives
+$$
+ u_i v_j \rho_j/(u_j v_i \rho_i)=1+O(\log X/X).
+$$
+Its denominator is $\ll K^3 X^{1-\epsilon}$, so it equals one. Here (306) gives $\log(v_i M_i)=\log X+(\log v_i-\log X)/X+O(\log^2 X/X^2)$ and likewise for $u_i L_i$. Comparing $M_i/L_i=(u_i/v_i)(v_i M_i)/(u_i L_i)$ again yields $|\log(u_i v_j/(u_j v_i))|\ll\log^2 X/X$. Rational spacing forces equality of the cross products and then $\rho_i=\rho_j$. Proposition 133 excludes the unscaled repetition, since all four bases exceed $X^3$ and the log ratios of the geometric sums differ by exponentially little. Finally for $K=1$ all pairs outside (404) have $L>X^{1/4-\epsilon}$ by multiplying and dividing the bounds. Proposition 133 permits at most one more. $\square$
+
+**Residual test.** On the remaining strip the $\rho_i$ are distinct by the same proposition. Set $A_i=u_i e_i$, $B_i=v_i d_i$. The expansion just used gives
+$$
+ A_i/B_i=R\left(1+\log(R\rho_i)/X+O(\log^2 X/X^2)\right).
+$$
+Consequently the integers
+$$
+ D_{ij}=A_i B_j-A_j B_i=\frac{R B_i B_j}X
+ \log(\rho_i/\rho_j)\left(1+O(K^2\log^2 X/X)\right) \tag{406}
+$$
+are nonzero for distinct indices, with $|D_{ij}|\ll K^2 X^\epsilon\log X$ by $R B_i^2\asymp A_iB_i\ll K^2X^{1+\epsilon}$ and rational spacing of the labels. Every cross ratio of four $\log\rho_i$ therefore has the same relative approximation by the corresponding quotient of determinant products. The theorem does not force any proposed WSC list to have many pairs in a common table.
