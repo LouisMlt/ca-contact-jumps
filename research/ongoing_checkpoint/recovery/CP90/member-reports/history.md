@@ -27,3 +27,15 @@ A self-contained transference proof uses Gaussian Fourier series. Let dimension 
 ## Critical dual obstruction (member-reported, written)
 
 Upon rechecking the duality direction there is an automatic scalar. All columns a obtained after subtracting their 2-adic interpolation labels 2^{m+k} are 3^J-integral multiples in the localization at 3, with J≈a. Let D' clear their denominators, prime to 3. For any λ choose u nearest λ·3^J. Choose an integer t solving 3^J t≡u mod D'. Then t a≡u a/3^J mod 1 identically (D' a divisible by 3^J). Thus if a is nearly an integer vector z of norm e^{o(X)}, ta≡ λz to within O(∥a-z∥∞+3^(-J)∥z∥∞) automatically for each λ in [0,1]. For unshifted columns P(z)-1 at degree o(X), this is precisely the natural approximation already present, and is stronger than the Gaussian transference near the stated bounds. Hence the sparsified-grid dual test imposes no extra arithmetic condition on hits by itself. Any useful sharpening must remove this class of automatic characters. 
+
+## Short affine relations in CP89 ratio strip (member-reported, written, unreviewed)
+
+Fix 0<ε<1/40 and K≤X^(ε/100). Use (403) and retain only pairs outside (404), so the labels ρ_i are distinct by Proposition 133. Put A_i=u_i e_i, B_i=v_i d_i, C_i=A_i/B_i and D_ij as in (406). Then
+X^(1/4−2ε) ≤ B_i ≤ X^(1/2+2ε),  R B_i² ≤ X^(1+2ε),   1≤|D_ij|≤X^(2ε).
+Indeed M_i²=(L_i M_i)·(M_i/L_i)≤X^(3/2+2ε), so v_i≥X^(1/4−ε)(1+o(1)), and R≥1/(2K). Every gcd(B_i,B_j) divides D_ij.
+
+For up to three distinct indices take any nonzero c_i in Z with ∑c_i=0, |c_i|≤X^(1/10). Then ∑c_i log ρ_i cannot lie within X^(-3/4) of zero. Otherwise the expansion preceding (406) implies
+|∑c_i C_i| ≪ R[X^(-7/4)+X^(-19/10) log²X].
+Clearing ∏B_i costs at most X^(3/2+4ε)/R using the two largest factors for the R estimate. Thus ∑c_i C_i=0 exactly. But clearing and reducing modulo B_i shows B_i divides c_i A_i ∏_{j≠i} B_j. Each gcd(B_i,A_i) divides D_ij, as does each gcd(B_i,B_j), so B_i ≤ X^(1/10+6ε) whenever c_i≠0. This contradicts B_i≥X^(1/4−2ε) since ε<1/40 (tighten to ε<1/60 throughout to make this last inequality strict).
+
+In particular no three of the surviving scaled labels lie in a geometric progression or any rational power orbit (for reduced rational labels of height ≤log K, commensurate ratios have relation coefficients O(log K) by valuations). More generally if R≥X^(8ε) the same method covers four indices with |c_i|≤X^ε and exact ∑c_i log ρ_i=0. Indeed ∏B_i≤X^(2+4ε)/R², hence clearing costs O(X^(5ε) log² X/R)=o(1). The modular size bound becomes B_i≤X^(9ε). Thus in that range the scaled rational labels are multiplicative Sidon. Remaining gap: unrelated rational labels, no reason a growing hit list supplies many pairs in a common table.
