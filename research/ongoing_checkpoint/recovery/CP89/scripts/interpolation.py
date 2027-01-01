@@ -72,3 +72,24 @@ for s in (5, 8, 13, 23):
 
 print(f"{interpolations} interpolation, {congruences} congruence, "
       f"{shifted} shifted, {errors} tail, {differences} difference checks")
+
+
+# Derivative and denominator identities in Proposition 171.
+from math import lcm
+
+derivatives = 0
+for s in range(1, 81):
+    L = lcm(*range(1, s + 1))
+    half = (s + 1) // 2
+    assert (lcm(*range(1, half + 1)) * comb(s, s // 2)) % L == 0
+    for x in range(s + 1):
+        a, b, derivative = Fraction(1), Fraction(0), Fraction(0)
+        prefix = [1]
+        for j in range(1, s + 1):
+            a, b = a * (x - j + 1) / j, (b * (x - j + 1) + a) / j
+            derivative += b
+            prefix.append(prefix[-1] + comb(x, j))
+        assert L * derivative == sum((-1)**(j - 1) * (L // j) * prefix[s - j]
+                                     for j in range(1, s + 1))
+        derivatives += 1
+print(f"{derivatives} derivative and 80 lcm checks")
