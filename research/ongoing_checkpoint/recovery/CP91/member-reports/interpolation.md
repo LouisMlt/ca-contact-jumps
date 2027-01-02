@@ -44,3 +44,12 @@ $$
 \sum_i B_i^*\le \sum(r/d-s)+\frac1n \sum_r\binom{l_r}2\le\sum(r/d-s)+A/n .
 $$
 Ignoring the cheap $C_i$, log-series denominators and $o(X)$ changes of scale, the cost remaining under this direct estimate is at least $(1-1/n)AX$ **even allowing arbitrary support**. This compares to the real growth term $X\sum(r/d-s)$. The estimate only caps the benefit of the label-counting proof. Other congruences or additional determinant vanishings are not ruled out.
+
+**Sharper arbitrary-support calculation.** Starting with a random v-subset, retain its counts $m_r$ for each r, but replace its allocated s's by the $m_r$ largest available at r. Their sum is at least $m_r \bar s_r + m_r(l_r-m_r)/2$, by pairwise spacing at least one, where $\bar s_r$ is the mean over the $l_r$ columns. Therefore the net extra term in the upper bound for $B_i^*$ after the baseline is
+$$
+\mathbb E\left[\binom{m_r}2-\tfrac12 m_r(l_r-m_r)\right]
+=\left(2\frac{v(v-1)}{M(M-1)}-\frac1n\right)\binom{l_r}2 .
+$$
+Thus $\sum_i B_i^*\le\sum(r/d-s)-(1-2/n)\sum_r\binom{l_r}2$. These lowest a's within a block can be assigned to rows of orders $0,\ldots,v-1$ with $a\le$ order by sorting, and indeed the resulting $g_{r,a}$ matrix has full rank: change $z=\log(1+t)$ to get $\exp(rz)z^a$, then take the confluent Vandermonde at zero. Every block can choose its own lowest powers when computing its particular prime's minimum. Hence after the real growth term the direct local accounting always costs at least the J expense, plus $(1-2/n)X\sum_r\binom{l_r}2$ at leading order. This calculation does not exclude cancellation upon summing across blocks.
+
+At a fixed r, the complete low-a expansion of the block minor on the selected s's also contributes $\det(\binom{s}{a})_{a<m_r,s}$, nonzero by Vandermonde and factorial division. Thus no universal cancellation of this block term occurs separately. For a unique minimizing subset B, any full-minor improvement still faces the arithmetic of the complementary minor at the omitted prime. No lower bound is claimed on its valuation.
