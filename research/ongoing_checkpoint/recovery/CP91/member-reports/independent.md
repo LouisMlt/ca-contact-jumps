@@ -1,3 +1,5 @@
 # CP91 independent attempt
 
 Direction: original WSC by subtraction of neighboring powers and simultaneous small-height rational targets. Member-reported working mathematics, unreviewed. NOT YET. Credit balance not visible. No scripts. First question is how to recover arithmetic precision at moving exponents without a rate of divergence.
+
+Take $x_i=b_i\log p_i$, $R_i=p_i^{b_i}/p_1^{b_1}$, $c_i=b_i(1-p_i^{-1})/(b_1(1-p_1^{-1}))$, $h=x_1$. Then $R_i\log R_i=h(c_i-R_i)+O(e^{-X+O(\log X)})$. As analytic functions of $h$, the $R_i$ start from 1 at 0 and have Taylor coefficients rational in $c_i$. With a common root extraction of degree $d$ from neighboring exponents, the $v_i$ equal to ratios of lower prime powers have denominator dividing $P_1=e^{X/d+o(X)}$. Thus a multivariate polynomial of total degree $m<d$ evaluated on $(v_i)$ has denominator only $P_1^m$. Testing a high Taylor order using $\binom{n+m}m$ coefficients runs into $c_i$ heights times the order and analytic continuation losses from $0$ to $h\asymp X$. Looking for a way round this. No conclusion yet.
