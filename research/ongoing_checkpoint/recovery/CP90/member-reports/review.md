@@ -1,0 +1,19 @@
+# CP90 independent transfer and downstream audit
+
+**Member-reported, written, pending coordinator review.** Direction: test the initial small-prime lift and any transfer to large independent lists, check the use of (5.1). Sources checked locally: CP90/sources/lift.txt, Definition 1.1 and Theorem 1.2, scratch/lift.md and scratch/sources.md, selected member reports and active handoff. No external theorem independently proved. No script, credit balance unavailable. Goal NOT YET.
+
+## Conditional small-prime exclusion
+
+Assume only He–Jian, Hexagon 2612.05839v1, Thm 1.2(i),(ii) in format $(0,3,0)$, exponent $B$. Two distinct primes $p,q$, exponents $a,b$ with $W_p,W_q=e^X+O(X^3)$ give $L=\log p,M=\log q$, $a,b\ll X$ and $t=aL-bM=O(\log X)$ by (306). At $z=(L,M,t)$ impose the three exact budget tests $e^{z_1}-p,e^{z_2}-q,z_3-a z_1+b z_2$. The fourth is
+$$
+p(q-1) z_1 e^{z_3} - q(p-1) z_2.
+$$
+Indeed $e^{aL}pL/(p-1)=e^X+O(X^3)$ by the geometric sum identity, likewise for $q$. Thus its modulus is $O(pq X^4e^{-X})$. Take $H=10(1+\max(L,M)+\log X)$, $T=X/2$. If $H^B\le X/2$, all tests have degree, coefficient heights and field degree $\le H$, all required absolute values of arguments and direct or inverse exponentials are $\le e^H$ eventually and the last error is $<e^{-T}$. The single corrected tuple moves by $<1$, hence the first two equations fix both logs exactly by period spacing, the third fixes $t$, the last would imply $L/M\in\mathbb Q$ in contradiction to prime valuations. This verifies the budget in scratch/sources.md conditional on the cited assertion, including when one base is bounded. This argument uses no row bound. The threshold is essential. It does not cover $L,M=X^{1-o(1)}$.
+
+## Paper I.5 downstream consequences
+
+The replacement in adversary.md works. At level one, singleton and complementary cuts of a strict $E$, $|E|\ge2$, give $\ell_E<W_e$ and $W_e+d_e<r_E$. Hence $W_j-W_i<D_E-d_j$ for every $i,j$. The omitted term in (5.1) is the weight of an event attaining the maximum **position** $W$, not necessarily the maximum weight. This gives the second bound of (5.1) at late heights and (5.2) with $m+o(1)$ in place of $m+2+o(1)$. For fresh $z_e$ the lower inequality in (4.3) must allow equality, as already done in (5.2). No two fresh primes for $m=3,4$ follows from the estimate on $W_j-W_i$ applied directly to the outer fresh primes as in adversary.md. After this exclusion the sum of any $m-1$ remaining weights is at most $(1+1/2+1/3+o(1))\log W_{\max}$, by distinct higher exponents. This slack handles the change from $\log W_{\max}$ to the logarithm of the **pair** maximum in HNC. HP(7) still follows as a sufficient hypothesis via (5.2).
+
+One logical point in the HP(7) deduction: ruling out an infinite limsup alone would not give eventual $J_j(1)\le2$. Instead apply the first merge reaching 3 in the proof of Paper I.5 Thm 3.2 to **each** late jump of size at least 3. It yields a strict block of size 3 or 4 in $t$ order, with distinct prime bases by late spacing. Such a strict block is strict for all unordered subsets. In fact at any proper mass $0<d<D_E$ the fractional prefix in increasing $t$ order maximizes $U$ since $u_i/d_i=1/t_i$. On the interval interpolating two adjacent prefix masses, the exponential of the interpolated $U$ is below their segment by convexity. At internal masses that segment is strictly below the full chord by ordered strictness (including first or last intervals). Thus for every nonempty proper subset $f_1(I)<f_1(E)$. This repairs the eventual bound. The active document's broader pressure and weighted-separation results do not depend on deleting a maximum weight in (5.1).
+
+**Next step.** Test whether several actual primes can supply low-cost algebraic constraints even when none is individually inexpensive.
