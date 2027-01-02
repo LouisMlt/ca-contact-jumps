@@ -107,3 +107,37 @@ $$
  b_m m(M-m)t\ll (X/L)M^2\frac{\log X}{MX}\le O(c),
 $$
 contradicting (417) after decreasing $c$. $\square$
+
+**Corollary 175 (unconditional, written, coordinator-checked, external input (298)).** Fix $0<\epsilon<1$. Uniformly for every such progression with $M\le X^{1-\epsilon}$, only $O_\epsilon(1)$ higher prime hits satisfy the proximity test with $E=X^{1-\epsilon/2}$.
+
+**Proof.** Put $U=X^{1-3\epsilon/4}$. At most three hits with $L_i\ge U$ qualify by (419). Of the others suppose there are $n>2+8/\epsilon$, fixed before the height limit. The matrix with rows $(1,k_i)$ has $n-2$ independent integral left null vectors with entries $O(M)$, by the minors of two rows with different indices, or by differences if all indices coincide. Multiplying their coordinates by $b_i$ gives $n-2$ independent rational forms in the $L_i$ of coefficient height $O(\log X)$ and values $O_n(M e^{-E})$. The logs are rationally independent by prime factorization. Use É. Gaudron, [*Minorations simultanées de formes linéaires de logarithmes de nombres algébriques*](https://arxiv.org/abs/1004.3652v3), Théorème 2.1, pp. 3–4, in the archimedean rational case with auxiliary parameter $e$, zero constant terms, $\log a_i=eU$, $T_u=\mathbb Q^n$ and $s=n-2$. Its negative log bound on the maximum is
+$$
+ O_n((\log X)^2 U^{n/(n-2)})=o(E),
+$$
+a contradiction. The theorem statement and specialization were checked in the source. $\square$
+
+**Why three is different (barrier, written).** Even a fixed index pattern $0,1,3$ can occur on the actual geometric curves with real bases. Write
+$$
+ r+2s\sqrt3=(3+2\sqrt3)(7+4\sqrt3)^j,\qquad
+ b_0=s,\quad b_1=(r-1)/2,\quad b_3=3(b_1-1).
+$$
+Here $r$ is odd, $s$ integral and $r^2-12s^2=-3$. Thus $b_1^2+b_1+1=3b_0^2$ and $b_1^3-b_0^2 b_3=1$. Put $h_i=H(X+\log b_i)$ with $H+\log H$ equal to its argument. For $X=c b_1^{3/2}$ on compact positive $c$-ranges,
+$$
+ 2h_0-3h_1+h_3=(1+o(1))\log(1-b_1^{-3})
+       +(1+o(1))\,3(\log\sqrt3)^2/X^2 .
+$$
+Indeed expand at $X+\log b_0$ with shifts tending to $\log\sqrt3,3\log\sqrt3$, using $H'=H/(1+H)$ and $H''=H/(1+H)^3$. The signs differ for constants $c$ on opposite sides of $\sqrt3\log\sqrt3$. For the exact positive real inverse bases $W(q_i,b_i)=e^X$, each $b_i\log q_i$ differs from $h_i$ by $O(e^{-c'\sqrt{b_1}})$ by (414). Continuity preserves a crossing on the exact curves. The example supplies no nearby primes at the required precision.
+
+### 12.3 How much can exact lifting buy?
+
+**External hypothesis, unverified.** The following implications use two explicit hypotheses. Neither is used in §12.2 or §12.4.
+
+* For each fixed $s$ there is an exponent $B_s\ge8$. Given $H\ge2$, a real $s$-tuple $z$ with $|z_i|,e^{\pm z_i}\le e^H$ and $T\ge H^{B_s}$, there is a real tuple $z'$ at sup distance $\le\exp(-T/H^{B_s/4})$ such that every integer polynomial of total degree and logarithmic coefficient height at most $H$ taking modulus $\le e^{-T}$ on $(z,e^z)$ vanishes on $(z',e^{z'})$. Call this simultaneous lifting. This is a restriction of the claim of K. He and W. Jian, [Hexagon 2612.05839v1](https://hexagonmath.org/2612.05839v1), Definition 1.1 and Theorem 1.2(i),(ii), with no discrete variables or algebraic shifts. Their tests with conjugates preserve realness. We use only sufficiently large budgets and can enlarge the exponent.
+* Real Schanuel in fixed dimension says that $r$ rationally independent reals together with their exponentials have transcendence degree at least $r$ over $\mathbb Q$. This is part of the claim in [OpenAI, *Schanuel's conjecture*, Theorem 1.1](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Schanuels-conjecture-December-11-2026/paper.pdf). It also follows from the full He–Jian claim. Indeed if the transcendence degree were smaller, every $r$-coordinate subtuple of the $2r$ entries would have a fixed polynomial equation. Fix a budget containing all these equations and the tuple. Theorem 1.2(iv) with $h=r$ gives a nonzero integer row of bounded size independent of $T$ vanishing on the corrected arguments. As $T\to\infty$ a row recurs, contradicting independence by (i).
+
+**Small bases.** Assuming simultaneous lifting in dimension three, there exists $\delta_0>0$ such that at most one hit has $L_i\le X^{\delta_0}$. Take two such primes $p,q$, arguments $(L,M,t)=(\log p,\log q,a\log p-b\log q)$ with exponents $a,b$. Then $t=O(\log X)$ by (414). Use $H=10(1+\max(L,M)+\log X)$ and $T=X/2$ with $\delta_0 B_3<1$. The tests
+$$
+ e^L-p,\quad e^M-q,\quad t-aL+bM,\quad
+ p(q-1)L e^t-q(p-1)M \tag{420}
+$$
+fit the budget. The first three vanish and force the real tuple to remain fixed. The last has size $\le e^{-T}$ by subtracting (414) with its geometric terms retained, since $p q=e^{o(X)}$. Exact vanishing would make $L/M$ rational, impossible. This argument specifically encodes the **difference** of the long exponents in one coordinate, so its exponential remains moderate. The coefficient heights of the first two equations still cost $L,M$.
