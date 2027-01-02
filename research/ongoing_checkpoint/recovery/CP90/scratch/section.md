@@ -141,3 +141,56 @@ $$
  p(q-1)L e^t-q(p-1)M \tag{420}
 $$
 fit the budget. The first three vanish and force the real tuple to remain fixed. The last has size $\le e^{-T}$ by subtracting (414) with its geometric terms retained, since $p q=e^{o(X)}$. Exact vanishing would make $L/M$ rational, impossible. This argument specifically encodes the **difference** of the long exponents in one coordinate, so its exponential remains moderate. The coefficient heights of the first two equations still cost $L,M$.
+
+**Theorem 176 (conditional on real Schanuel, written, coordinator-checked).** Fix $\delta>0$. Let $N$ distinct integers $1\le b_i\le X^{1-\delta}$ have positive reals $\xi_i=X+O(\log X)$ satisfying
+$$
+ \xi_i+\log \xi_i=C+\log b_i . \tag{421}
+$$
+For fixed $N$ and sufficiently large $X$, the rational row space
+$$
+ \{d\in\mathbb Q^N:\ \sum d_i=0,\ \sum d_i\xi_i=0\}
+$$
+has dimension at most one. Further, the ratios $\xi_i/\xi_0$ have transcendence degree at least $N-3$. The model allows $C$ to vary freely.
+
+**Proof.** Choose an affine basis $\xi_0,\ldots,\xi_r$ over $\mathbb Q$, so the differences $u_i=\xi_i-\xi_0$, $1\le i\le r$, are rationally independent. Put $t_i=u_i/\xi_0$, $t_0=0$. Since $e^{-u_i}=b_0(1+t_i)/b_i$, real Schanuel implies
+$$
+ \operatorname{trdeg}_{\mathbb Q}\mathbb Q(t_1,\ldots,t_r)\ge r-1 . \tag{422}
+$$
+A further node $\xi_a=\sum_{i=0}^r a_i\xi_i$ with rational $\sum a_i=1$ has $A=\sum a_i t_i$. By (421),
+$$
+ (1+A)\prod_{i=0}^r(1+t_i)^{-a_i}
+   =b_a\prod_{i=0}^r b_i^{-a_i}.
+$$
+Clear powers by a common denominator. Differentiating this algebraic identity over $\mathbb Q$ gives
+$$
+ \sum_{i=1}^r a_i(t_i-A)\,\frac{dt_i}{1+t_i}=0 . \tag{423}
+$$
+These are formal field differentials. Indeed derivatives independently prescribed on a transcendence basis extend over each algebraic generator by differentiating its minimal polynomial, whose derivative is nonzero in characteristic zero. The evaluations on the $t_i$ therefore have rank at least $r-1$. Hence the rows in (423) have rank at most one over the field of the $t_i$. Including index zero preserves this, since the entries $a_i(t_i-A)$ including that index sum to zero. No row is zero and its support is exactly the support of $a$ by distinctness of the nodes.
+
+Suppose two further nodes have coordinates $a,d$, with corresponding values $A,D$. The rows are proportional, say $a_i(t_i-A)=\lambda d_i(t_i-D)$, and have identical support $I$. On it
+$$
+ t_i=A+(D-A)c_i,\qquad c_i=\frac{\lambda d_i}{\lambda d_i-a_i}.
+$$
+The denominators are nonzero since $A\ne D$. All $c_i$ are distinct and nonzero. Taking the $a$-weighted sum gives
+$$
+ \sum_{i\in I}\frac{a_i d_i}{\lambda d_i-a_i}=0 .
+$$
+The poles $a_i/d_i$ are distinct, with nonzero residues, so $\lambda$ and the $c_i$ are algebraic. With $h=(\xi_d-\xi_a)/\xi_a$ we have $\xi_i/\xi_a=1+c_i h$ on $I$ and
+$$
+ \prod_{i\in I}(1+c_i h)^{l a_i}=\prod_{i\in I}(b_i/b_a)^{l a_i}
+$$
+for a common positive denominator $l$. The left side is a nonconstant rational function of $h$ with distinct linear factors. Thus $h$ is algebraic. All the indicated ratios to $\xi_a$, including $\xi_d/\xi_a$, are now algebraic. The corresponding differences are algebraic multiples of $\xi_a$, with algebraic exponentials by (421). Two rationally independent differences would contradict real Schanuel in dimension two. They therefore lie on a rational line. This includes at least four distinct nodes since $|I|\ge2$.
+
+Order these points starting at the smallest and express them as $\xi_*+j u$ with $u>0$ and primitive nonnegative integer indices. Take four of them, including the endpoints, and divide their indices by their gcd, rescaling $u$. With $t=u/\xi_*$ and $z=e^{-u}$, (421) gives (416). Lemma 173 gives $M\ll\log X$, then $b_m m(M-m)t\ll X^{-\delta}(\log X)^2$, a contradiction. Thus $r\ge N-2$ and (422) proves the second claim. $\square$
+
+**Corollary 177 (conditional on both hypotheses, written, coordinator-checked).** Fix $N\ge4$. For some $\eta>0$, any $N$ higher hits with $L_i>X^{\delta_0}$ have a simultaneous perturbation of their $L_i$ by $\le e^{-X^{\delta_0/2}}$ such that all the following tests vanishing to tolerance $e^{-X^{\delta_0}/2}$ become exact. Use integer polynomials in the $L_i$ of total degree and logarithmic coefficient height at most $X^\eta$. At the new point the $x_i=b_i L_i$ have at most one rational affine dependence and the $L_i/L_0$ have transcendence degree at least $N-3$.
+
+Indeed apply lifting to $z_i=\log L_i$, with exponentials $L_i$, and include the equations
+$$
+ b_i e^{z_i}+z_i-b_0 e^{z_0}-z_0=0 .
+$$
+The errors are $O(e^{-X^{\delta_0}})$ by (414). Use $T=X^{\delta_0}/2$, $H=2X^\eta$, $\eta B_N<\delta_0/2$. The budget covers both types of tests. Exponentiating the displaced coordinates costs $O(X)$ in the error. The resulting $\xi_i=b_i e^{z_i'}$ satisfy (421) exactly for a common $C$, and $b_i\le X^{1-\delta_0/2}$ eventually. Apply Theorem 176.
+
+For example, under these assumptions no two independent integer rows with zero row sums and coefficients $\le e^{X^{\eta/2}}$ in absolute value can both kill the vector $(x_i)$ to the stated tolerance. More generally, if $N$ hits are all approximated in $x$ by one real affine combination of $d$ integer columns with entries of size at most $e^{X^{\eta/2}}$ and errors $\le e^{-X^{\delta_0}}$, then $N\le d+2$. Indeed for $d\le N-3$ take two independent rows from the left kernel of the columns and the constant column using maximal minors. The fixed-size determinant cost fits the budget.
+
+In (403)–(406), fix $0<\epsilon<1/60$. On the strip outside (404), $L>X^{1/4-\epsilon}$, so the small-base threshold can be taken below this power. Four edges forming a forest on the primes are impossible under the two hypotheses. Use their vertices as the list and cross multiply the equalities of the four normalized ratios $(M_i/L_i)/\rho_i$ with the first. The resulting three tests have height $O(\log X)$ and exponentially small errors. After lifting, the ratios at every vertex relative to vertex zero are rational functions over $\mathbb Q$ of the common ratio and the root ratio of each component other than the one containing zero, by following the forest. There are $N-4$ components. This gives transcendence degree at most $N-4$, contradicting Corollary 177. Thus the remaining graph has at most six edges, since each component of $v$ vertices costs $v-1$ forest edges and has at most $\binom v2$ edges. Together with §11.2 this would remove the restriction (404) for this range of $\epsilon$. Nothing in the argument forces a common ratio table in an unbounded jump.
