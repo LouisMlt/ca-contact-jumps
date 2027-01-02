@@ -1,6 +1,11 @@
 # CP91 counterexample and dual proof attempts
 
 Registered direction: construct a genuine prime witness to WSC failure or exploit reverse arithmetic obstructions to unconditional WSC. Member-reported working mathematics only, NOT YET. Credit balance not visible.
-member-reports/counter.md
-member-reports/counter.md
-member-reports/counter.md
+
+**Working check.** For a genuine witness thin via (328) to any fixed n with p_i,b_i both diverging, L_i=o(X). Counterexamples would force a common log period of precision e^{-X+o(X)}, while direct prime rounding gives much larger error. For x_i=b_i L_i and c_i=b_i(1−1/p_i), the translation–differentiation operator E D on exp(x_i z) has eigenvalue x_i exp(x_i)=e^X c_i+O(X^4). Thus diagonal derivatives of order j at z=j divided by e^{jX} are rational c_i^j+O(e^{-X+o(X)}) for j fixed, with heights o(X); derivatives at order j below z=j tend to cost full height. Trying to exploit auxiliary functions using diagonal jets without assuming short relations. No conclusion yet.
+
+**Counterexample construction test.** Leading cancellation with arbitrarily many exponents is easy. Set k_{i+1}=k_i+2^{k_i}, m=k_n, b_i=2^{k_i}, M=2^m, r_i=M/b_i and q_i=2^{(m-k_i)/b_i}. All q_i are integers and q_i^{b_i}=r_i, so for p_i=P^{r_i}/q_i one has p_i^{b_i}\log p_i=P^M(\log P-\log r_i/M). This exactly cancels the top power times log P but leaves P^M log r_i/M. For integer P≥2 and k_n→∞ this term grows exponentially in M while geometric corrections have different orders. Further the p_i share factors. Taking P near 1 reduces the magnitude and reintroduces the full Lambert equations. Thus a leading monomial construction alone produces no witness.
+
+**Moving-difference computation.** For |h|<p_i/2 expansion of p_i^{b_i} log(p_i−h) differs from p_i^{b_i} log p_i by −sum_{k=1}^{b_i}p_i^{b_i−k}h^k/k with error ≤2|h|^{b_i+1}/((b_i+1)p_i). Integer h gives denominator dividing lcm(1,…,b_i), height O(b_i) by Chebyshev, hence o(X). For L_i≫b_i there is precision room at small shifts. The objective is to couple such shifts across unrelated p_i while retaining identical unknown T. Plain multiplicative relations among p_i±1 are not automatic.
+
+**Extension in progress.** At A_i=p_i^{s_i} with s_i~b_i/d, h integer |h|≤A_i^δ, δ>1/2, approximate log(A_i+h)=s_i L_i+\sum_{k≤K}(−1)^{k+1}h^k/(k A_i^k)+O(A_i^{−(1−δ)(K+1)}), choose K>d/(1−δ). Many shifts are products u v with u,v~√A_i, hence log factors span dimension O(√A_i). Seek mixed integer c_{i,h} with product of shifted terms one and sum_h c_{i,h} near N_i (1−p_i^{-1})^{-1}/s_i times prescribed scalar. Force Taylor corrections congruent to constrained values. Existing difficulties: unweighted local product relations force zero total on short vectors by size; on large vectors the T cancellation only controls poly(X), not o(1).
