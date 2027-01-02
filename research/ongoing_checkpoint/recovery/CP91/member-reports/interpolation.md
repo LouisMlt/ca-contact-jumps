@@ -29,3 +29,18 @@ Common-center alternatives. For a fixed prime coordinate, $J(p_i-1)/(p_i^{b_i+1}
 Other experiments. Logarithms of shifts $N_i+h$ for $N_i=p_i^{b_i}$ have $N_i\log(N_i+h)=N_i\log N_i+h+O(h^2/N_i)$. Precision survives $h<N_i^{1/2-\epsilon}$. Products of two integers near $\sqrt{N_i}$ can hit this interval by near-square rounding to $O(N_i^{1/4})$, but each factor then determines at most one partner at that label. Simple cycles of such products through multiple labels allow equal edge exponents only, failing the needed coefficients proportional to $N_i$. Artificial multiples $m_i N_i$ give $(m_iN_i)\log(m_iN_i)=m_i c_i T+m_iN_i\log m_i+O(m_i X^{O(1)})$ with $c_i=b_i(1-1/p_i)$. If $m_i$ have small prime support, the log terms can be canceled by integer linear constraints, but the required two sign changes to use strict convexity of $x\log x$ are already forbidden by this approximate identity when the points are separated. No arithmetic argument yet forces that sign pattern.
 
 Coordinator diagonal jet test: $Y=y_i(1+t)$, $U=u_i+J^{-1}\log(1+t)$ with $J\asymp e^X$, $y_i=p_i^{k_i}$, $b_i=d k_i+r$, $u_i=k_i h_i$. On columns $Y^{ds+j}U^s$, center $Y^{ds}U^s=C_i^s$ cheap. For $a\le s$, $[t^v]\log(1+t)^a$ denominator divides $\prod_{l=1}^a \operatorname{lcm}(1,\ldots,\lfloor v/l\rfloor)$ by sorting the positive summands of v. Cost $O(v\log(1+a))$. Taking D≈X/log X choices of j, S≈D choices of s, v≈DS/n gives denominator cost $O(XS/n)$ beyond $J^a$ and center factors. On the exact graph the row functions in $z=\log Y-X/d$ are exponential polynomials with exponents $O(dS+D)$ on $|z|\le O(\log X)$. Collision at all DS degrees would give $\asymp DS\log(D/\log X)$ saving per row. Testing nonzero transverse errors.
+
+**Diagonal jet budget, written.** Put $r=ds+j$. For each pair $(r,s)$ the normalized v-jet at center i is
+$$
+\sum_{a=0}^s\binom{s}{a} C_i^{s-a} y_i^{r-ds+da} J^{-a}g_{r,a}(v),\qquad
+g_{r,a}(v)=[t^v](1+t)^r\log(1+t)^a .
+$$
+Here normalization means using Y as $y_i(1+t)$ rather than $y_i e^t$. Each block of v rows must have distinct a labels for a fixed r among the columns assigned to it, by rank one at each $(i,r,a)$. Consider $M=nv$ columns and let $l_r$ be the count at r. The direct bound clears $J^A$ with $A=\sum s$. At $p_i$ the common-power saving is controlled by the minimum over v-element subsets B of
+$$
+B_i^*=\min_B\left[\sum_{(r,s)\in B}(r/d-s)+\sum_r\binom{l_r(B)}2\right].
+$$
+This takes the compulsory distinct a's with their lowest possible values. They are allowed since the s's at each r are distinct. For a uniform random v-subset, a point is included with probability $1/n$ and a pair with probability at most $1/n^2$. Thus
+$$
+\sum_i B_i^*\le \sum(r/d-s)+\frac1n \sum_r\binom{l_r}2\le\sum(r/d-s)+A/n .
+$$
+Ignoring the cheap $C_i$, log-series denominators and $o(X)$ changes of scale, the cost remaining under this direct estimate is at least $(1-1/n)AX$ **even allowing arbitrary support**. This compares to the real growth term $X\sum(r/d-s)$. The estimate only caps the benefit of the label-counting proof. Other congruences or additional determinant vanishings are not ruled out.
