@@ -17,3 +17,5 @@ Chebyshev route being tested. Integer coefficients $c_k$ supported on products $
 Common inverse experiment. A true hit gives $h_i\approx z\log p_i$ with $z=e^{-X}$, error $e^{-2X+o(X)}$. Moving-center jets
 $Y_i=p_i^{j_i}(1+t_i)$, $X_i=j_i h_i + Z\log(1+t_i)+u_i$
 have polynomial dependence on the unknown $Z$. At $Z=z$ one gains $e^{-2X}$ per transverse translation error, but to specialize at $Z=1/\lfloor e^X\rfloor$ costs $X$ per tangent coefficient, defeating the analytic collision gain. Omitting $Z$ gives an error $e^{-X}$ and no net extra precision. Testing projective elimination of the Z scale.
+
+Next angle is polynomial-matrix elimination. A rectangular matrix $M(Z)$ with entries of degree $d$ might have all maximal minors tiny at one Z, but still full rank as an enlarged convolution matrix on polynomial vectors to degrees $O(d)$. Standard resultant losses can then be reduced to the *entry* degree with a surplus of columns. Multiplicity from many lost transverse orders is needed when $d$ grows. Question whether such a map is surjective despite many exact syzygies at specialized shifts.
